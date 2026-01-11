@@ -1,0 +1,405 @@
+{
+  "suite": "EvaluationCollectionOperationTest",
+  "tests": [
+    {
+      "name": "expression::Bag{4, 4, 5.0, 'test', null}->selectByKind(Integer)",
+      "expression": "Bag{4, 4, 5.0, 'test', null}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{4,4}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{4, 4, 5.0, 'test', null}->selectByKind(Integer)",
+      "expression": "OrderedSet{4, 4, 5.0, 'test', null}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{4}"
+      }
+    },
+    {
+      "name": "expression::Sequence{4, 4, 5.0, 'test', null}->selectByKind(Integer)",
+      "expression": "Sequence{4, 4, 5.0, 'test', null}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{4,4}"
+      }
+    },
+    {
+      "name": "expression::Set{4, 4, 5.0, 'test', null}->selectByKind(Integer)",
+      "expression": "Set{4, 4, 5.0, 'test', null}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{4}"
+      }
+    },
+    {
+      "name": "expression::Bag{}->selectByKind(Integer)",
+      "expression": "Bag{}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{}->selectByKind(Integer)",
+      "expression": "OrderedSet{}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{}"
+      }
+    },
+    {
+      "name": "expression::Sequence{}->selectByKind(Integer)",
+      "expression": "Sequence{}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{}"
+      }
+    },
+    {
+      "name": "expression::Set{}->selectByKind(Integer)",
+      "expression": "Set{}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::Bag{null}->selectByKind(Integer)",
+      "expression": "Bag{null}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{null}->selectByKind(Integer)",
+      "expression": "OrderedSet{null}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{}"
+      }
+    },
+    {
+      "name": "expression::Sequence{null}->selectByKind(Integer)",
+      "expression": "Sequence{null}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{}"
+      }
+    },
+    {
+      "name": "expression::Set{null}->selectByKind(Integer)",
+      "expression": "Set{null}->selectByKind(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::Bag{null}->selectByKind(OclVoid)",
+      "expression": "Bag{null}->selectByKind(OclVoid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{null}->selectByKind(OclVoid)",
+      "expression": "OrderedSet{null}->selectByKind(OclVoid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{}"
+      }
+    },
+    {
+      "name": "expression::Sequence{null}->selectByKind(OclVoid)",
+      "expression": "Sequence{null}->selectByKind(OclVoid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{}"
+      }
+    },
+    {
+      "name": "expression::Set{null}->selectByKind(OclVoid)",
+      "expression": "Set{null}->selectByKind(OclVoid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::Bag{null}->selectByKind(OclInvalid)",
+      "expression": "Bag{null}->selectByKind(OclInvalid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{null}->selectByKind(OclInvalid)",
+      "expression": "OrderedSet{null}->selectByKind(OclInvalid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{}"
+      }
+    },
+    {
+      "name": "expression::Sequence{null}->selectByKind(OclInvalid)",
+      "expression": "Sequence{null}->selectByKind(OclInvalid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{}"
+      }
+    },
+    {
+      "name": "expression::Set{null}->selectByKind(OclInvalid)",
+      "expression": "Set{null}->selectByKind(OclInvalid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::let test : Bag(UnlimitedNatural) = Bag{4, 4, 5.0, 'test'}->selectByKind(UnlimitedNatural) in test",
+      "expression": "let test : Bag(UnlimitedNatural) = Bag{4, 4, 5.0, 'test'}->selectByKind(UnlimitedNatural) in test",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{4, 4}"
+      }
+    },
+    {
+      "name": "expression::let test : OrderedSet(UnlimitedNatural) = OrderedSet{4, 4, 5.0, 'test'}->selectByKind(UnlimitedNatural) in test",
+      "expression": "let test : OrderedSet(UnlimitedNatural) = OrderedSet{4, 4, 5.0, 'test'}->selectByKind(UnlimitedNatural) in test",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{4}"
+      }
+    },
+    {
+      "name": "expression::let test : Sequence(UnlimitedNatural) = Sequence{4, 4, 5.0, 'test'}->selectByKind(UnlimitedNatural) in test",
+      "expression": "let test : Sequence(UnlimitedNatural) = Sequence{4, 4, 5.0, 'test'}->selectByKind(UnlimitedNatural) in test",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{4, 4}"
+      }
+    },
+    {
+      "name": "expression::let test : Set(UnlimitedNatural) = Set{4, 4, 5.0, 'test'}->selectByKind(UnlimitedNatural) in test",
+      "expression": "let test : Set(UnlimitedNatural) = Set{4, 4, 5.0, 'test'}->selectByKind(UnlimitedNatural) in test",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{4}"
+      }
+    },
+    {
+      "name": "expression::Sequence{4, 4, 5.0, 'test'}->selectByKind(String).toUpperCase()",
+      "expression": "Sequence{4, 4, 5.0, 'test'}->selectByKind(String).toUpperCase()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'TEST'}"
+      }
+    },
+    {
+      "name": "expression::Bag{4, 4, 5.0, 'test', null}->selectByType(Boolean)",
+      "expression": "Bag{4, 4, 5.0, 'test', null}->selectByType(Boolean)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{4, 4, 5.0, 'test', null}->selectByType(Boolean)",
+      "expression": "OrderedSet{4, 4, 5.0, 'test', null}->selectByType(Boolean)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{}"
+      }
+    },
+    {
+      "name": "expression::Sequence{4, 4, 5.0, 'test', null}->selectByType(Boolean)",
+      "expression": "Sequence{4, 4, 5.0, 'test', null}->selectByType(Boolean)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{}"
+      }
+    },
+    {
+      "name": "expression::Set{4, 4, 5.0, 'test', null}->selectByType(Boolean)",
+      "expression": "Set{4, 4, 5.0, 'test', null}->selectByType(Boolean)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::Bag{}->selectByType(Integer)",
+      "expression": "Bag{}->selectByType(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{}->selectByType(Integer)",
+      "expression": "OrderedSet{}->selectByType(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{}"
+      }
+    },
+    {
+      "name": "expression::Sequence{}->selectByType(Integer)",
+      "expression": "Sequence{}->selectByType(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{}"
+      }
+    },
+    {
+      "name": "expression::Set{}->selectByType(Integer)",
+      "expression": "Set{}->selectByType(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::Bag{null}->selectByType(Integer)",
+      "expression": "Bag{null}->selectByType(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{null}->selectByType(Integer)",
+      "expression": "OrderedSet{null}->selectByType(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{}"
+      }
+    },
+    {
+      "name": "expression::Sequence{null}->selectByType(Integer)",
+      "expression": "Sequence{null}->selectByType(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{}"
+      }
+    },
+    {
+      "name": "expression::Set{null}->selectByType(Integer)",
+      "expression": "Set{null}->selectByType(Integer)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::Bag{null}->selectByType(OclVoid)",
+      "expression": "Bag{null}->selectByType(OclVoid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{null}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{null}->selectByType(OclVoid)",
+      "expression": "OrderedSet{null}->selectByType(OclVoid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{null}"
+      }
+    },
+    {
+      "name": "expression::Sequence{null}->selectByType(OclVoid)",
+      "expression": "Sequence{null}->selectByType(OclVoid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{null}"
+      }
+    },
+    {
+      "name": "expression::Set{null}->selectByType(OclVoid)",
+      "expression": "Set{null}->selectByType(OclVoid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{null}"
+      }
+    },
+    {
+      "name": "expression::Bag{null}->selectByType(OclInvalid)",
+      "expression": "Bag{null}->selectByType(OclInvalid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{null}->selectByType(OclInvalid)",
+      "expression": "OrderedSet{null}->selectByType(OclInvalid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{}"
+      }
+    },
+    {
+      "name": "expression::Sequence{null}->selectByType(OclInvalid)",
+      "expression": "Sequence{null}->selectByType(OclInvalid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{}"
+      }
+    },
+    {
+      "name": "expression::Set{null}->selectByType(OclInvalid)",
+      "expression": "Set{null}->selectByType(OclInvalid)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::let test : Bag(UnlimitedNatural) = Bag{4, 4, 5.0, 'test'}->selectByType(UnlimitedNatural) in test",
+      "expression": "let test : Bag(UnlimitedNatural) = Bag{4, 4, 5.0, 'test'}->selectByType(UnlimitedNatural) in test",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{4, 4}"
+      }
+    },
+    {
+      "name": "expression::let test : OrderedSet(UnlimitedNatural) = OrderedSet{4, 4, 5.0, 'test'}->selectByType(UnlimitedNatural) in test",
+      "expression": "let test : OrderedSet(UnlimitedNatural) = OrderedSet{4, 4, 5.0, 'test'}->selectByType(UnlimitedNatural) in test",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{4}"
+      }
+    },
+    {
+      "name": "expression::let test : Sequence(UnlimitedNatural) = Sequence{4, 4, 5.0, 'test'}->selectByType(UnlimitedNatural) in test",
+      "expression": "let test : Sequence(UnlimitedNatural) = Sequence{4, 4, 5.0, 'test'}->selectByType(UnlimitedNatural) in test",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{4, 4}"
+      }
+    },
+    {
+      "name": "expression::let test : Set(UnlimitedNatural) = Set{4, 4, 5.0, 'test'}->selectByType(UnlimitedNatural) in test",
+      "expression": "let test : Set(UnlimitedNatural) = Set{4, 4, 5.0, 'test'}->selectByType(UnlimitedNatural) in test",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{4}"
+      }
+    },
+    {
+      "name": "expression::Sequence{4, 4, 5.0, 'test'}->selectByType(String).toUpperCase()",
+      "expression": "Sequence{4, 4, 5.0, 'test'}->selectByType(String).toUpperCase()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'TEST'}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "suite": "EvaluationOclAnyOperationTest",
+  "tests": [
+    {
+      "name": "invalid::invalid.oclAsType(String)",
+      "expression": "invalid.oclAsType(String)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid.oclAsType(EClass)",
+      "expression": "invalid.oclAsType(EClass)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid.oclAsType(OclVoid)",
+      "expression": "invalid.oclAsType(OclVoid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid.oclAsType(OclInvalid)",
+      "expression": "invalid.oclAsType(OclInvalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "result::null.oclAsType(String)",
+      "expression": "null.oclAsType(String)",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "result::null.oclAsType(Integer)",
+      "expression": "null.oclAsType(Integer)",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "result::null.oclAsType(EClass)",
+      "expression": "null.oclAsType(EClass)",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "result::null.oclAsType(OclVoid)",
+      "expression": "null.oclAsType(OclVoid)",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "result::null.oclAsType(OclInvalid)",
+      "expression": "null.oclAsType(OclInvalid)",
+      "expected": {
+        "type": "Null"
+      }
+    }
+  ]
+}

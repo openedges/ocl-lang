@@ -1,0 +1,20 @@
+{
+  "suite": "Basic",
+  "tests": [
+    {
+      "name": "integer_add",
+      "expression": "1 + 2",
+      "expected": { "type": "Integer", "value": 3 }
+    },
+    {
+      "name": "boolean_and",
+      "expression": "true and false",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "collection_size",
+      "expression": "Set{1, 2, 3}->size()",
+      "expected": { "type": "Integer", "value": 3 }
+    }
+  ]
+}

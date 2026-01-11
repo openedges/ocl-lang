@@ -1,0 +1,4 @@
+1 + 2
+Set{1, 2, 3}->size()
+Sequence{1, 2, 3}->collect(x | x * 2)
+Sequence{1, 2, 3}->forAll(x | x > 0)

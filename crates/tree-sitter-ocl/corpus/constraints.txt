@@ -1,0 +1,20 @@
+================
+Invariant
+================
+
+context Person
+inv positiveAge: self.age > 0
+
+---
+
+(source_file
+  (context_declaration
+    (context_type
+      (classifier_context (path_name (identifier))))
+    (invariant
+      (constraint_name (identifier))
+      (binary_expression
+        (property_call
+          (self_expression)
+          (identifier))
+        (integer_literal)))))

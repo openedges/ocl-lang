@@ -1,0 +1,14 @@
+================
+Message Expr
+================
+
+self^doThing(1)
+
+---
+
+(source_file
+  (message_expression
+    (self_expression)
+    (identifier)
+    (argument_list
+      (integer_literal))))

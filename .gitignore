@@ -1,0 +1,6 @@
+/target/
+/.tree-sitter/
+/.tree-sitter-home/
+/tools/
+/vendor/
+.DS_Store

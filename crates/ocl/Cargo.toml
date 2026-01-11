@@ -1,0 +1,24 @@
+[package]
+name = "ocl"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Pure Rust implementation of OCL 2.4"
+repository = "https://github.com/user/ocl-lang"
+
+[dependencies]
+thiserror = "2.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tree-sitter = "0.26"
+tree-sitter-ocl = { path = "../tree-sitter-ocl" }
+once_cell = "1.19"
+indexmap = "2.0"
+regex = "1.10"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "eval_bench"
+harness = false

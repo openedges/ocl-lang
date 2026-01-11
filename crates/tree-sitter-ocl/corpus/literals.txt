@@ -1,0 +1,59 @@
+================
+Integer Literals
+================
+
+42
+
+---
+
+(source_file
+  (integer_literal))
+
+================
+Real Literals
+================
+
+3.14
+
+---
+
+(source_file
+  (real_literal))
+
+================
+String Literals
+================
+
+'hello world'
+
+---
+
+(source_file
+  (string_literal))
+
+================
+Boolean Literals
+================
+
+true
+
+---
+
+(source_file
+  (boolean_literal))
+
+================
+Collection Literals
+================
+
+Set{1, 2, 3}
+
+---
+
+(source_file
+  (collection_literal
+    (collection_kind)
+    (collection_literal_parts
+      (collection_literal_part (integer_literal))
+      (collection_literal_part (integer_literal))
+      (collection_literal_part (integer_literal)))))

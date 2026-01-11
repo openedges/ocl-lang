@@ -1,0 +1,38 @@
+================
+Binary Operators
+================
+
+a and b
+
+---
+
+(source_file
+  (binary_expression
+    (variable_expression (identifier))
+    (variable_expression (identifier))))
+
+================
+Implies
+================
+
+a implies b
+
+---
+
+(source_file
+  (binary_expression
+    (variable_expression (identifier))
+    (variable_expression (identifier))))
+
+================
+Comparison
+================
+
+x >= 0
+
+---
+
+(source_file
+  (binary_expression
+    (variable_expression (identifier))
+    (integer_literal)))

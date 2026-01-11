@@ -1,0 +1,125 @@
+{
+  "suite": "EvaluationNumberOperationTest",
+  "tests": [
+    {
+      "name": "invalid::3.oclAsType(String)",
+      "expression": "3.oclAsType(String)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::3.oclAsType(OclVoid)",
+      "expression": "3.oclAsType(OclVoid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::3.oclAsType(OclInvalid)",
+      "expression": "3.oclAsType(OclInvalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::(3.0).oclAsType(Integer)",
+      "expression": "(3.0).oclAsType(Integer)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::(3.0).oclAsType(String)",
+      "expression": "(3.0).oclAsType(String)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::(3.0).oclAsType(OclVoid)",
+      "expression": "(3.0).oclAsType(OclVoid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::(3.0).oclAsType(OclInvalid)",
+      "expression": "(3.0).oclAsType(OclInvalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::(-1).oclAsType(UnlimitedNatural).toInteger()",
+      "expression": "(-1).oclAsType(UnlimitedNatural).toInteger()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "result::3.oclAsType(Integer)",
+      "expression": "3.oclAsType(Integer)",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::3.oclAsType(Real)",
+      "expression": "3.oclAsType(Real)",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::3.oclAsType(OclAny)",
+      "expression": "3.oclAsType(OclAny)",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::(3.0).oclAsType(Real)",
+      "expression": "(3.0).oclAsType(Real)",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::(3.0).oclAsType(OclAny)",
+      "expression": "(3.0).oclAsType(OclAny)",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::6.oclAsType(UnlimitedNatural).toString()",
+      "expression": "6.oclAsType(UnlimitedNatural).toString()",
+      "expected": {
+        "type": "String",
+        "value": "6"
+      }
+    },
+    {
+      "name": "result::-1.oclAsType(UnlimitedNatural).toInteger()",
+      "expression": "-1.oclAsType(UnlimitedNatural).toInteger()",
+      "expected": {
+        "type": "Integer",
+        "value": -1
+      }
+    },
+    {
+      "name": "result::4.oclAsType(UnlimitedNatural).toInteger()",
+      "expression": "4.oclAsType(UnlimitedNatural).toInteger()",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
+    }
+  ]
+}

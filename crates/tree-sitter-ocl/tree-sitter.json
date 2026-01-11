@@ -1,0 +1,16 @@
+{
+  "grammars": [
+    {
+      "name": "ocl",
+      "scope": "source.ocl",
+      "path": ".",
+      "file-types": ["ocl"]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "description": "tree-sitter grammar for OCL 2.4",
+    "authors": []
+  }
+}

@@ -1,0 +1,4158 @@
+{
+  "suite": "GenericEvaluationCollectionOperationTest",
+  "tests": [
+    {
+      "name": "expression::Sequence{'a', 'b'}->append('c')",
+      "expression": "Sequence{'a', 'b'}->append('c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b'}->append('c')",
+      "expression": "OrderedSet{'a', 'b'}->append('c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'a', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b'}->append(null)",
+      "expression": "Sequence{'a', 'b'}->append(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', 'b', null}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b'}->append(null)",
+      "expression": "OrderedSet{'a', 'b'}->append(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'a', 'b', null}"
+      }
+    },
+    {
+      "name": "expression::Sequence{1, 2.0, '3'}->asBag()",
+      "expression": "Sequence{1, 2.0, '3'}->asBag()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "expression::Bag{1, 2.0, '3'}->asBag()",
+      "expression": "Bag{1, 2.0, '3'}->asBag()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "expression::Set{1, 2.0, '3'}->asBag()",
+      "expression": "Set{1, 2.0, '3'}->asBag()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{1, 2.0, '3'}->asBag()",
+      "expression": "OrderedSet{1, 2.0, '3'}->asBag()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{1, 2.0, '3'}->asOrderedSet()",
+      "expression": "Sequence{1, 2.0, '3'}->asOrderedSet()",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{1, 2.0, '3'}->asOrderedSet()",
+      "expression": "OrderedSet{1, 2.0, '3'}->asOrderedSet()",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{1, 2.0, '3'}->asSequence()",
+      "expression": "Sequence{1, 2.0, '3'}->asSequence()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{1, 2.0, '3'}->asSequence()",
+      "expression": "OrderedSet{1, 2.0, '3'}->asSequence()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{1, 2.0, '3'}->asSet()",
+      "expression": "Sequence{1, 2.0, '3'}->asSet()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{1, 2.0, '3'}->asSet()",
+      "expression": "OrderedSet{1, 2.0, '3'}->asSet()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'b', 'a', 'b', 'c'}->excluding('b')",
+      "expression": "Sequence{'b', 'a', 'b', 'c'}->excluding('b')",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Bag{'b', 'a', 'b', 'c'}->excluding('b')",
+      "expression": "Bag{'b', 'a', 'b', 'c'}->excluding('b')",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'c', 'a'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b', 'c'}->excluding('b')",
+      "expression": "Set{'a', 'b', 'c'}->excluding('b')",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'c', 'a'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b', 'c'}->excluding('b')",
+      "expression": "OrderedSet{'a', 'b', 'c'}->excluding('b')",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'a', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{null, 'a', null, 'b'}->excluding(null)",
+      "expression": "Sequence{null, 'a', null, 'b'}->excluding(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::Bag{null, 'a', null, 'b'}->excluding(null)",
+      "expression": "Bag{null, 'a', null, 'b'}->excluding(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'b', 'a'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', null, 'b'}->excluding(null)",
+      "expression": "Set{'a', null, 'b'}->excluding(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'b', 'a'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', null, 'b'}->excluding(null)",
+      "expression": "OrderedSet{'a', null, 'b'}->excluding(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b'}->including('c')",
+      "expression": "Sequence{'a', 'b'}->including('c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', 'b'}->including('c')",
+      "expression": "Bag{'a', 'b'}->including('c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'c', 'b', 'a'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b'}->including('c')",
+      "expression": "Set{'a', 'b'}->including('c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a', 'c', 'b'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b'}->including('c')",
+      "expression": "OrderedSet{'a', 'b'}->including('c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'a', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b'}->including(null)",
+      "expression": "Sequence{'a', 'b'}->including(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', 'b', null}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', 'b'}->including(null)",
+      "expression": "Bag{'a', 'b'}->including(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{null, 'b', 'a'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b'}->including(null)",
+      "expression": "Set{'a', 'b'}->including(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a', null, 'b'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b'}->including(null)",
+      "expression": "OrderedSet{'a', 'b'}->including(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'a', 'b', null}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b'}->insertAt(1, 'c')",
+      "expression": "Sequence{'a', 'b'}->insertAt(1, 'c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'c', 'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b'}->insertAt(2, 'c')",
+      "expression": "OrderedSet{'a', 'b'}->insertAt(2, 'c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'a', 'c', 'b'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b'}->insertAt(3, 'c')",
+      "expression": "Sequence{'a', 'b'}->insertAt(3, 'c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b'}->insertAt(3, 'c')",
+      "expression": "OrderedSet{'a', 'b'}->insertAt(3, 'c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'a', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a'}->insertAt(2, null)",
+      "expression": "Sequence{'a'}->insertAt(2, null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', null}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a'}->insertAt(2, null)",
+      "expression": "OrderedSet{'a'}->insertAt(2, null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'a', null}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b', 'a'}->intersection(Set{'a', 'b', 'c'})",
+      "expression": "Set{'a', 'b', 'a'}->intersection(Set{'a', 'b', 'c'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b', 'a'}->intersection(Bag{'a', 'b', 'c'})",
+      "expression": "Set{'a', 'b', 'a'}->intersection(Bag{'a', 'b', 'c'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', 'b', 'a'}->intersection(Set{'a', 'b', 'c'})",
+      "expression": "Bag{'a', 'b', 'a'}->intersection(Set{'a', 'b', 'c'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', 'b', 'a'}->intersection(Bag{'a', 'b'})",
+      "expression": "Bag{'a', 'b', 'a'}->intersection(Bag{'a', 'b'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', 'b', 'a', 'b'}->intersection(Bag{'a', 'b', 'b'})",
+      "expression": "Bag{'a', 'b', 'a', 'b'}->intersection(Bag{'a', 'b', 'b'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', 'b', 'b'}"
+      }
+    },
+    {
+      "name": "expression::Set{2, 3, null}->intersection(Set{2, 4, null})",
+      "expression": "Set{2, 3, null}->intersection(Set{2, 4, null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{2, null}"
+      }
+    },
+    {
+      "name": "expression::Set{2, 3, null}->intersection(Bag{2, 4, null})",
+      "expression": "Set{2, 3, null}->intersection(Bag{2, 4, null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{2, null}"
+      }
+    },
+    {
+      "name": "expression::Bag{2, 3, null}->intersection(Set{2, 4, null})",
+      "expression": "Bag{2, 3, null}->intersection(Set{2, 4, null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{2, null}"
+      }
+    },
+    {
+      "name": "expression::Bag{3, 4, null, null}->intersection(Bag{null, 2, null})",
+      "expression": "Bag{3, 4, null, null}->intersection(Bag{null, 2, null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{null, null}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b', 'c'} - Set{'c', 'a'}",
+      "expression": "Set{'a', 'b', 'c'} - Set{'c', 'a'}",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'b'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b', 'c'} - Set{'c', 'a'}",
+      "expression": "OrderedSet{'a', 'b', 'c'} - Set{'c', 'a'}",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'b'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', null} - Set{'c', null}",
+      "expression": "Set{'a', null} - Set{'c', null}",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', null} - Set{'c', 'a'}",
+      "expression": "Set{'a', null} - Set{'c', 'a'}",
+      "expected": {
+        "type": "Expression",
+        "expression": "let s:Set(String)=Set{} in s->including(null)"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b'}->prepend('c')",
+      "expression": "Sequence{'a', 'b'}->prepend('c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'c', 'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b'}->prepend('c')",
+      "expression": "OrderedSet{'a', 'b'}->prepend('c')",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'c', 'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b'}->prepend(null)",
+      "expression": "Sequence{'a', 'b'}->prepend(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{null, 'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b'}->prepend(null)",
+      "expression": "OrderedSet{'a', 'b'}->prepend(null)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{null, 'a', 'b'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{3, 4.0}->product(Sequence{3.0, 4})",
+      "expression": "Sequence{3, 4.0}->product(Sequence{3.0, 4})",
+      "expected": {
+        "type": "Expression",
+        "expression": "let r3 : Real = 3, r4 : Real = 4 in Set{Tuple{first = r3, second = 3.0}, Tuple{first = r3, second = r4}, Tuple{first = 4.0, second = 3.0}, Tuple{first = 4.0, second = r4}}"
+      }
+    },
+    {
+      "name": "expression::Sequence{3, 4}->product(OrderedSet{null})",
+      "expression": "Sequence{3, 4}->product(OrderedSet{null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{Tuple{first = 3, second = null}, Tuple{first = 4, second = null}}"
+      }
+    },
+    {
+      "name": "expression::Bag{3, 4}->product(let s:Set(OclVoid)=Set{} in s->including(null))",
+      "expression": "Bag{3, 4}->product(let s:Set(OclVoid)=Set{} in s->including(null))",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{Tuple{first = 3, second = null}, Tuple{first = 4, second = null}}"
+      }
+    },
+    {
+      "name": "expression::Set{3, 4}->product(Bag{null})",
+      "expression": "Set{3, 4}->product(Bag{null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{Tuple{first = 3, second = null}, Tuple{first = 4, second = null}}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{3, 4}->product(Sequence{null})",
+      "expression": "OrderedSet{3, 4}->product(Sequence{null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{Tuple{first = 3, second = null}, Tuple{first = 4, second = null}}"
+      }
+    },
+    {
+      "name": "expression::Sequence{null, 4}->product(Sequence{3})",
+      "expression": "Sequence{null, 4}->product(Sequence{3})",
+      "expected": {
+        "type": "Expression",
+        "expression": "let iNull : Integer = null in Set{Tuple{first = iNull, second = 3}, Tuple{first = 4, second = 3}}"
+      }
+    },
+    {
+      "name": "expression::Bag{null, 4}->product(Set{3})",
+      "expression": "Bag{null, 4}->product(Set{3})",
+      "expected": {
+        "type": "Expression",
+        "expression": "let iNull : Integer = null in Set{Tuple{first = iNull, second = 3}, Tuple{first = 4, second = 3}}"
+      }
+    },
+    {
+      "name": "expression::Set{null, 4}->product(Bag{3})",
+      "expression": "Set{null, 4}->product(Bag{3})",
+      "expected": {
+        "type": "Expression",
+        "expression": "let iNull : Integer = null in Set{Tuple{first = iNull, second = 3}, Tuple{first = 4, second = 3}}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{null, 4}->product(Sequence{3})",
+      "expression": "OrderedSet{null, 4}->product(Sequence{3})",
+      "expected": {
+        "type": "Expression",
+        "expression": "let iNull : Integer = null in Set{Tuple{first = iNull, second = 3}, Tuple{first = 4, second = 3}}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(1, 1)",
+      "expression": "OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(1, 1)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'a'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(2, 3)",
+      "expression": "OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(2, 3)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(4, 4)",
+      "expression": "OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(4, 4)",
+      "expected": {
+        "type": "Expression",
+        "expression": "OrderedSet{'d'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b', 'c', 'd'}->subSequence(1, 1)",
+      "expression": "Sequence{'a', 'b', 'c', 'd'}->subSequence(1, 1)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b', 'c', 'd'}->subSequence(2, 3)",
+      "expression": "Sequence{'a', 'b', 'c', 'd'}->subSequence(2, 3)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b', 'c', 'd'}->subSequence(4, 4)",
+      "expression": "Sequence{'a', 'b', 'c', 'd'}->subSequence(4, 4)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'d'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b'}->symmetricDifference(Set{'b', 'c'})",
+      "expression": "Set{'a', 'b'}->symmetricDifference(Set{'b', 'c'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', null, 'b'}->symmetricDifference(Set{'b', 'c'})",
+      "expression": "Set{'a', null, 'b'}->symmetricDifference(Set{'b', 'c'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a', null, 'c'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b', 'a'}->union(Set{'b', 'c'})",
+      "expression": "Set{'a', 'b', 'a'}->union(Set{'b', 'c'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b', 'a'}->union(Bag{'b', 'c'})",
+      "expression": "Set{'a', 'b', 'a'}->union(Bag{'b', 'c'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', 'b', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', 'b', 'a'}->union(Bag{'b', 'c'})",
+      "expression": "Bag{'a', 'b', 'a'}->union(Bag{'b', 'c'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', 'b', 'a', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', 'b', 'a'}->union(Set{'b', 'c'})",
+      "expression": "Bag{'a', 'b', 'a'}->union(Set{'b', 'c'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', 'b', 'a', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b', 'a'}->union(Sequence{'b', 'c'})",
+      "expression": "Sequence{'a', 'b', 'a'}->union(Sequence{'b', 'c'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', 'b', 'a', 'b', 'c'}"
+      }
+    },
+    {
+      "name": "expression::Set{3, 4}->union(Set{})",
+      "expression": "Set{3, 4}->union(Set{})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{3, 4}"
+      }
+    },
+    {
+      "name": "expression::Set{3, 4}->union(Bag{})",
+      "expression": "Set{3, 4}->union(Bag{})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{3, 4}"
+      }
+    },
+    {
+      "name": "expression::Bag{3, 4}->union(Bag{})",
+      "expression": "Bag{3, 4}->union(Bag{})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{3, 4}"
+      }
+    },
+    {
+      "name": "expression::Bag{3, 4}->union(Set{})",
+      "expression": "Bag{3, 4}->union(Set{})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{3, 4}"
+      }
+    },
+    {
+      "name": "expression::Sequence{3, 4}->union(Sequence{})",
+      "expression": "Sequence{3, 4}->union(Sequence{})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{3, 4}"
+      }
+    },
+    {
+      "name": "expression::let s:Set(Integer)=Set{} in s->union(Set{3, 4})",
+      "expression": "let s:Set(Integer)=Set{} in s->union(Set{3, 4})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{3, 4}"
+      }
+    },
+    {
+      "name": "expression::let s:Set(Integer)=Set{} in s->union(Bag{3, 4})",
+      "expression": "let s:Set(Integer)=Set{} in s->union(Bag{3, 4})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{3, 4}"
+      }
+    },
+    {
+      "name": "expression::let b:Bag(Integer)=Bag{} in b->union(Bag{3, 4})",
+      "expression": "let b:Bag(Integer)=Bag{} in b->union(Bag{3, 4})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{3, 4}"
+      }
+    },
+    {
+      "name": "expression::let b:Bag(Integer)=Bag{} in b->union(Set{3, 4})",
+      "expression": "let b:Bag(Integer)=Bag{} in b->union(Set{3, 4})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{3, 4}"
+      }
+    },
+    {
+      "name": "expression::let s:Sequence(Integer)=Sequence{} in s->union(Sequence{3, 4})",
+      "expression": "let s:Sequence(Integer)=Sequence{} in s->union(Sequence{3, 4})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{3, 4}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b'}->union(Set{'c', 'd'})",
+      "expression": "Set{'a', 'b'}->union(Set{'c', 'd'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a', 'b', 'c', 'd'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', 'b'}->union(Bag{'c', 'd'})",
+      "expression": "Set{'a', 'b'}->union(Bag{'c', 'd'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', 'b', 'c', 'd'}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', 'b'}->union(Bag{'c', 'd'})",
+      "expression": "Bag{'a', 'b'}->union(Bag{'c', 'd'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', 'b', 'c', 'd'}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', 'b'}->union(Set{'c', 'd'})",
+      "expression": "Bag{'a', 'b'}->union(Set{'c', 'd'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', 'b', 'c', 'd'}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', 'b'}->union(Sequence{'c', 'd'})",
+      "expression": "Sequence{'a', 'b'}->union(Sequence{'c', 'd'})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', 'b', 'c', 'd'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', null}->union(Set{'b', null})",
+      "expression": "Set{'a', null}->union(Set{'b', null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{'a', null, 'b'}"
+      }
+    },
+    {
+      "name": "expression::Set{'a', null}->union(Bag{'b', null})",
+      "expression": "Set{'a', null}->union(Bag{'b', null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', null, 'b', null}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', null}->union(Bag{'b', null})",
+      "expression": "Bag{'a', null}->union(Bag{'b', null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', null, 'b', null}"
+      }
+    },
+    {
+      "name": "expression::Bag{'a', null}->union(Set{'b', null})",
+      "expression": "Bag{'a', null}->union(Set{'b', null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Bag{'a', null, 'b', null}"
+      }
+    },
+    {
+      "name": "expression::Sequence{'a', null}->union(Sequence{'b', null})",
+      "expression": "Sequence{'a', null}->union(Sequence{'b', null})",
+      "expected": {
+        "type": "Expression",
+        "expression": "Sequence{'a', null, 'b', null}"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = invalid in s->append('a')",
+      "expression": "let s : Sequence(String) = invalid in s->append('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = invalid in o->append('a')",
+      "expression": "let o : OrderedSet(String) = invalid in o->append('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', 'b'}->append(invalid)",
+      "expression": "Sequence{'a', 'b'}->append(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a', 'b'}->append(invalid)",
+      "expression": "OrderedSet{'a', 'b'}->append(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = null in s->append('a')",
+      "expression": "let s : Sequence(String) = null in s->append('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = null in o->append('a')",
+      "expression": "let o : OrderedSet(String) = null in o->append('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->asBag()",
+      "expression": "let s : Sequence(Integer) = invalid in s->asBag()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->asBag()",
+      "expression": "let b : Bag(Integer) = invalid in b->asBag()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->asBag()",
+      "expression": "let s : Set(Integer) = invalid in s->asBag()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->asBag()",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->asBag()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->asBag()",
+      "expression": "let s : Sequence(Integer) = null in s->asBag()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->asBag()",
+      "expression": "let b : Bag(Integer) = null in b->asBag()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->asBag()",
+      "expression": "let s : Set(Integer) = null in s->asBag()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->asBag()",
+      "expression": "let o : OrderedSet(Integer) = null in o->asBag()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->asOrderedSet()",
+      "expression": "let s : Sequence(Integer) = invalid in s->asOrderedSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->asOrderedSet()",
+      "expression": "let b : Bag(Integer) = invalid in b->asOrderedSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->asOrderedSet()",
+      "expression": "let s : Set(Integer) = invalid in s->asOrderedSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->asOrderedSet()",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->asOrderedSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->asOrderedSet()",
+      "expression": "let s : Sequence(Integer) = null in s->asOrderedSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->asOrderedSet()",
+      "expression": "let b : Bag(Integer) = null in b->asOrderedSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->asOrderedSet()",
+      "expression": "let s : Set(Integer) = null in s->asOrderedSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->asOrderedSet()",
+      "expression": "let o : OrderedSet(Integer) = null in o->asOrderedSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->asSequence()",
+      "expression": "let s : Sequence(Integer) = invalid in s->asSequence()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->asSequence()",
+      "expression": "let b : Bag(Integer) = invalid in b->asSequence()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->asSequence()",
+      "expression": "let s : Set(Integer) = invalid in s->asSequence()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->asSequence()",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->asSequence()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->asSequence()",
+      "expression": "let s : Sequence(Integer) = null in s->asSequence()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->asSequence()",
+      "expression": "let b : Bag(Integer) = null in b->asSequence()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->asSequence()",
+      "expression": "let s : Set(Integer) = null in s->asSequence()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->asSequence()",
+      "expression": "let o : OrderedSet(Integer) = null in o->asSequence()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->asSet()",
+      "expression": "let s : Sequence(Integer) = invalid in s->asSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->asSet()",
+      "expression": "let b : Bag(Integer) = invalid in b->asSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->asSet()",
+      "expression": "let s : Set(Integer) = invalid in s->asSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->asSet()",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->asSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->asSet()",
+      "expression": "let s : Sequence(Integer) = null in s->asSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->asSet()",
+      "expression": "let b : Bag(Integer) = null in b->asSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->asSet()",
+      "expression": "let s : Set(Integer) = null in s->asSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->asSet()",
+      "expression": "let o : OrderedSet(Integer) = null in o->asSet()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = invalid in s->at(1)",
+      "expression": "let s : Sequence(String) = invalid in s->at(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = invalid in o->at(1)",
+      "expression": "let o : OrderedSet(String) = invalid in o->at(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', invalid}->at(1)",
+      "expression": "Sequence{'a', invalid}->at(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a', invalid}->at(1)",
+      "expression": "OrderedSet{'a', invalid}->at(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = null in s->at(1)",
+      "expression": "let s : Sequence(String) = null in s->at(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = null in o->at(1)",
+      "expression": "let o : OrderedSet(String) = null in o->at(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a'}->at(0)",
+      "expression": "Sequence{'a'}->at(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a'}->at(0)",
+      "expression": "OrderedSet{'a'}->at(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a'}->at(2)",
+      "expression": "Sequence{'a'}->at(2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a'}->at(2)",
+      "expression": "OrderedSet{'a'}->at(2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->count(0)",
+      "expression": "let s : Sequence(Integer) = invalid in s->count(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->count(0)",
+      "expression": "let b : Bag(Integer) = invalid in b->count(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->count(0)",
+      "expression": "let s : Set(Integer) = invalid in s->count(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = invalid in os->count(0)",
+      "expression": "let os : OrderedSet(Integer) = invalid in os->count(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count(invalid)",
+      "expression": "Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count(invalid)",
+      "expression": "Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, 'test', 4.0, 4, 4.0, 'test'}->count(invalid)",
+      "expression": "Set{3, 'test', 4.0, 4, 4.0, 'test'}->count(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{3, 'test', 4.0, 4, 4.0, 'test'}->count(invalid)",
+      "expression": "OrderedSet{3, 'test', 4.0, 4, 4.0, 'test'}->count(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{3, invalid, 4.0, invalid, 'test'}->count(3)",
+      "expression": "Sequence{3, invalid, 4.0, invalid, 'test'}->count(3)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, invalid, 4.0, invalid, 'test'}->count(3)",
+      "expression": "Bag{3, invalid, 4.0, invalid, 'test'}->count(3)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, invalid, 4.0, invalid, 'test'}->count(3)",
+      "expression": "Set{3, invalid, 4.0, invalid, 'test'}->count(3)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{3, invalid, 4.0, invalid, 'test'}->count(3)",
+      "expression": "OrderedSet{3, invalid, 4.0, invalid, 'test'}->count(3)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->count(0)",
+      "expression": "let s : Sequence(Integer) = null in s->count(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->count(0)",
+      "expression": "let b : Bag(Integer) = null in b->count(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->count(0)",
+      "expression": "let s : Set(Integer) = null in s->count(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = null in os->count(0)",
+      "expression": "let os : OrderedSet(Integer) = null in os->count(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s = Sequence{5}",
+      "expression": "let s : Sequence(Integer) = invalid in s = Sequence{5}",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in Bag{5} = b",
+      "expression": "let b : Bag(Integer) = invalid in Bag{5} = b",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s = Set{5}",
+      "expression": "let s : Set(Integer) = invalid in s = Set{5}",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in OrderedSet{5} = o",
+      "expression": "let o : OrderedSet(Integer) = invalid in OrderedSet{5} = o",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s1 : Sequence(Integer) = invalid, s2 : Sequence(Integer) = invalid in s1 = s2",
+      "expression": "let s1 : Sequence(Integer) = invalid, s2 : Sequence(Integer) = invalid in s1 = s2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b1 : Bag(Integer) = invalid, b2 : Bag(Integer) = invalid in b1 = b2",
+      "expression": "let b1 : Bag(Integer) = invalid, b2 : Bag(Integer) = invalid in b1 = b2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s1 : Set(Integer) = invalid, s2 : Set(Integer) = invalid in s1 = s2",
+      "expression": "let s1 : Set(Integer) = invalid, s2 : Set(Integer) = invalid in s1 = s2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o1 : OrderedSet(Integer) = invalid, o2 : OrderedSet(Integer) = invalid in o1 = o2",
+      "expression": "let o1 : OrderedSet(Integer) = invalid, o2 : OrderedSet(Integer) = invalid in o1 = o2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->excludesAll(Sequence{0})",
+      "expression": "let s : Sequence(Integer) = invalid in s->excludesAll(Sequence{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->excludesAll(Bag{0})",
+      "expression": "let b : Bag(Integer) = invalid in b->excludesAll(Bag{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->excludesAll(Set{0})",
+      "expression": "let s : Set(Integer) = invalid in s->excludesAll(Set{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = invalid in os->excludesAll(OrderedSet{0})",
+      "expression": "let os : OrderedSet(Integer) = invalid in os->excludesAll(OrderedSet{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in Sequence{0}->excludesAll(s)",
+      "expression": "let s : Sequence(Integer) = invalid in Sequence{0}->excludesAll(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in Bag{0}->excludesAll(b)",
+      "expression": "let b : Bag(Integer) = invalid in Bag{0}->excludesAll(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in Set{0}->excludesAll(s)",
+      "expression": "let s : Set(Integer) = invalid in Set{0}->excludesAll(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = invalid in OrderedSet{0}->excludesAll(os)",
+      "expression": "let os : OrderedSet(Integer) = invalid in OrderedSet{0}->excludesAll(os)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{3, 4, invalid, 'test'}->excludesAll(OrderedSet{'test'})",
+      "expression": "Sequence{3, 4, invalid, 'test'}->excludesAll(OrderedSet{'test'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, 4, invalid, 'test'}->excludesAll(Set{'test'})",
+      "expression": "Bag{3, 4, invalid, 'test'}->excludesAll(Set{'test'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, 4, invalid, 'test'}->excludesAll(Bag{'test'})",
+      "expression": "Set{3, 4, invalid, 'test'}->excludesAll(Bag{'test'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{3, 4, invalid, 'test'}->excludesAll(Sequence{'test'})",
+      "expression": "OrderedSet{3, 4, invalid, 'test'}->excludesAll(Sequence{'test'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{3, 4, 'test'}->excludesAll(OrderedSet{'test', invalid})",
+      "expression": "Sequence{3, 4, 'test'}->excludesAll(OrderedSet{'test', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, 4, 'test'}->excludesAll(Set{'test', invalid})",
+      "expression": "Bag{3, 4, 'test'}->excludesAll(Set{'test', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, 4, 'test'}->excludesAll(Bag{'test', invalid})",
+      "expression": "Set{3, 4, 'test'}->excludesAll(Bag{'test', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{3, 4, 'test'}->excludesAll(Sequence{'test', invalid})",
+      "expression": "OrderedSet{3, 4, 'test'}->excludesAll(Sequence{'test', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->excludesAll(Sequence{0})",
+      "expression": "let s : Sequence(Integer) = null in s->excludesAll(Sequence{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->excludesAll(Bag{0})",
+      "expression": "let b : Bag(Integer) = null in b->excludesAll(Bag{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->excludesAll(Set{0})",
+      "expression": "let s : Set(Integer) = null in s->excludesAll(Set{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = null in os->excludesAll(OrderedSet{0})",
+      "expression": "let os : OrderedSet(Integer) = null in os->excludesAll(OrderedSet{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in Sequence{0}->excludesAll(s)",
+      "expression": "let s : Sequence(Integer) = null in Sequence{0}->excludesAll(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in Bag{0}->excludesAll(b)",
+      "expression": "let b : Bag(Integer) = null in Bag{0}->excludesAll(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in Set{0}->excludesAll(s)",
+      "expression": "let s : Set(Integer) = null in Set{0}->excludesAll(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = null in OrderedSet{0}->excludesAll(os)",
+      "expression": "let os : OrderedSet(Integer) = null in OrderedSet{0}->excludesAll(os)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->excludes(0)",
+      "expression": "let s : Sequence(Integer) = invalid in s->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->excludes(0)",
+      "expression": "let b : Bag(Integer) = invalid in b->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->excludes(0)",
+      "expression": "let s : Set(Integer) = invalid in s->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = invalid in os->excludes(0)",
+      "expression": "let os : OrderedSet(Integer) = invalid in os->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{3, 4.0, 'test'}->excludes(invalid)",
+      "expression": "Sequence{3, 4.0, 'test'}->excludes(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, 4.0, 'test'}->excludes(invalid)",
+      "expression": "Bag{3, 4.0, 'test'}->excludes(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, 4.0, 'test'}->excludes(invalid)",
+      "expression": "Set{3, 4.0, 'test'}->excludes(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{3, 4.0, 'test'}->excludes(invalid)",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludes(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{0, invalid}->excludes(0)",
+      "expression": "Sequence{0, invalid}->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{0, invalid}->excludes(0)",
+      "expression": "Bag{0, invalid}->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{0, invalid}->excludes(0)",
+      "expression": "Set{0, invalid}->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{0, invalid}->excludes(0)",
+      "expression": "OrderedSet{0, invalid}->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->excludes(0)",
+      "expression": "let s : Sequence(Integer) = null in s->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->excludes(0)",
+      "expression": "let b : Bag(Integer) = null in b->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->excludes(0)",
+      "expression": "let s : Set(Integer) = null in s->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = null in os->excludes(0)",
+      "expression": "let os : OrderedSet(Integer) = null in os->excludes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = invalid in s->excluding('a')",
+      "expression": "let s : Sequence(String) = invalid in s->excluding('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = invalid in b->excluding('a')",
+      "expression": "let b : Bag(String) = invalid in b->excluding('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = invalid in s->excluding('a')",
+      "expression": "let s : Set(String) = invalid in s->excluding('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = invalid in o->excluding('a')",
+      "expression": "let o : OrderedSet(String) = invalid in o->excluding('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', 'b'}->excluding(invalid)",
+      "expression": "Sequence{'a', 'b'}->excluding(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{'a', 'b'}->excluding(invalid)",
+      "expression": "Bag{'a', 'b'}->excluding(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{'a', 'b'}->excluding(invalid)",
+      "expression": "Set{'a', 'b'}->excluding(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a', 'b'}->excluding(invalid)",
+      "expression": "OrderedSet{'a', 'b'}->excluding(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = null in s->excluding('a')",
+      "expression": "let s : Sequence(String) = null in s->excluding('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = null in b->excluding('a')",
+      "expression": "let b : Bag(String) = null in b->excluding('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = null in s->excluding('a')",
+      "expression": "let s : Set(String) = null in s->excluding('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = null in o->excluding('a')",
+      "expression": "let o : OrderedSet(String) = null in o->excluding('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{}->first()",
+      "expression": "Sequence{}->first()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{}->first()",
+      "expression": "OrderedSet{}->first()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->first()",
+      "expression": "let s : Sequence(Integer) = invalid in s->first()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->first()",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->first()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{1, invalid}->first()",
+      "expression": "Sequence{1, invalid}->first()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{1, invalid}->first()",
+      "expression": "OrderedSet{1, invalid}->first()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->first()",
+      "expression": "let s : Sequence(Integer) = null in s->first()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->first()",
+      "expression": "let o : OrderedSet(Integer) = null in o->first()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->flatten()",
+      "expression": "let s : Sequence(Integer) = invalid in s->flatten()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->flatten()",
+      "expression": "let b : Bag(Integer) = invalid in b->flatten()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->flatten()",
+      "expression": "let s : Set(Integer) = invalid in s->flatten()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->flatten()",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->flatten()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->flatten()",
+      "expression": "let s : Sequence(Integer) = null in s->flatten()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->flatten()",
+      "expression": "let b : Bag(Integer) = null in b->flatten()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->flatten()",
+      "expression": "let s : Set(Integer) = null in s->flatten()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->flatten()",
+      "expression": "let o : OrderedSet(Integer) = null in o->flatten()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->includesAll(Sequence{0})",
+      "expression": "let s : Sequence(Integer) = invalid in s->includesAll(Sequence{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->includesAll(Bag{0})",
+      "expression": "let b : Bag(Integer) = invalid in b->includesAll(Bag{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->includesAll(Set{0})",
+      "expression": "let s : Set(Integer) = invalid in s->includesAll(Set{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = invalid in os->includesAll(OrderedSet{0})",
+      "expression": "let os : OrderedSet(Integer) = invalid in os->includesAll(OrderedSet{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in Sequence{0}->includesAll(s)",
+      "expression": "let s : Sequence(Integer) = invalid in Sequence{0}->includesAll(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in Bag{0}->includesAll(b)",
+      "expression": "let b : Bag(Integer) = invalid in Bag{0}->includesAll(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in Set{0}->includesAll(s)",
+      "expression": "let s : Set(Integer) = invalid in Set{0}->includesAll(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = invalid in OrderedSet{0}->includesAll(os)",
+      "expression": "let os : OrderedSet(Integer) = invalid in OrderedSet{0}->includesAll(os)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{3, 4, invalid, 'test'}->includesAll(OrderedSet{'test'})",
+      "expression": "Sequence{3, 4, invalid, 'test'}->includesAll(OrderedSet{'test'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, 4, invalid, 'test'}->includesAll(Set{'test'})",
+      "expression": "Bag{3, 4, invalid, 'test'}->includesAll(Set{'test'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, 4, invalid, 'test'}->includesAll(Bag{'test'})",
+      "expression": "Set{3, 4, invalid, 'test'}->includesAll(Bag{'test'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{3, 4, invalid, 'test'}->includesAll(Sequence{'test'})",
+      "expression": "OrderedSet{3, 4, invalid, 'test'}->includesAll(Sequence{'test'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{3, 4, 'test'}->includesAll(OrderedSet{'test', invalid})",
+      "expression": "Sequence{3, 4, 'test'}->includesAll(OrderedSet{'test', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, 4, 'test'}->includesAll(Set{'test', invalid})",
+      "expression": "Bag{3, 4, 'test'}->includesAll(Set{'test', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, 4, 'test'}->includesAll(Bag{'test', invalid})",
+      "expression": "Set{3, 4, 'test'}->includesAll(Bag{'test', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{3, 4, 'test'}->includesAll(Sequence{'test', invalid})",
+      "expression": "OrderedSet{3, 4, 'test'}->includesAll(Sequence{'test', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->includesAll(Sequence{0})",
+      "expression": "let s : Sequence(Integer) = null in s->includesAll(Sequence{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->includesAll(Bag{0})",
+      "expression": "let b : Bag(Integer) = null in b->includesAll(Bag{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->includesAll(Set{0})",
+      "expression": "let s : Set(Integer) = null in s->includesAll(Set{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = null in os->includesAll(OrderedSet{0})",
+      "expression": "let os : OrderedSet(Integer) = null in os->includesAll(OrderedSet{0})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in Sequence{0}->includesAll(s)",
+      "expression": "let s : Sequence(Integer) = null in Sequence{0}->includesAll(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in Bag{0}->includesAll(b)",
+      "expression": "let b : Bag(Integer) = null in Bag{0}->includesAll(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in Set{0}->includesAll(s)",
+      "expression": "let s : Set(Integer) = null in Set{0}->includesAll(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = null in OrderedSet{0}->includesAll(os)",
+      "expression": "let os : OrderedSet(Integer) = null in OrderedSet{0}->includesAll(os)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->includes(0)",
+      "expression": "let s : Sequence(Integer) = invalid in s->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->includes(0)",
+      "expression": "let b : Bag(Integer) = invalid in b->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->includes(0)",
+      "expression": "let s : Set(Integer) = invalid in s->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = invalid in os->includes(0)",
+      "expression": "let os : OrderedSet(Integer) = invalid in os->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{3, 4.0, 'test'}->includes(invalid)",
+      "expression": "Sequence{3, 4.0, 'test'}->includes(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, 4.0, 'test'}->includes(invalid)",
+      "expression": "Bag{3, 4.0, 'test'}->includes(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, 4.0, 'test'}->includes(invalid)",
+      "expression": "Set{3, 4.0, 'test'}->includes(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{3, 4.0, 'test'}->includes(invalid)",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includes(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{0, invalid}->includes(0)",
+      "expression": "Sequence{0, invalid}->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{0, invalid}->includes(0)",
+      "expression": "Bag{0, invalid}->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{0, invalid}->includes(0)",
+      "expression": "Set{0, invalid}->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{0, invalid}->includes(0)",
+      "expression": "OrderedSet{0, invalid}->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->includes(0)",
+      "expression": "let s : Sequence(Integer) = null in s->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->includes(0)",
+      "expression": "let b : Bag(Integer) = null in b->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->includes(0)",
+      "expression": "let s : Set(Integer) = null in s->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let os : OrderedSet(Integer) = null in os->includes(0)",
+      "expression": "let os : OrderedSet(Integer) = null in os->includes(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = invalid in s->including('a')",
+      "expression": "let s : Sequence(String) = invalid in s->including('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = invalid in b->including('a')",
+      "expression": "let b : Bag(String) = invalid in b->including('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = invalid in s->including('a')",
+      "expression": "let s : Set(String) = invalid in s->including('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = invalid in o->including('a')",
+      "expression": "let o : OrderedSet(String) = invalid in o->including('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', 'b'}->including(invalid)",
+      "expression": "Sequence{'a', 'b'}->including(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{'a', 'b'}->including(invalid)",
+      "expression": "Bag{'a', 'b'}->including(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{'a', 'b'}->including(invalid)",
+      "expression": "Set{'a', 'b'}->including(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a', 'b'}->including(invalid)",
+      "expression": "OrderedSet{'a', 'b'}->including(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = null in s->including('a')",
+      "expression": "let s : Sequence(String) = null in s->including('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = null in b->including('a')",
+      "expression": "let b : Bag(String) = null in b->including('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = null in s->including('a')",
+      "expression": "let s : Set(String) = null in s->including('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = null in o->including('a')",
+      "expression": "let o : OrderedSet(String) = null in o->including('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = invalid in s->indexOf('a')",
+      "expression": "let s : Sequence(String) = invalid in s->indexOf('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = invalid in o->indexOf('a')",
+      "expression": "let o : OrderedSet(String) = invalid in o->indexOf('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', invalid}->indexOf(invalid)",
+      "expression": "Sequence{'a', invalid}->indexOf(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a', invalid}->indexOf(invalid)",
+      "expression": "OrderedSet{'a', invalid}->indexOf(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a'}->indexOf('b')",
+      "expression": "Sequence{'a'}->indexOf('b')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a'}->indexOf('b')",
+      "expression": "OrderedSet{'a'}->indexOf('b')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = null in s->indexOf('a')",
+      "expression": "let s : Sequence(String) = null in s->indexOf('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = null in o->indexOf('a')",
+      "expression": "let o : OrderedSet(String) = null in o->indexOf('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = invalid in s->insertAt(1, 'a')",
+      "expression": "let s : Sequence(String) = invalid in s->insertAt(1, 'a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = invalid in o->insertAt(1, 'a')",
+      "expression": "let o : OrderedSet(String) = invalid in o->insertAt(1, 'a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a'}->insertAt(1, invalid)",
+      "expression": "Sequence{'a'}->insertAt(1, invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a'}->insertAt(1, invalid)",
+      "expression": "OrderedSet{'a'}->insertAt(1, invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = null in s->insertAt(1, 'a')",
+      "expression": "let s : Sequence(String) = null in s->insertAt(1, 'a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = null in o->insertAt(1, 'a')",
+      "expression": "let o : OrderedSet(String) = null in o->insertAt(1, 'a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a'}->insertAt(0, 'b')",
+      "expression": "Sequence{'a'}->insertAt(0, 'b')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a'}->insertAt(0, 'b')",
+      "expression": "OrderedSet{'a'}->insertAt(0, 'b')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a'}->insertAt(3, 'b')",
+      "expression": "Sequence{'a'}->insertAt(3, 'b')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a'}->insertAt(3, 'b')",
+      "expression": "OrderedSet{'a'}->insertAt(3, 'b')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->intersection(Set{4})",
+      "expression": "let s : Set(Integer) = invalid in s->intersection(Set{4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->intersection(Bag{4})",
+      "expression": "let s : Set(Integer) = invalid in s->intersection(Bag{4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->intersection(Set{4})",
+      "expression": "let b : Bag(Integer) = invalid in b->intersection(Set{4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->intersection(Bag{4})",
+      "expression": "let b : Bag(Integer) = invalid in b->intersection(Bag{4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in Set{4}->intersection(s)",
+      "expression": "let s : Set(Integer) = invalid in Set{4}->intersection(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in Bag{4}->intersection(s)",
+      "expression": "let s : Set(Integer) = invalid in Bag{4}->intersection(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in Set{4}->intersection(b)",
+      "expression": "let b : Bag(Integer) = invalid in Set{4}->intersection(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in Bag{4}->intersection(b)",
+      "expression": "let b : Bag(Integer) = invalid in Bag{4}->intersection(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, 4}->intersection(Set{invalid})",
+      "expression": "Set{3, 4}->intersection(Set{invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, invalid}->intersection(Bag{4})",
+      "expression": "Set{3, invalid}->intersection(Bag{4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, invalid}->intersection(Set{4})",
+      "expression": "Bag{3, invalid}->intersection(Set{4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, 4}->intersection(Bag{invalid})",
+      "expression": "Bag{3, 4}->intersection(Bag{invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->intersection(Set{4})",
+      "expression": "let s : Set(Integer) = null in s->intersection(Set{4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->intersection(Bag{4})",
+      "expression": "let s : Set(Integer) = null in s->intersection(Bag{4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->intersection(Set{4})",
+      "expression": "let b : Bag(Integer) = null in b->intersection(Set{4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->intersection(Bag{4})",
+      "expression": "let b : Bag(Integer) = null in b->intersection(Bag{4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in Set{4}->intersection(s)",
+      "expression": "let s : Set(Integer) = null in Set{4}->intersection(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in Bag{4}->intersection(s)",
+      "expression": "let s : Set(Integer) = null in Bag{4}->intersection(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in Set{4}->intersection(b)",
+      "expression": "let b : Bag(Integer) = null in Set{4}->intersection(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in Bag{4}->intersection(b)",
+      "expression": "let b : Bag(Integer) = null in Bag{4}->intersection(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->isEmpty()",
+      "expression": "let s : Sequence(Integer) = invalid in s->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->isEmpty()",
+      "expression": "let b : Bag(Integer) = invalid in b->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->isEmpty()",
+      "expression": "let s : Set(Integer) = invalid in s->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->isEmpty()",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{invalid}->isEmpty()",
+      "expression": "Sequence{invalid}->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{invalid}->isEmpty()",
+      "expression": "Bag{invalid}->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{invalid}->isEmpty()",
+      "expression": "Set{invalid}->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{invalid}->isEmpty()",
+      "expression": "OrderedSet{invalid}->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid->isEmpty()",
+      "expression": "invalid->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->isEmpty()",
+      "expression": "let s : Sequence(Integer) = null in s->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->isEmpty()",
+      "expression": "let b : Bag(Integer) = null in b->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->isEmpty()",
+      "expression": "let s : Set(Integer) = null in s->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->isEmpty()",
+      "expression": "let o : OrderedSet(Integer) = null in o->isEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{}->last()",
+      "expression": "Sequence{}->last()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{}->last()",
+      "expression": "OrderedSet{}->last()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->last()",
+      "expression": "let s : Sequence(Integer) = invalid in s->last()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->last()",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->last()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{invalid, 1}->last()",
+      "expression": "Sequence{invalid, 1}->last()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{invalid, 1}->last()",
+      "expression": "OrderedSet{invalid, 1}->last()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->last()",
+      "expression": "let s : Sequence(Integer) = null in s->last()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->last()",
+      "expression": "let o : OrderedSet(Integer) = null in o->last()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = invalid in s - Set{'c'}",
+      "expression": "let s : Set(String) = invalid in s - Set{'c'}",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = invalid in Set{'a'} - s",
+      "expression": "let s : Set(String) = invalid in Set{'a'} - s",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{'a', invalid} - Set{'c', invalid}",
+      "expression": "Set{'a', invalid} - Set{'c', invalid}",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{'a', invalid} - Set{'c', 'a'}",
+      "expression": "Set{'a', invalid} - Set{'c', 'a'}",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = null in s - Set{'c', null}",
+      "expression": "let s : Set(String) = null in s - Set{'c', null}",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = null in Set{'a', null} - s",
+      "expression": "let s : Set(String) = null in Set{'a', null} - s",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->notEmpty()",
+      "expression": "let s : Sequence(Integer) = invalid in s->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->notEmpty()",
+      "expression": "let b : Bag(Integer) = invalid in b->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->notEmpty()",
+      "expression": "let s : Set(Integer) = invalid in s->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->notEmpty()",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{invalid}->notEmpty()",
+      "expression": "Sequence{invalid}->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{invalid}->notEmpty()",
+      "expression": "Bag{invalid}->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{invalid}->notEmpty()",
+      "expression": "Set{invalid}->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{invalid}->notEmpty()",
+      "expression": "OrderedSet{invalid}->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid->notEmpty()",
+      "expression": "invalid->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->notEmpty()",
+      "expression": "let s : Sequence(Integer) = null in s->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->notEmpty()",
+      "expression": "let b : Bag(Integer) = null in b->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->notEmpty()",
+      "expression": "let s : Set(Integer) = null in s->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->notEmpty()",
+      "expression": "let o : OrderedSet(Integer) = null in o->notEmpty()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s <> Sequence{5}",
+      "expression": "let s : Sequence(Integer) = invalid in s <> Sequence{5}",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in Bag{5} <> b",
+      "expression": "let b : Bag(Integer) = invalid in Bag{5} <> b",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s <> Set{5}",
+      "expression": "let s : Set(Integer) = invalid in s <> Set{5}",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in OrderedSet{5} <> o",
+      "expression": "let o : OrderedSet(Integer) = invalid in OrderedSet{5} <> o",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s1 : Sequence(Integer) = invalid, s2 : Sequence(Integer) = invalid in s1 <> s2",
+      "expression": "let s1 : Sequence(Integer) = invalid, s2 : Sequence(Integer) = invalid in s1 <> s2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b1 : Bag(Integer) = invalid, b2 : Bag(Integer) = invalid in b1 <> b2",
+      "expression": "let b1 : Bag(Integer) = invalid, b2 : Bag(Integer) = invalid in b1 <> b2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s1 : Set(Integer) = invalid, s2 : Set(Integer) = invalid in s1 <> s2",
+      "expression": "let s1 : Set(Integer) = invalid, s2 : Set(Integer) = invalid in s1 <> s2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o1 : OrderedSet(Integer) = invalid, o2 : OrderedSet(Integer) = invalid in o1 <> o2",
+      "expression": "let o1 : OrderedSet(Integer) = invalid, o2 : OrderedSet(Integer) = invalid in o1 <> o2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = invalid in s->prepend('a')",
+      "expression": "let s : Sequence(String) = invalid in s->prepend('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = invalid in o->prepend('a')",
+      "expression": "let o : OrderedSet(String) = invalid in o->prepend('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', 'b'}->prepend(invalid)",
+      "expression": "Sequence{'a', 'b'}->prepend(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a', 'b'}->prepend(invalid)",
+      "expression": "OrderedSet{'a', 'b'}->prepend(invalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = null in s->prepend('a')",
+      "expression": "let s : Sequence(String) = null in s->prepend('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = null in o->prepend('a')",
+      "expression": "let o : OrderedSet(String) = null in o->prepend('a')",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in OrderedSet{3, 4}->product(s)",
+      "expression": "let s : Sequence(Integer) = invalid in OrderedSet{3, 4}->product(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in Set{3, 4}->product(b)",
+      "expression": "let b : Bag(Integer) = invalid in Set{3, 4}->product(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in Bag{3, 4}->product(s)",
+      "expression": "let s : Set(Integer) = invalid in Bag{3, 4}->product(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in Sequence{3, 4}->product(o)",
+      "expression": "let o : OrderedSet(Integer) = invalid in Sequence{3, 4}->product(o)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->product(OrderedSet{3, 4})",
+      "expression": "let s : Sequence(Integer) = invalid in s->product(OrderedSet{3, 4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->product(Set{3, 4})",
+      "expression": "let b : Bag(Integer) = invalid in b->product(Set{3, 4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->product(Bag{3, 4})",
+      "expression": "let s : Set(Integer) = invalid in s->product(Bag{3, 4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->product(Sequence{3, 4})",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->product(Sequence{3, 4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{3, 4}->product(OrderedSet{invalid})",
+      "expression": "Sequence{3, 4}->product(OrderedSet{invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{3, 4}->product(Set{invalid})",
+      "expression": "Bag{3, 4}->product(Set{invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{3, 4}->product(Bag{invalid})",
+      "expression": "Set{3, 4}->product(Bag{invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{3, 4}->product(Sequence{invalid})",
+      "expression": "OrderedSet{3, 4}->product(Sequence{invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{invalid, 4}->product(Sequence{3})",
+      "expression": "Sequence{invalid, 4}->product(Sequence{3})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{invalid, 4}->product(Set{3})",
+      "expression": "Bag{invalid, 4}->product(Set{3})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{invalid, 4}->product(Bag{3})",
+      "expression": "Set{invalid, 4}->product(Bag{3})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{invalid, 4}->product(Sequence{3})",
+      "expression": "OrderedSet{invalid, 4}->product(Sequence{3})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in OrderedSet{3, 4}->product(s)",
+      "expression": "let s : Sequence(Integer) = null in OrderedSet{3, 4}->product(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in Set{3, 4}->product(b)",
+      "expression": "let b : Bag(Integer) = null in Set{3, 4}->product(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in Bag{3, 4}->product(s)",
+      "expression": "let s : Set(Integer) = null in Bag{3, 4}->product(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in Sequence{3, 4}->product(o)",
+      "expression": "let o : OrderedSet(Integer) = null in Sequence{3, 4}->product(o)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->product(OrderedSet{3, 4})",
+      "expression": "let s : Sequence(Integer) = null in s->product(OrderedSet{3, 4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->product(Set{3, 4})",
+      "expression": "let b : Bag(Integer) = null in b->product(Set{3, 4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->product(Bag{3, 4})",
+      "expression": "let s : Set(Integer) = null in s->product(Bag{3, 4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->product(Sequence{3, 4})",
+      "expression": "let o : OrderedSet(Integer) = null in o->product(Sequence{3, 4})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : String = invalid in s->size()",
+      "expression": "let s : String = invalid in s->size()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->size()",
+      "expression": "let s : Sequence(Integer) = invalid in s->size()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a', 'b', invalid}->size()",
+      "expression": "OrderedSet{'a', 'b', invalid}->size()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{'a', 'b', invalid}->size()",
+      "expression": "Set{'a', 'b', invalid}->size()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{'a', 'b', invalid}->size()",
+      "expression": "Bag{'a', 'b', invalid}->size()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', 'b', invalid}->size()",
+      "expression": "Sequence{'a', 'b', invalid}->size()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->size()",
+      "expression": "let s : Sequence(Integer) = null in s->size()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(2, 1)",
+      "expression": "OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(2, 1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = invalid in o->subOrderedSet(1, 1)",
+      "expression": "let o : OrderedSet(String) = invalid in o->subOrderedSet(1, 1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(String) = null in o->subOrderedSet(1, 1)",
+      "expression": "let o : OrderedSet(String) = null in o->subOrderedSet(1, 1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(0, 1)",
+      "expression": "OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(0, 1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(4, 5)",
+      "expression": "OrderedSet{'a', 'b', 'c', 'd'}->subOrderedSet(4, 5)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', 'b', 'c', 'd'}->subSequence(2, 1)",
+      "expression": "Sequence{'a', 'b', 'c', 'd'}->subSequence(2, 1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : Sequence(String) = invalid in o->subSequence(1, 1)",
+      "expression": "let o : Sequence(String) = invalid in o->subSequence(1, 1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : Sequence(String) = null in o->subSequence(1, 1)",
+      "expression": "let o : Sequence(String) = null in o->subSequence(1, 1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', 'b', 'c', 'd'}->subSequence(0, 1)",
+      "expression": "Sequence{'a', 'b', 'c', 'd'}->subSequence(0, 1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', 'b', 'c', 'd'}->subSequence(4, 5)",
+      "expression": "Sequence{'a', 'b', 'c', 'd'}->subSequence(4, 5)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = invalid in s->sum()",
+      "expression": "let s : Sequence(Integer) = invalid in s->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = invalid in b->sum()",
+      "expression": "let b : Bag(Integer) = invalid in b->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = invalid in s->sum()",
+      "expression": "let s : Set(Integer) = invalid in s->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = invalid in o->sum()",
+      "expression": "let o : OrderedSet(Integer) = invalid in o->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{4.0, invalid, 5.0}->sum()",
+      "expression": "Sequence{4.0, invalid, 5.0}->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{4, invalid, 5}->sum()",
+      "expression": "Bag{4, invalid, 5}->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{4, invalid, 5}->sum()",
+      "expression": "Set{4, invalid, 5}->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{4.0, invalid, 5.0}->sum()",
+      "expression": "OrderedSet{4.0, invalid, 5.0}->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(Integer) = null in s->sum()",
+      "expression": "let s : Sequence(Integer) = null in s->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(Integer) = null in b->sum()",
+      "expression": "let b : Bag(Integer) = null in b->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(Integer) = null in s->sum()",
+      "expression": "let s : Set(Integer) = null in s->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let o : OrderedSet(Integer) = null in o->sum()",
+      "expression": "let o : OrderedSet(Integer) = null in o->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{4.0, null, 5.0}->sum()",
+      "expression": "Sequence{4.0, null, 5.0}->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{4, null, 5}->sum()",
+      "expression": "Bag{4, null, 5}->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{4, null, 5}->sum()",
+      "expression": "Set{4, null, 5}->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::OrderedSet{4.0, null, 5.0}->sum()",
+      "expression": "OrderedSet{4.0, null, 5.0}->sum()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = invalid in s->symmetricDifference(Set{'a'})",
+      "expression": "let s : Set(String) = invalid in s->symmetricDifference(Set{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{'a', invalid, 'b'}->symmetricDifference(Set{'b', 'c'})",
+      "expression": "Set{'a', invalid, 'b'}->symmetricDifference(Set{'b', 'c'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = null in s->symmetricDifference(Set{'a'})",
+      "expression": "let s : Set(String) = null in s->symmetricDifference(Set{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = invalid in s->union(Set{'a'})",
+      "expression": "let s : Set(String) = invalid in s->union(Set{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = invalid in s->union(Bag{'a'})",
+      "expression": "let s : Set(String) = invalid in s->union(Bag{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = invalid in b->union(Bag{'a'})",
+      "expression": "let b : Bag(String) = invalid in b->union(Bag{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = invalid in b->union(Set{'a'})",
+      "expression": "let b : Bag(String) = invalid in b->union(Set{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = invalid in s->union(Sequence{'a'})",
+      "expression": "let s : Sequence(String) = invalid in s->union(Sequence{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = invalid in Set{'a'}->union(s)",
+      "expression": "let s : Set(String) = invalid in Set{'a'}->union(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = invalid in Bag{'a'}->union(s)",
+      "expression": "let s : Set(String) = invalid in Bag{'a'}->union(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = invalid in Bag{'a'}->union(b)",
+      "expression": "let b : Bag(String) = invalid in Bag{'a'}->union(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = invalid in Set{'a'}->union(b)",
+      "expression": "let b : Bag(String) = invalid in Set{'a'}->union(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = invalid in Sequence{'a'}->union(s)",
+      "expression": "let s : Sequence(String) = invalid in Sequence{'a'}->union(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{'a', invalid}->union(Set{'b', invalid})",
+      "expression": "Set{'a', invalid}->union(Set{'b', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Set{'a', invalid}->union(Bag{'b', invalid})",
+      "expression": "Set{'a', invalid}->union(Bag{'b', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{'a', invalid}->union(Bag{'b', invalid})",
+      "expression": "Bag{'a', invalid}->union(Bag{'b', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Bag{'a', invalid}->union(Set{'b', invalid})",
+      "expression": "Bag{'a', invalid}->union(Set{'b', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{'a', invalid}->union(Sequence{'b', invalid})",
+      "expression": "Sequence{'a', invalid}->union(Sequence{'b', invalid})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = null in s->union(Set{'a'})",
+      "expression": "let s : Set(String) = null in s->union(Set{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = null in s->union(Bag{'a'})",
+      "expression": "let s : Set(String) = null in s->union(Bag{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = null in b->union(Bag{'a'})",
+      "expression": "let b : Bag(String) = null in b->union(Bag{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = null in b->union(Set{'a'})",
+      "expression": "let b : Bag(String) = null in b->union(Set{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = null in s->union(Sequence{'a'})",
+      "expression": "let s : Sequence(String) = null in s->union(Sequence{'a'})",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = null in Set{'a'}->union(s)",
+      "expression": "let s : Set(String) = null in Set{'a'}->union(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Set(String) = null in Bag{'a'}->union(s)",
+      "expression": "let s : Set(String) = null in Bag{'a'}->union(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = null in Bag{'a'}->union(b)",
+      "expression": "let b : Bag(String) = null in Bag{'a'}->union(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let b : Bag(String) = null in Set{'a'}->union(b)",
+      "expression": "let b : Bag(String) = null in Set{'a'}->union(b)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let s : Sequence(String) = null in Sequence{'a'}->union(s)",
+      "expression": "let s : Sequence(String) = null in Sequence{'a'}->union(s)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "containsAll::Set{1, 2.0, '3'}->asOrderedSet()",
+      "expression": "Set{1, 2.0, '3'}->asOrderedSet()",
+      "expected": {
+        "type": "ContainsAll",
+        "expression": "OrderedSet{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "containsAll::Bag{1, 2.0, '3'}->asOrderedSet()",
+      "expression": "Bag{1, 2.0, '3'}->asOrderedSet()",
+      "expected": {
+        "type": "ContainsAll",
+        "expression": "OrderedSet{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "containsAll::Bag{1, 2.0, '3'}->asSequence()",
+      "expression": "Bag{1, 2.0, '3'}->asSequence()",
+      "expected": {
+        "type": "ContainsAll",
+        "expression": "Sequence{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "containsAll::Set{1, 2.0, '3'}->asSequence()",
+      "expression": "Set{1, 2.0, '3'}->asSequence()",
+      "expected": {
+        "type": "ContainsAll",
+        "expression": "Sequence{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "containsAll::Bag{1, 2.0, '3'}->asSet()",
+      "expression": "Bag{1, 2.0, '3'}->asSet()",
+      "expected": {
+        "type": "ContainsAll",
+        "expression": "Set{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "containsAll::Set{1, 2.0, '3'}->asSet()",
+      "expression": "Set{1, 2.0, '3'}->asSet()",
+      "expected": {
+        "type": "ContainsAll",
+        "expression": "Set{1, 2.0, '3'}"
+      }
+    },
+    {
+      "name": "result::Sequence{}->asBag()",
+      "expression": "Sequence{}->asBag()",
+      "expected": {
+        "type": "Bag",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{}->asBag()",
+      "expression": "Bag{}->asBag()",
+      "expected": {
+        "type": "Bag",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Set{}->asBag()",
+      "expression": "Set{}->asBag()",
+      "expected": {
+        "type": "Bag",
+        "value": []
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->asBag()",
+      "expression": "OrderedSet{}->asBag()",
+      "expected": {
+        "type": "Bag",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Sequence{}->asOrderedSet()",
+      "expression": "Sequence{}->asOrderedSet()",
+      "expected": {
+        "type": "OrderedSet",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{}->asOrderedSet()",
+      "expression": "Bag{}->asOrderedSet()",
+      "expected": {
+        "type": "OrderedSet",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Set{}->asOrderedSet()",
+      "expression": "Set{}->asOrderedSet()",
+      "expected": {
+        "type": "OrderedSet",
+        "value": []
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->asOrderedSet()",
+      "expression": "OrderedSet{}->asOrderedSet()",
+      "expected": {
+        "type": "OrderedSet",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Sequence{}->asSequence()",
+      "expression": "Sequence{}->asSequence()",
+      "expected": {
+        "type": "Sequence",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{}->asSequence()",
+      "expression": "Bag{}->asSequence()",
+      "expected": {
+        "type": "Sequence",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Set{}->asSequence()",
+      "expression": "Set{}->asSequence()",
+      "expected": {
+        "type": "Sequence",
+        "value": []
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->asSequence()",
+      "expression": "OrderedSet{}->asSequence()",
+      "expected": {
+        "type": "Sequence",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Sequence{}->asSet()",
+      "expression": "Sequence{}->asSet()",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{}->asSet()",
+      "expression": "Bag{}->asSet()",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Set{}->asSet()",
+      "expression": "Set{}->asSet()",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->asSet()",
+      "expression": "OrderedSet{}->asSet()",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Sequence{'a', 'b'}->at(1)",
+      "expression": "Sequence{'a', 'b'}->at(1)",
+      "expected": {
+        "type": "String",
+        "value": "a"
+      }
+    },
+    {
+      "name": "result::OrderedSet{'a', 'b'}->at(2)",
+      "expression": "OrderedSet{'a', 'b'}->at(2)",
+      "expected": {
+        "type": "String",
+        "value": "b"
+      }
+    },
+    {
+      "name": "result::Sequence{null, 'a'}->at(1)",
+      "expression": "Sequence{null, 'a'}->at(1)",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "result::OrderedSet{null, 'a'}->at(1)",
+      "expression": "OrderedSet{null, 'a'}->at(1)",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "result::Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count(3)",
+      "expression": "Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count(3)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count(4.0)",
+      "expression": "Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count(4.0)",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count('test')",
+      "expression": "Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count('test')",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count(3)",
+      "expression": "Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count(3)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count(4.0)",
+      "expression": "Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count(4.0)",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count('test')",
+      "expression": "Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count('test')",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::Set{3, 'test', 4.0, 4, 4.0, 'test'}->count(3)",
+      "expression": "Set{3, 'test', 4.0, 4, 4.0, 'test'}->count(3)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::Set{3, 'test', 4.0, 4, 4.0, 'test'}->count('test')",
+      "expression": "Set{3, 'test', 4.0, 4, 4.0, 'test'}->count('test')",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 'test', 4.0, 4, 4.0, 'test'}->count(3)",
+      "expression": "OrderedSet{3, 'test', 4.0, 4, 4.0, 'test'}->count(3)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 'test', 4.0, 4, 4.0, 'test'}->count('test')",
+      "expression": "OrderedSet{3, 'test', 4.0, 4, 4.0, 'test'}->count('test')",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count(0)",
+      "expression": "Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count(0)",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count(0)",
+      "expression": "Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count(0)",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::Set{3, 'test', 4.0, 4, 4.0, 'test'}->count(0)",
+      "expression": "Set{3, 'test', 4.0, 4, 4.0, 'test'}->count(0)",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 'test', 4.0, 4, 4.0, 'test'}->count(0)",
+      "expression": "OrderedSet{3, 'test', 4.0, 4, 4.0, 'test'}->count(0)",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count(null)",
+      "expression": "Sequence{3, 'test', 4.0, 4, 4.0, 'test'}->count(null)",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count(null)",
+      "expression": "Bag{3, 'test', 4.0, 4, 4.0, 'test'}->count(null)",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::Set{3, 'test', 4.0, 4, 4.0, 'test'}->count(null)",
+      "expression": "Set{3, 'test', 4.0, 4, 4.0, 'test'}->count(null)",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 'test', 4.0, 4, 4.0, 'test'}->count(null)",
+      "expression": "OrderedSet{3, 'test', 4.0, 4, 4.0, 'test'}->count(null)",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::Sequence{3, null, 4.0, null, 'test'}->count(null)",
+      "expression": "Sequence{3, null, 4.0, null, 'test'}->count(null)",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::Bag{3, null, 4.0, null, 'test'}->count(null)",
+      "expression": "Bag{3, null, 4.0, null, 'test'}->count(null)",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::Set{3, null, 4.0, null, 'test'}->count(null)",
+      "expression": "Set{3, null, 4.0, null, 'test'}->count(null)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, null, 4.0, null, 'test'}->count(null)",
+      "expression": "OrderedSet{3, null, 4.0, null, 'test'}->count(null)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::Sequence{1, 2.0, '3'}->first()",
+      "expression": "Sequence{1, 2.0, '3'}->first()",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::OrderedSet{1, 2.0, '3'}->first()",
+      "expression": "OrderedSet{1, 2.0, '3'}->first()",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::Sequence{null}->first()",
+      "expression": "Sequence{null}->first()",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "result::OrderedSet{null}->first()",
+      "expression": "OrderedSet{null}->first()",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "result::Sequence{}->flatten()",
+      "expression": "Sequence{}->flatten()",
+      "expected": {
+        "type": "Sequence",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{}->flatten()",
+      "expression": "Bag{}->flatten()",
+      "expected": {
+        "type": "Bag",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Set{}->flatten()",
+      "expression": "Set{}->flatten()",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->flatten()",
+      "expression": "OrderedSet{}->flatten()",
+      "expected": {
+        "type": "OrderedSet",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Sequence{'a', 'b'}->indexOf('a')",
+      "expression": "Sequence{'a', 'b'}->indexOf('a')",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::OrderedSet{'a', 'b'}->indexOf('b')",
+      "expression": "OrderedSet{'a', 'b'}->indexOf('b')",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::Sequence{null, 'a'}->indexOf(null)",
+      "expression": "Sequence{null, 'a'}->indexOf(null)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::OrderedSet{null, 'a'}->indexOf(null)",
+      "expression": "OrderedSet{null, 'a'}->indexOf(null)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::Set{3, 4}->intersection(Set{})",
+      "expression": "Set{3, 4}->intersection(Set{})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Set{3, 4}->intersection(Bag{})",
+      "expression": "Set{3, 4}->intersection(Bag{})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{3, 4}->intersection(Bag{})",
+      "expression": "Bag{3, 4}->intersection(Bag{})",
+      "expected": {
+        "type": "Bag",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{3, 4}->intersection(Set{})",
+      "expression": "Bag{3, 4}->intersection(Set{})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::let s:Set(Integer)=Set{} in s->intersection(Set{3, 4})",
+      "expression": "let s:Set(Integer)=Set{} in s->intersection(Set{3, 4})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::let s:Set(Integer)=Set{} in s->intersection(Bag{3, 4})",
+      "expression": "let s:Set(Integer)=Set{} in s->intersection(Bag{3, 4})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::let b:Bag(Integer)=Bag{} in b->intersection(Bag{3, 4})",
+      "expression": "let b:Bag(Integer)=Bag{} in b->intersection(Bag{3, 4})",
+      "expected": {
+        "type": "Bag",
+        "value": []
+      }
+    },
+    {
+      "name": "result::let b:Bag(Integer)=Bag{} in b->intersection(Set{3, 4})",
+      "expression": "let b:Bag(Integer)=Bag{} in b->intersection(Set{3, 4})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Set{'a', 'b'}->intersection(Set{'c', 'd'})",
+      "expression": "Set{'a', 'b'}->intersection(Set{'c', 'd'})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Set{'a', 'b'}->intersection(Bag{'c', 'd'})",
+      "expression": "Set{'a', 'b'}->intersection(Bag{'c', 'd'})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{'a', 'b'}->intersection(Set{'c', 'd'})",
+      "expression": "Bag{'a', 'b'}->intersection(Set{'c', 'd'})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{'a', 'b'}->intersection(Bag{'c', 'd'})",
+      "expression": "Bag{'a', 'b'}->intersection(Bag{'c', 'd'})",
+      "expected": {
+        "type": "Bag",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Sequence{1, 2.0, '3'}->last()",
+      "expression": "Sequence{1, 2.0, '3'}->last()",
+      "expected": {
+        "type": "String",
+        "value": "3"
+      }
+    },
+    {
+      "name": "result::OrderedSet{1, 2.0, '3'}->last()",
+      "expression": "OrderedSet{1, 2.0, '3'}->last()",
+      "expected": {
+        "type": "String",
+        "value": "3"
+      }
+    },
+    {
+      "name": "result::Sequence{null}->last()",
+      "expression": "Sequence{null}->last()",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "result::OrderedSet{null}->last()",
+      "expression": "OrderedSet{null}->last()",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4}->product(OrderedSet{})",
+      "expression": "Sequence{3, 4}->product(OrderedSet{})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{3, 4}->product(Set{})",
+      "expression": "Bag{3, 4}->product(Set{})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Set{3, 4}->product(Bag{})",
+      "expression": "Set{3, 4}->product(Bag{})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4}->product(Sequence{})",
+      "expression": "OrderedSet{3, 4}->product(Sequence{})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Sequence{}->product(OrderedSet{3, 4})",
+      "expression": "Sequence{}->product(OrderedSet{3, 4})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Bag{}->product(Set{3, 4})",
+      "expression": "Bag{}->product(Set{3, 4})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Set{}->product(Bag{3, 4})",
+      "expression": "Set{}->product(Bag{3, 4})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->product(Sequence{3, 4})",
+      "expression": "OrderedSet{}->product(Sequence{3, 4})",
+      "expected": {
+        "type": "Set",
+        "value": []
+      }
+    },
+    {
+      "name": "result::Sequence{4, 4, 5, 'test'}->size()",
+      "expression": "Sequence{4, 4, 5, 'test'}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
+    },
+    {
+      "name": "result::Bag{4, 4, 5, 'test'}->size()",
+      "expression": "Bag{4, 4, 5, 'test'}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
+    },
+    {
+      "name": "result::Set{4, 4, 5, 'test'}->size()",
+      "expression": "Set{4, 4, 5, 'test'}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 4, 5, 'test'}->size()",
+      "expression": "OrderedSet{4, 4, 5, 'test'}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::Sequence{}->size()",
+      "expression": "Sequence{}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::Bag{}->size()",
+      "expression": "Bag{}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::Set{}->size()",
+      "expression": "Set{}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->size()",
+      "expression": "OrderedSet{}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::let s : String = null in s->size()",
+      "expression": "let s : String = null in s->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::Sequence{'a', 'b', null, null}->size()",
+      "expression": "Sequence{'a', 'b', null, null}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
+    },
+    {
+      "name": "result::Bag{'a', 'b', null, null}->size()",
+      "expression": "Bag{'a', 'b', null, null}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
+    },
+    {
+      "name": "result::Set{'a', 'b', null, null}->size()",
+      "expression": "Set{'a', 'b', null, null}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::OrderedSet{'a', 'b', null, null}->size()",
+      "expression": "OrderedSet{'a', 'b', null, null}->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::let s : Sequence(Integer) = Sequence{} in s->sum()",
+      "expression": "let s : Sequence(Integer) = Sequence{} in s->sum()",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::let o : OrderedSet(Integer) = OrderedSet{} in o->sum()",
+      "expression": "let o : OrderedSet(Integer) = OrderedSet{} in o->sum()",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::Bag{4, 4, 5}->sum()",
+      "expression": "Bag{4, 4, 5}->sum()",
+      "expected": {
+        "type": "Integer",
+        "value": 13
+      }
+    },
+    {
+      "name": "result::Set{4, 4, 5.0}->sum()",
+      "expression": "Set{4, 4, 5.0}->sum()",
+      "expected": {
+        "type": "Real",
+        "value": 9.0
+      }
+    },
+    {
+      "name": "result::4->sum()",
+      "expression": "4->sum()",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
+    }
+  ]
+}

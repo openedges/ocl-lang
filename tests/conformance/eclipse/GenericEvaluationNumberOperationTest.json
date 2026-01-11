@@ -1,0 +1,2420 @@
+{
+  "suite": "GenericEvaluationNumberOperationTest",
+  "tests": [
+    {
+      "name": "invalid::let i : Integer = invalid in i.abs()",
+      "expression": "let i : Integer = invalid in i.abs()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r.abs()",
+      "expression": "let r : Real = invalid in r.abs()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i.abs()",
+      "expression": "let i : Integer = null in i.abs()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r.abs()",
+      "expression": "let r : Real = null in r.abs()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.div(0)",
+      "expression": "1.div(0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1 / 0",
+      "expression": "1 / 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.0 / 0",
+      "expression": "1.0 / 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1 / 0.0",
+      "expression": "1 / 0.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.0 / 0.0",
+      "expression": "1.0 / 0.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 1 / i",
+      "expression": "let i : Integer = invalid in 1 / i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i / 1",
+      "expression": "let i : Integer = invalid in i / 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in 1 / r",
+      "expression": "let r : Real = invalid in 1 / r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r / 1",
+      "expression": "let r : Real = invalid in r / 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1 / i2",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1 / i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1 / r2",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1 / r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 1 / i",
+      "expression": "let i : Integer = null in 1 / i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i / 1",
+      "expression": "let i : Integer = null in i / 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in 1 / r",
+      "expression": "let r : Real = null in 1 / r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r / 1",
+      "expression": "let r : Real = null in r / 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1 / i2",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1 / i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = null, r2 : Real = null in r1 / r2",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1 / r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 1.div(i)",
+      "expression": "let i : Integer = invalid in 1.div(i)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i.div(1)",
+      "expression": "let i : Integer = invalid in i.div(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1.div(i2)",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1.div(i2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 1.div(i)",
+      "expression": "let i : Integer = null in 1.div(i)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i.div(1)",
+      "expression": "let i : Integer = null in i.div(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1.div(i2)",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1.div(i2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i = 0",
+      "expression": "let i : Integer = invalid in i = 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in -1 = i",
+      "expression": "let i : Integer = invalid in -1 = i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r = 0.0",
+      "expression": "let r : Real = invalid in r = 0.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in -1.0 = r",
+      "expression": "let r : Real = invalid in -1.0 = r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1 = i2",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1 = i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1 = r2",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1 = r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i.floor()",
+      "expression": "let i : Integer = invalid in i.floor()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r.floor()",
+      "expression": "let r : Real = invalid in r.floor()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i.floor()",
+      "expression": "let i : Integer = null in i.floor()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r.floor()",
+      "expression": "let r : Real = null in r.floor()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i > 0",
+      "expression": "let i : Integer = invalid in i > 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 0 > i",
+      "expression": "let i : Integer = invalid in 0 > i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r > 0",
+      "expression": "let r : Real = invalid in r > 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in 0 > r",
+      "expression": "let r : Real = invalid in 0 > r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1 > i2",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1 > i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1 > r2",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1 > r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i > 0",
+      "expression": "let i : Integer = null in i > 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 0 > i",
+      "expression": "let i : Integer = null in 0 > i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r > 0",
+      "expression": "let r : Real = null in r > 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in 0 > r",
+      "expression": "let r : Real = null in 0 > r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1 > i2",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1 > i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = null, r2 : Real = null in r1 > r2",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1 > r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i >= 0",
+      "expression": "let i : Integer = invalid in i >= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 0 >= i",
+      "expression": "let i : Integer = invalid in 0 >= i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r >= 0",
+      "expression": "let r : Real = invalid in r >= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in 0 >= r",
+      "expression": "let r : Real = invalid in 0 >= r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1 >= i2",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1 >= i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1 >= r2",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1 >= r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i >= 0",
+      "expression": "let i : Integer = null in i >= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 0 >= i",
+      "expression": "let i : Integer = null in 0 >= i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r >= 0",
+      "expression": "let r : Real = null in r >= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in 0 >= r",
+      "expression": "let r : Real = null in 0 >= r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1 >= i2",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1 >= i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = null, r2 : Real = null in r1 >= r2",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1 >= r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i < 0",
+      "expression": "let i : Integer = invalid in i < 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 0 < i",
+      "expression": "let i : Integer = invalid in 0 < i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r < 0",
+      "expression": "let r : Real = invalid in r < 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in 0 < r",
+      "expression": "let r : Real = invalid in 0 < r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1 < i2",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1 < i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1 < r2",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1 < r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i < 0",
+      "expression": "let i : Integer = null in i < 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 0 < i",
+      "expression": "let i : Integer = null in 0 < i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r < 0",
+      "expression": "let r : Real = null in r < 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in 0 < r",
+      "expression": "let r : Real = null in 0 < r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1 < i2",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1 < i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = null, r2 : Real = null in r1 < r2",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1 < r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i <= 0",
+      "expression": "let i : Integer = invalid in i <= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 0 <= i",
+      "expression": "let i : Integer = invalid in 0 <= i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r <= 0",
+      "expression": "let r : Real = invalid in r <= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in 0 <= r",
+      "expression": "let r : Real = invalid in 0 <= r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1 <= i2",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1 <= i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1 <= r2",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1 <= r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i <= 0",
+      "expression": "let i : Integer = null in i <= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 0 <= i",
+      "expression": "let i : Integer = null in 0 <= i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r <= 0",
+      "expression": "let r : Real = null in r <= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in 0 <= r",
+      "expression": "let r : Real = null in 0 <= r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1 <= i2",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1 <= i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = null, r2 : Real = null in r1 <= r2",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1 <= r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 1.max(i)",
+      "expression": "let i : Integer = invalid in 1.max(i)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i.max(1)",
+      "expression": "let i : Integer = invalid in i.max(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in 1.max(r)",
+      "expression": "let r : Real = invalid in 1.max(r)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r.max(1)",
+      "expression": "let r : Real = invalid in r.max(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1.max(i2)",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1.max(i2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1.max(r2)",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1.max(r2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 1.max(i)",
+      "expression": "let i : Integer = null in 1.max(i)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i.max(1)",
+      "expression": "let i : Integer = null in i.max(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in 1.max(r)",
+      "expression": "let r : Real = null in 1.max(r)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r.max(1)",
+      "expression": "let r : Real = null in r.max(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1.max(i2)",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1.max(i2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = null, r2 : Real = null in r1.max(r2)",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1.max(r2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 1.min(i)",
+      "expression": "let i : Integer = invalid in 1.min(i)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i.min(1)",
+      "expression": "let i : Integer = invalid in i.min(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in 1.min(r)",
+      "expression": "let r : Real = invalid in 1.min(r)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r.min(1)",
+      "expression": "let r : Real = invalid in r.min(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1.min(i2)",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1.min(i2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1.min(r2)",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1.min(r2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 1.min(i)",
+      "expression": "let i : Integer = null in 1.min(i)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i.min(1)",
+      "expression": "let i : Integer = null in i.min(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in 1.min(r)",
+      "expression": "let r : Real = null in 1.min(r)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r.min(1)",
+      "expression": "let r : Real = null in r.min(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1.min(i2)",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1.min(i2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = null, r2 : Real = null in r1.min(r2)",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1.min(r2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 1 - i",
+      "expression": "let i : Integer = invalid in 1 - i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i - 1",
+      "expression": "let i : Integer = invalid in i - 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in 1 - r",
+      "expression": "let r : Real = invalid in 1 - r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r - 1",
+      "expression": "let r : Real = invalid in r - 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1 - i2",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1 - i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1 - r2",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1 - r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 1 - i",
+      "expression": "let i : Integer = null in 1 - i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i - 1",
+      "expression": "let i : Integer = null in i - 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in 1 - r",
+      "expression": "let r : Real = null in 1 - r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r - 1",
+      "expression": "let r : Real = null in r - 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1 - i2",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1 - i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = null, r2 : Real = null in r1 - r2",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1 - r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 1.mod(i)",
+      "expression": "let i : Integer = invalid in 1.mod(i)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i.mod(1)",
+      "expression": "let i : Integer = invalid in i.mod(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1.mod(i2)",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1.mod(i2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 1.mod(i)",
+      "expression": "let i : Integer = null in 1.mod(i)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i.mod(1)",
+      "expression": "let i : Integer = null in i.mod(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1.mod(i2)",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1.mod(i2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in -i",
+      "expression": "let i : Integer = invalid in -i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in -r",
+      "expression": "let r : Real = invalid in -r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in -i",
+      "expression": "let i : Integer = null in -i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in -r",
+      "expression": "let r : Real = null in -r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i <> 0",
+      "expression": "let i : Integer = invalid in i <> 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in -1 <> i",
+      "expression": "let i : Integer = invalid in -1 <> i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r <> 0.0",
+      "expression": "let r : Real = invalid in r <> 0.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in -1.0 <> r",
+      "expression": "let r : Real = invalid in -1.0 <> r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1 <> i2",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1 <> i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1 <> r2",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1 <> r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 1 + i",
+      "expression": "let i : Integer = invalid in 1 + i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i + 1",
+      "expression": "let i : Integer = invalid in i + 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in 1 + r",
+      "expression": "let r : Real = invalid in 1 + r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r + 1",
+      "expression": "let r : Real = invalid in r + 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1 + i2",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1 + i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1 + r2",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1 + r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 1 + i",
+      "expression": "let i : Integer = null in 1 + i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i + 1",
+      "expression": "let i : Integer = null in i + 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in 1 + r",
+      "expression": "let r : Real = null in 1 + r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r + 1",
+      "expression": "let r : Real = null in r + 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1 + i2",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1 + i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = null, r2 : Real = null in r1 + r2",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1 + r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i.round()",
+      "expression": "let i : Integer = invalid in i.round()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r.round()",
+      "expression": "let r : Real = invalid in r.round()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i.round()",
+      "expression": "let i : Integer = null in i.round()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r.round()",
+      "expression": "let r : Real = null in r.round()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in 1 * i",
+      "expression": "let i : Integer = invalid in 1 * i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in i * 1",
+      "expression": "let i : Integer = invalid in i * 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in 1 * r",
+      "expression": "let r : Real = invalid in 1 * r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in r * 1",
+      "expression": "let r : Real = invalid in r * 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = invalid, i2 : Integer = invalid in i1 * i2",
+      "expression": "let i1 : Integer = invalid, i2 : Integer = invalid in i1 * i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = invalid, r2 : Real = invalid in r1 * r2",
+      "expression": "let r1 : Real = invalid, r2 : Real = invalid in r1 * r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in 1 * i",
+      "expression": "let i : Integer = null in 1 * i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in i * 1",
+      "expression": "let i : Integer = null in i * 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in 1 * r",
+      "expression": "let r : Real = null in 1 * r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in r * 1",
+      "expression": "let r : Real = null in r * 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i1 : Integer = null, i2 : Integer = null in i1 * i2",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1 * i2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r1 : Real = null, r2 : Real = null in r1 * r2",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1 * r2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = invalid in -i",
+      "expression": "let i : Integer = invalid in -i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = invalid in -r",
+      "expression": "let r : Real = invalid in -r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let i : Integer = null in -i",
+      "expression": "let i : Integer = null in -i",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let r : Real = null in -r",
+      "expression": "let r : Real = null in -r",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.abs()",
+      "expression": "*.abs()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u.abs()",
+      "expression": "let u : UnlimitedNatural = invalid in u.abs()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u.abs()",
+      "expression": "let u : UnlimitedNatural = null in u.abs()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.div(*)",
+      "expression": "1.div(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.div(1)",
+      "expression": "*.div(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.div(*)",
+      "expression": "*.div(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1 / *",
+      "expression": "1 / *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* / 1",
+      "expression": "* / 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.0 / *",
+      "expression": "1.0 / *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* / 1.0",
+      "expression": "* / 1.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* / *",
+      "expression": "* / *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* / 0",
+      "expression": "* / 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* / 0.0",
+      "expression": "* / 0.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in * / u",
+      "expression": "let u : UnlimitedNatural = invalid in * / u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u / *",
+      "expression": "let u : UnlimitedNatural = invalid in u / *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 / u2",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 / u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in * / u",
+      "expression": "let u : UnlimitedNatural = null in * / u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u / *",
+      "expression": "let u : UnlimitedNatural = null in u / *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 / u2",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 / u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in 1.div(u)",
+      "expression": "let u : UnlimitedNatural = invalid in 1.div(u)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u.div(1)",
+      "expression": "let u : UnlimitedNatural = invalid in u.div(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in 1.div(u)",
+      "expression": "let u : UnlimitedNatural = null in 1.div(u)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u.div(1)",
+      "expression": "let u : UnlimitedNatural = null in u.div(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u = *",
+      "expression": "let u : UnlimitedNatural = invalid in u = *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 = u2",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 = u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.floor()",
+      "expression": "*.floor()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u.floor()",
+      "expression": "let u : UnlimitedNatural = invalid in u.floor()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u.floor()",
+      "expression": "let u : UnlimitedNatural = null in u.floor()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u > 0",
+      "expression": "let u : UnlimitedNatural = invalid in u > 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in 0 > u",
+      "expression": "let u : UnlimitedNatural = invalid in 0 > u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 > u2",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 > u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u > 0",
+      "expression": "let u : UnlimitedNatural = null in u > 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in 0 > u",
+      "expression": "let u : UnlimitedNatural = null in 0 > u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 > u2",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 > u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u >= 0",
+      "expression": "let u : UnlimitedNatural = invalid in u >= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in 0 >= u",
+      "expression": "let u : UnlimitedNatural = invalid in 0 >= u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 >= u2",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 >= u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u >= 0",
+      "expression": "let u : UnlimitedNatural = null in u >= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in 0 >= u",
+      "expression": "let u : UnlimitedNatural = null in 0 >= u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 >= u2",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 >= u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u < 0",
+      "expression": "let u : UnlimitedNatural = invalid in u < 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in 0 < u",
+      "expression": "let u : UnlimitedNatural = invalid in 0 < u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 < u2",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 < u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u < 0",
+      "expression": "let u : UnlimitedNatural = null in u < 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in 0 < u",
+      "expression": "let u : UnlimitedNatural = null in 0 < u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 < u2",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 < u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u <= 0",
+      "expression": "let u : UnlimitedNatural = invalid in u <= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in 0 <= u",
+      "expression": "let u : UnlimitedNatural = invalid in 0 <= u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 <= u2",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 <= u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u <= 0",
+      "expression": "let u : UnlimitedNatural = null in u <= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in 0 <= u",
+      "expression": "let u : UnlimitedNatural = null in 0 <= u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 <= u2",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 <= u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.max(*)",
+      "expression": "1.max(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.max(1)",
+      "expression": "*.max(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::(1.0).max(*)",
+      "expression": "(1.0).max(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.max(1.0)",
+      "expression": "*.max(1.0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.max(*)",
+      "expression": "*.max(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in *.max(u)",
+      "expression": "let u : UnlimitedNatural = invalid in *.max(u)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u.max(*)",
+      "expression": "let u : UnlimitedNatural = invalid in u.max(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1.max(u2)",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1.max(u2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in *.max(u)",
+      "expression": "let u : UnlimitedNatural = null in *.max(u)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u.max(*)",
+      "expression": "let u : UnlimitedNatural = null in u.max(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1.max(u2)",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1.max(u2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.min(*)",
+      "expression": "1.min(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.min(1)",
+      "expression": "*.min(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::(1.0).min(*)",
+      "expression": "(1.0).min(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.min(1.0)",
+      "expression": "*.min(1.0)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.min(*)",
+      "expression": "*.min(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in *.min(u)",
+      "expression": "let u : UnlimitedNatural = invalid in *.min(u)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u.min(*)",
+      "expression": "let u : UnlimitedNatural = invalid in u.min(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1.min(u2)",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1.min(u2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in *.min(u)",
+      "expression": "let u : UnlimitedNatural = null in *.min(u)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u.min(*)",
+      "expression": "let u : UnlimitedNatural = null in u.min(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1.min(u2)",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1.min(u2)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1 - *",
+      "expression": "1 - *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* - 1",
+      "expression": "* - 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.0 - *",
+      "expression": "1.0 - *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* - 1.0",
+      "expression": "* - 1.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* - *",
+      "expression": "* - *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in * - u",
+      "expression": "let u : UnlimitedNatural = invalid in * - u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u - *",
+      "expression": "let u : UnlimitedNatural = invalid in u - *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 - u2",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 - u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in * - u",
+      "expression": "let u : UnlimitedNatural = null in * - u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u - *",
+      "expression": "let u : UnlimitedNatural = null in u - *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 - u2",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 - u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.mod(*)",
+      "expression": "1.mod(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.mod(1)",
+      "expression": "*.mod(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.mod(*)",
+      "expression": "*.mod(*)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in 1.mod(u)",
+      "expression": "let u : UnlimitedNatural = invalid in 1.mod(u)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u.mod(1)",
+      "expression": "let u : UnlimitedNatural = invalid in u.mod(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in 1.mod(u)",
+      "expression": "let u : UnlimitedNatural = null in 1.mod(u)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u.mod(1)",
+      "expression": "let u : UnlimitedNatural = null in u.mod(1)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u <> *",
+      "expression": "let u : UnlimitedNatural = invalid in u <> *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 <> u2",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 <> u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.oclAsType(Integer)",
+      "expression": "*.oclAsType(Integer)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.oclAsType(Real)",
+      "expression": "*.oclAsType(Real)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.oclAsType(String)",
+      "expression": "*.oclAsType(String)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.oclAsType(OclVoid)",
+      "expression": "*.oclAsType(OclVoid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.oclAsType(OclInvalid)",
+      "expression": "*.oclAsType(OclInvalid)",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1 + *",
+      "expression": "1 + *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* + 1",
+      "expression": "* + 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.0 + *",
+      "expression": "1.0 + *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* + 1.0",
+      "expression": "* + 1.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* + *",
+      "expression": "* + *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in * + u",
+      "expression": "let u : UnlimitedNatural = invalid in * + u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u + *",
+      "expression": "let u : UnlimitedNatural = invalid in u + *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 + u2",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 + u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in * + u",
+      "expression": "let u : UnlimitedNatural = null in * + u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u + *",
+      "expression": "let u : UnlimitedNatural = null in u + *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 + u2",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 + u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.round()",
+      "expression": "*.round()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u.round()",
+      "expression": "let u : UnlimitedNatural = invalid in u.round()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u.round()",
+      "expression": "let u : UnlimitedNatural = null in u.round()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1 * *",
+      "expression": "1 * *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* * 1",
+      "expression": "* * 1",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::1.0 * *",
+      "expression": "1.0 * *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* * 1.0",
+      "expression": "* * 1.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::* * *",
+      "expression": "* * *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in * * u",
+      "expression": "let u : UnlimitedNatural = invalid in * * u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in u * *",
+      "expression": "let u : UnlimitedNatural = invalid in u * *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 * u2",
+      "expression": "let u1 : UnlimitedNatural = invalid, u2 : UnlimitedNatural = invalid in u1 * u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in * * u",
+      "expression": "let u : UnlimitedNatural = null in * * u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in u * *",
+      "expression": "let u : UnlimitedNatural = null in u * *",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 * u2",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 * u2",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::*.toInteger()",
+      "expression": "*.toInteger()",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::-*",
+      "expression": "-*",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = invalid in -u",
+      "expression": "let u : UnlimitedNatural = invalid in -u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::let u : UnlimitedNatural = null in -u",
+      "expression": "let u : UnlimitedNatural = null in -u",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "result::3.abs()",
+      "expression": "3.abs()",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::(-3).abs()",
+      "expression": "(-3).abs()",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::3.div(2)",
+      "expression": "3.div(2)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::(-3).div(2)",
+      "expression": "(-3).div(2)",
+      "expected": {
+        "type": "Integer",
+        "value": -1
+      }
+    },
+    {
+      "name": "result::3.div(-2)",
+      "expression": "3.div(-2)",
+      "expected": {
+        "type": "Integer",
+        "value": -1
+      }
+    },
+    {
+      "name": "result::(-3).div(-2)",
+      "expression": "(-3).div(-2)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::3.floor()",
+      "expression": "3.floor()",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::(-3).floor()",
+      "expression": "(-3).floor()",
+      "expected": {
+        "type": "Integer",
+        "value": -3
+      }
+    },
+    {
+      "name": "result::(-1.5).floor()",
+      "expression": "(-1.5).floor()",
+      "expected": {
+        "type": "Integer",
+        "value": -2
+      }
+    },
+    {
+      "name": "result::(1.01).floor()",
+      "expression": "(1.01).floor()",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::(3.999).floor()",
+      "expression": "(3.999).floor()",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::3.max(2)",
+      "expression": "3.max(2)",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::(-3).max(2)",
+      "expression": "(-3).max(2)",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::3.max(-2)",
+      "expression": "3.max(-2)",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::(-3).max(-2)",
+      "expression": "(-3).max(-2)",
+      "expected": {
+        "type": "Integer",
+        "value": -2
+      }
+    },
+    {
+      "name": "result::3.min(2)",
+      "expression": "3.min(2)",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::(-3).min(2)",
+      "expression": "(-3).min(2)",
+      "expected": {
+        "type": "Integer",
+        "value": -3
+      }
+    },
+    {
+      "name": "result::3.min(-2)",
+      "expression": "3.min(-2)",
+      "expected": {
+        "type": "Integer",
+        "value": -2
+      }
+    },
+    {
+      "name": "result::(-3).min(-2)",
+      "expression": "(-3).min(-2)",
+      "expected": {
+        "type": "Integer",
+        "value": -3
+      }
+    },
+    {
+      "name": "result::1 - 1",
+      "expression": "1 - 1",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::1 - -4",
+      "expression": "1 - -4",
+      "expected": {
+        "type": "Integer",
+        "value": 5
+      }
+    },
+    {
+      "name": "result::3.mod(2)",
+      "expression": "3.mod(2)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::(-3).mod(2)",
+      "expression": "(-3).mod(2)",
+      "expected": {
+        "type": "Integer",
+        "value": -1
+      }
+    },
+    {
+      "name": "result::3.mod(-2)",
+      "expression": "3.mod(-2)",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::(-3).mod(-2)",
+      "expression": "(-3).mod(-2)",
+      "expected": {
+        "type": "Integer",
+        "value": -1
+      }
+    },
+    {
+      "name": "result::1 + 1",
+      "expression": "1 + 1",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::1 + -4",
+      "expression": "1 + -4",
+      "expected": {
+        "type": "Integer",
+        "value": -3
+      }
+    },
+    {
+      "name": "result::3.round()",
+      "expression": "3.round()",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::(-3).round()",
+      "expression": "(-3).round()",
+      "expected": {
+        "type": "Integer",
+        "value": -3
+      }
+    },
+    {
+      "name": "result::(-1.5).round()",
+      "expression": "(-1.5).round()",
+      "expected": {
+        "type": "Integer",
+        "value": -1
+      }
+    },
+    {
+      "name": "result::(1.01).round()",
+      "expression": "(1.01).round()",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::(3.999).round()",
+      "expression": "(3.999).round()",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
+    },
+    {
+      "name": "result::1 * 1",
+      "expression": "1 * 1",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::1 * -4",
+      "expression": "1 * -4",
+      "expected": {
+        "type": "Integer",
+        "value": -4
+      }
+    },
+    {
+      "name": "result::1.toString()",
+      "expression": "1.toString()",
+      "expected": {
+        "type": "String",
+        "value": "1"
+      }
+    },
+    {
+      "name": "result::3.0.toString()",
+      "expression": "3.0.toString()",
+      "expected": {
+        "type": "String",
+        "value": "3.0"
+      }
+    },
+    {
+      "name": "result::(1.0+3.0).toString()",
+      "expression": "(1.0+3.0).toString()",
+      "expected": {
+        "type": "String",
+        "value": "4.0"
+      }
+    },
+    {
+      "name": "result::null.toString()",
+      "expression": "null.toString()",
+      "expected": {
+        "type": "String",
+        "value": "null"
+      }
+    },
+    {
+      "name": "result::invalid.toString()",
+      "expression": "invalid.toString()",
+      "expected": {
+        "type": "String",
+        "value": "invalid"
+      }
+    },
+    {
+      "name": "result::*.toString()",
+      "expression": "*.toString()",
+      "expected": {
+        "type": "String",
+        "value": "*"
+      }
+    },
+    {
+      "name": "result::(-1).toString()",
+      "expression": "(-1).toString()",
+      "expected": {
+        "type": "String",
+        "value": "-1"
+      }
+    },
+    {
+      "name": "result::-1",
+      "expression": "-1",
+      "expected": {
+        "type": "Integer",
+        "value": -1
+      }
+    }
+  ]
+}

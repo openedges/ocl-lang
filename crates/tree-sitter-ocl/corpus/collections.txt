@@ -1,0 +1,64 @@
+================
+ForAll Iterator
+================
+
+self.elements->forAll(e | e.value > 0)
+
+---
+
+(source_file
+  (iterator_expression
+    (property_call
+      (self_expression)
+      (identifier))
+    (iterator_name)
+    (iterator_variables
+      (iterator_variable (identifier)))
+    (binary_expression
+      (property_call
+        (variable_expression (identifier))
+        (identifier))
+      (integer_literal))))
+
+================
+IsUnique
+================
+
+self.items->isUnique(i | i.name)
+
+---
+
+(source_file
+  (iterator_expression
+    (property_call
+      (self_expression)
+      (identifier))
+    (iterator_name)
+    (iterator_variables
+      (iterator_variable (identifier)))
+    (property_call
+      (variable_expression (identifier))
+      (identifier))))
+
+================
+Iterate
+================
+
+self.items->iterate(i; acc = 0 | acc + i)
+
+---
+
+(source_file
+  (iterator_expression
+    (property_call
+      (self_expression)
+      (identifier))
+    (iterator_name)
+    (iterator_variables
+      (iterator_variable (identifier)))
+    (iterate_accumulator
+      (identifier)
+      (integer_literal))
+    (binary_expression
+      (variable_expression (identifier))
+      (variable_expression (identifier)))))

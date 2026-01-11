@@ -1,0 +1,439 @@
+{
+  "suite": "GenericEvaluationOclAnyOperationTest",
+  "tests": [
+    {
+      "name": "expression::true.oclAsSet()",
+      "expression": "true.oclAsSet()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{true}"
+      }
+    },
+    {
+      "name": "expression::null.oclAsSet()",
+      "expression": "null.oclAsSet()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::Set{1..4}->oclAsSet()",
+      "expression": "Set{1..4}->oclAsSet()",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{Set{1..4}}"
+      }
+    },
+    {
+      "name": "expression::true->select(true)",
+      "expression": "true->select(true)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{true}"
+      }
+    },
+    {
+      "name": "expression::Set{true}->select(true)",
+      "expression": "Set{true}->select(true)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{true}"
+      }
+    },
+    {
+      "name": "expression::null->select(true)",
+      "expression": "null->select(true)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::Set{}->select(true)",
+      "expression": "Set{}->select(true)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{}"
+      }
+    },
+    {
+      "name": "expression::Set{null}->select(true)",
+      "expression": "Set{null}->select(true)",
+      "expected": {
+        "type": "Expression",
+        "expression": "Set{null}"
+      }
+    },
+    {
+      "name": "expression::true.oclIsUndefined()",
+      "expression": "true.oclIsUndefined()",
+      "expected": {
+        "type": "Expression",
+        "expression": "false"
+      }
+    },
+    {
+      "name": "expression::true->oclIsUndefined()",
+      "expression": "true->oclIsUndefined()",
+      "expected": {
+        "type": "Expression",
+        "expression": "false"
+      }
+    },
+    {
+      "name": "expression::null.oclIsUndefined()",
+      "expression": "null.oclIsUndefined()",
+      "expected": {
+        "type": "Expression",
+        "expression": "true"
+      }
+    },
+    {
+      "name": "expression::null->oclIsUndefined()",
+      "expression": "null->oclIsUndefined()",
+      "expected": {
+        "type": "Expression",
+        "expression": "false"
+      }
+    },
+    {
+      "name": "expression::invalid.oclIsUndefined()",
+      "expression": "invalid.oclIsUndefined()",
+      "expected": {
+        "type": "Expression",
+        "expression": "true"
+      }
+    },
+    {
+      "name": "expression::invalid->oclIsUndefined()",
+      "expression": "invalid->oclIsUndefined()",
+      "expected": {
+        "type": "Expression",
+        "expression": "true"
+      }
+    },
+    {
+      "name": "invalid::invalid = 3",
+      "expression": "invalid = 3",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::3 = invalid",
+      "expression": "3 = invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid = 3.0",
+      "expression": "invalid = 3.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::3.0 = invalid",
+      "expression": "3.0 = invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid = 'test'",
+      "expression": "invalid = 'test'",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::'test' = invalid",
+      "expression": "'test' = invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid = true",
+      "expression": "invalid = true",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::false = invalid",
+      "expression": "false = invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid = Sequence{}",
+      "expression": "invalid = Sequence{}",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{} = invalid",
+      "expression": "Sequence{} = invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid = invalid",
+      "expression": "invalid = invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid > 0",
+      "expression": "invalid > 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::0 > invalid",
+      "expression": "0 > invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid > invalid",
+      "expression": "invalid > invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::null > 0",
+      "expression": "null > 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::0 > null",
+      "expression": "0 > null",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::null > null",
+      "expression": "null > null",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid >= 0",
+      "expression": "invalid >= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::0 >= invalid",
+      "expression": "0 >= invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid >= invalid",
+      "expression": "invalid >= invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::null >= 0",
+      "expression": "null >= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::0 >= null",
+      "expression": "0 >= null",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::null >= null",
+      "expression": "null >= null",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid < 0",
+      "expression": "invalid < 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::0 < invalid",
+      "expression": "0 < invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid < invalid",
+      "expression": "invalid < invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::null < 0",
+      "expression": "null < 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::0 < null",
+      "expression": "0 < null",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::null < null",
+      "expression": "null < null",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid <= 0",
+      "expression": "invalid <= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::0 <= invalid",
+      "expression": "0 <= invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid <= invalid",
+      "expression": "invalid <= invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::null <= 0",
+      "expression": "null <= 0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::0 <= null",
+      "expression": "0 <= null",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::null <= null",
+      "expression": "null <= null",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid <> 3",
+      "expression": "invalid <> 3",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::3 <> invalid",
+      "expression": "3 <> invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid <> 3.0",
+      "expression": "invalid <> 3.0",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::3.0 <> invalid",
+      "expression": "3.0 <> invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid <> 'test'",
+      "expression": "invalid <> 'test'",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::'test' <> invalid",
+      "expression": "'test' <> invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid <> true",
+      "expression": "invalid <> true",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::false <> invalid",
+      "expression": "false <> invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid <> Sequence{}",
+      "expression": "invalid <> Sequence{}",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::Sequence{} <> invalid",
+      "expression": "Sequence{} <> invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "invalid::invalid <> invalid",
+      "expression": "invalid <> invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    }
+  ]
+}
