@@ -285,7 +285,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "ocl"
+name = "ocl-lang"
 version = "0.1.0"
 dependencies = [
  "criterion",

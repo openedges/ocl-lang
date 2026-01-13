@@ -25,6 +25,13 @@ Pure Rust implementation of Object Constraint Language (OCL) 2.4 with Eclipse OC
 cargo build
 ```
 
+## Cargo Dependency
+
+```toml
+[dependencies]
+ocl = { package = "ocl-lang", version = "0.1" }
+```
+
 ## Usage
 
 ```rust
@@ -75,6 +82,20 @@ let ocl = Ocl::new(EmptyMetamodel);
 let result = ocl.evaluate("1 + 2", &EmptyContext).unwrap();
 assert!(matches!(result, OclValue::Integer(3)));
 ```
+
+## Compatibility Levels
+
+Level 1: Core OCL 2.4 support (expressions, collections/iterators, stdlib, constraints/defs,
+null/invalid propagation, metamodel-backed property/operation resolution).
+
+Level 2: Model integration parity (EMF/UML/Pivot + Complete OCL environments).
+
+Level 3: Eclipse tooling parity (IDE/validation/codegen + full upstream suite and perf gates).
+
+Current status: Level 1 is implemented. Extracted Eclipse OCL evaluation fixtures
+(`tests/conformance/eclipse`) pass 100% (1,983 tests after the latest import).
+Use `cargo run -p ocl-lang --bin conformance_report -- --dir tests/conformance/eclipse`
+to recompute counts and pass rate.
 
 ### Parsing Helpers
 
@@ -134,25 +155,27 @@ assert!(matches!(result, OclValue::Integer(42)));
 
 ### Examples
 
-- `cargo run -p ocl --example basic`
-- `cargo run -p ocl --example collections`
-- `cargo run -p ocl --example enum_literals`
-- `cargo run -p ocl --example document`
-- `cargo run -p ocl --example definitions`
-- `cargo run -p ocl --example query`
-- `cargo run -p ocl --example constraints`
+Example sources live under `crates/ocl/examples`.
+
+- `cargo run -p ocl-lang --example basic`
+- `cargo run -p ocl-lang --example collections`
+- `cargo run -p ocl-lang --example enum_literals`
+- `cargo run -p ocl-lang --example document`
+- `cargo run -p ocl-lang --example definitions`
+- `cargo run -p ocl-lang --example query`
+- `cargo run -p ocl-lang --example constraints`
 
 ## Testing and Benchmarks
 
-- Rust tests: `cargo test -p ocl` (unit + integration under `crates/ocl/tests`, set `CONFORMANCE_DIR` to run against external fixtures, `CONFORMANCE_SUITE` to filter suites).
+- Rust tests: `cargo test -p ocl-lang` (unit + integration under `crates/ocl/tests`, set `CONFORMANCE_DIR` to run against external fixtures, `CONFORMANCE_SUITE` to filter suites).
 - Tree-sitter corpus tests: `./scripts/tree-sitter-test.sh` (set `TREE_SITTER_BIN` to override the CLI path).
 - Conformance tests live in `tests/conformance`.
 - Conformance summary: `./scripts/conformance-report.sh` (requires `python3`, add `--suite NAME` or `--dir PATH` to filter/override, or set `CONFORMANCE_SUITE`).
 - Conformance fixture validation: `./scripts/validate-conformance.sh` (requires `python3`, add `--suite NAME`, `--dir PATH`, `--fail-duplicates`, `--no-warn-duplicates`, or set `CONFORMANCE_DIR`/`CONFORMANCE_SUITE`).
-- Conformance pass rate: `cargo run -p ocl --bin conformance_report` (add `--suite NAME`, `--dir PATH`, or set `CONFORMANCE_DIR`/`CONFORMANCE_SUITE`).
+- Conformance pass rate: `cargo run -p ocl-lang --bin conformance_report` (add `--suite NAME`, `--dir PATH`, or set `CONFORMANCE_DIR`/`CONFORMANCE_SUITE`).
 - Release smoke checks: `./scripts/release-check.sh` (add `--suite NAME`, `--dir PATH`, `CONFORMANCE_DIR`, `CONFORMANCE_SUITE`, `--skip-validation`, `--skip-conformance`, `--skip-conformance-tests`, `--skip-tree-sitter`, `--fail-duplicates`, or `--no-warn-duplicates`).
 - Prereq check: `./scripts/check-prereqs.sh` (add `--strict` to fail on missing tools, `--versions` to print versions).
-- Criterion bench: `OCL_BENCH_FILTER=collect OCL_BENCH_LIMIT=10 OCL_BENCH_FILE=benchmarks/expressions.txt cargo bench -p ocl --bench eval_bench`.
+- Criterion bench: `OCL_BENCH_FILTER=collect OCL_BENCH_LIMIT=10 OCL_BENCH_FILE=benchmarks/expressions.txt cargo bench -p ocl-lang --bench eval_bench`.
 - Benchmark workflow details: `benchmarks/README.md`.
 - Script reference: `scripts/README.md`.
 - Crate docs: `crates/ocl/README.md` and `crates/tree-sitter-ocl/README.md`.
@@ -160,7 +183,7 @@ assert!(matches!(result, OclValue::Integer(42)));
 - Bootstrap Eclipse OCL sources with `./scripts/setup-eclipse-ocl.sh` (use `--import`, `--build`, or `--all`; override repos with `ECLIPSE_OCL_TESTS_REPO`/`ECLIPSE_OCL_CLI_REPO`).
 - Install Eclipse OCL plugins into an Eclipse app: `./scripts/install-eclipse-ocl-plugins.sh` (defaults to `tools/Eclipse.app`, override with `ECLIPSE_APP`/`ECLIPSE_HOME`/`ECLIPSE_BIN`).
 - Optional env helper: `source ./scripts/eclipse-ocl-env.sh`.
-- CLI eval helper: `cargo run -p ocl --bin ocl_eval -- "1 + 2"` (or `--file path/to/expr.ocl`).
+- CLI eval helper: `cargo run -p ocl-lang --bin ocl_eval -- "1 + 2"` (or `--file path/to/expr.ocl`).
 - Build Eclipse OCL CLI: `./scripts/build-eclipse-ocl-cli.sh` (requires Maven; outputs `tools/eclipse-ocl-cli/target/eclipse-ocl-cli.jar`, set `MAVEN_OFFLINE=1` to avoid network, `ECLIPSE_OCL_CLI_DIR` to override the checkout, `MVN_FLAGS` for extra flags).
 - Eclipse OCL CLI eval: `java -jar tools/eclipse-ocl-cli/target/eclipse-ocl-cli.jar eval --iterations 5 "1 + 2"`.
 - Standalone CLI via Eclipse plugins: `./scripts/run-eclipse-ocl-cli.sh --plugins /path/to/eclipse/plugins --query "1 + 2"` (optionally set `ECLIPSE_OCL_CLASSPATH` via `./scripts/eclipse-ocl-classpath.sh`).

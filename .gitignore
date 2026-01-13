@@ -1,7 +1,8 @@
 /target/
 /.tree-sitter/
 /.tree-sitter-home/
-/tools/
+/tools/*
+!/tools/README.md
 /vendor/
 .DS_Store
 __pycache__/

@@ -1,11 +1,14 @@
 [package]
-name = "ocl"
+name = "ocl-lang"
 version = "0.1.0"
 edition = "2021"
 license = "EPL-2.0"
 description = "Pure Rust implementation of OCL 2.4"
 repository = "https://github.com/user/ocl-lang"
 readme = "README.md"
+
+[lib]
+name = "ocl"
 
 [dependencies]
 thiserror = "2.0"

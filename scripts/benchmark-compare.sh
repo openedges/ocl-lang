@@ -397,7 +397,7 @@ fi
 
 if [[ -z "${OCL_EVAL_BIN}" ]]; then
   echo "Building ocl_eval (release)..."
-  cargo build -p ocl --release --bin ocl_eval
+  cargo build -p ocl-lang --release --bin ocl_eval
   OCL_EVAL_BIN="${ROOT_DIR}/target/release/ocl_eval"
 fi
 

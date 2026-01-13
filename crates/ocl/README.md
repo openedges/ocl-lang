@@ -3,6 +3,29 @@
 Pure Rust implementation of Object Constraint Language (OCL) 2.4 with an
 Eclipse OCL compatible API.
 
+Crates.io package name: `ocl-lang` (library crate is `ocl`).
+
+## Cargo Dependency
+
+```toml
+[dependencies]
+ocl = { package = "ocl-lang", version = "0.1" }
+```
+
+## Compatibility Levels
+
+Level 1: Core OCL 2.4 support (expressions, collections/iterators, stdlib, constraints/defs,
+null/invalid propagation, metamodel-backed property/operation resolution).
+
+Level 2: Model integration parity (EMF/UML/Pivot + Complete OCL environments).
+
+Level 3: Eclipse tooling parity (IDE/validation/codegen + full upstream suite and perf gates).
+
+Current status: Level 1 is implemented. Extracted Eclipse OCL evaluation fixtures
+(`tests/conformance/eclipse`) pass 100% (1,983 tests after the latest import).
+Use `cargo run -p ocl-lang --bin conformance_report -- --dir tests/conformance/eclipse`
+to recompute counts and pass rate.
+
 ## Usage
 
 ```rust
@@ -195,21 +218,21 @@ helper.clear_constraint_context();
 
 ## Examples
 
-- `cargo run -p ocl --example basic`
-- `cargo run -p ocl --example collections`
-- `cargo run -p ocl --example enum_literals`
-- `cargo run -p ocl --example document`
-- `cargo run -p ocl --example definitions`
-- `cargo run -p ocl --example query`
-- `cargo run -p ocl --example constraints`
+- `cargo run -p ocl-lang --example basic`
+- `cargo run -p ocl-lang --example collections`
+- `cargo run -p ocl-lang --example enum_literals`
+- `cargo run -p ocl-lang --example document`
+- `cargo run -p ocl-lang --example definitions`
+- `cargo run -p ocl-lang --example query`
+- `cargo run -p ocl-lang --example constraints`
 
 ## Notes
 
 - Parsing uses `tree-sitter-ocl`. Parser sources are committed; regenerate them
   only after grammar changes (from the workspace root, run
   `./scripts/generate-tree-sitter.sh`).
-- CLI eval helper: `cargo run -p ocl --bin ocl_eval -- "1 + 2"` (or `--file path/to/expr.ocl`).
-- Conformance report: `cargo run -p ocl --bin conformance_report` (use `--suite`, `--dir`, or `CONFORMANCE_DIR` as needed).
+- CLI eval helper: `cargo run -p ocl-lang --bin ocl_eval -- "1 + 2"` (or `--file path/to/expr.ocl`).
+- Conformance report: `cargo run -p ocl-lang --bin conformance_report` (use `--suite`, `--dir`, or `CONFORMANCE_DIR` as needed).
 - Use `OclHelper::set_constraint_context` to attach context metadata to helper-created constraints.
 - Use `OclHelper::clear_context` to reset definition scoping between helper definitions.
 - Use `OclHelper::clear_operation_context` to reset stored operation context metadata.

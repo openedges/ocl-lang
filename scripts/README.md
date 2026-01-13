@@ -40,7 +40,7 @@ Quick reference for helper scripts in this repository.
   - Provide source path as the first argument or via `--source` or `ECLIPSE_OCL_TESTS=/path/to/eclipse-ocl-tests`.
   - Override output directory with `--output /path/to/conformance` or `CONFORMANCE_OUTPUT=/path/to/conformance`.
   - Add `--clean` to remove existing `tests/conformance/eclipse` output first.
-- `CONFORMANCE_SUITE` can be set when running `cargo test -p ocl` to filter suites.
+- `CONFORMANCE_SUITE` can be set when running `cargo test -p ocl-lang` to filter suites.
 - `extract-eclipse-tests.py`: lower-level extractor used by the import script.
 
 ## Benchmarks

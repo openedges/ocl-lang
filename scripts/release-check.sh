@@ -99,7 +99,7 @@ run_cargo_tests() {
 
 if [[ "${SKIP_CONFORMANCE_TESTS}" -eq 1 ]]; then
   echo "Running cargo tests (excluding conformance)..."
-  run_cargo_tests cargo test -p ocl --tests -- --skip conformance_suites
+  run_cargo_tests cargo test -p ocl-lang --tests -- --skip conformance_suites
 else
   echo "Running cargo tests..."
   run_cargo_tests cargo test
@@ -141,9 +141,9 @@ if [[ "${SKIP_CONFORMANCE}" -eq 0 ]]; then
     report_args+=(--suite "${SUITE_FILTER}")
   fi
   if [[ "${#report_args[@]}" -gt 0 ]]; then
-    cargo run -p ocl --bin conformance_report -- "${report_args[@]}"
+    cargo run -p ocl-lang --bin conformance_report -- "${report_args[@]}"
   else
-    cargo run -p ocl --bin conformance_report
+    cargo run -p ocl-lang --bin conformance_report
   fi
 fi
 

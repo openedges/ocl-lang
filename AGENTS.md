@@ -9,7 +9,7 @@ Pure Rust implementation of Object Constraint Language (OCL) 2.4.
 - Eclipse OCL compatible semantics in pure Rust.
 - Public API mirrors Eclipse OCL (Ocl, OclHelper, Query, Environment).
 - tree-sitter parser with incremental parsing and error recovery.
-- Eclipse OCL test suite adapted; 90%+ pass rate target.
+- Eclipse OCL test suite adapted; extracted evaluation fixtures pass 100% (1,983 tests in `tests/conformance/eclipse`).
 - Performance gates: Rust must be faster than Eclipse OCL on tracked benchmarks.
 
 ---
@@ -74,7 +74,7 @@ Pure Rust implementation of Object Constraint Language (OCL) 2.4.
 
 - tree-sitter corpus tests for grammar stability.
 - Unit/integration tests for parser and evaluator behavior.
-- Eclipse OCL conformance suite adapted (JSON fixtures), 90%+ pass target.
+- Eclipse OCL conformance suite adapted (JSON fixtures), extracted evaluation fixtures pass 100%.
 - Benchmarks compare to Eclipse OCL; CI blocks slower results.
 
 ---
@@ -106,7 +106,6 @@ ocl-lang/
 ├── tests/
 │   ├── conformance/            # Eclipse OCL conformance tests
 │   └── integration/
-└── examples/
 ```
 
 ---
@@ -116,7 +115,7 @@ ocl-lang/
 - tree-sitter 0.26 (matches generated parser ABI).
 - serde/serde_json for test fixtures and tooling.
 - thiserror for error types.
-- criterion/proptest for benchmarks and property tests.
+- criterion for benchmarks.
 
 ---
 

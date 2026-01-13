@@ -2,7 +2,7 @@
 
 `benchmarks/expressions.txt` is the shared source of OCL expressions for:
 
-- Criterion benchmarks (`cargo bench -p ocl`).
+- Criterion benchmarks (`cargo bench -p ocl-lang`).
 - Eclipse comparison runs (`./scripts/benchmark-compare.sh`).
 
 Format:
@@ -12,10 +12,10 @@ Format:
 
 ## Criterion
 
-- Run: `cargo bench -p ocl`
-- Filter expressions: `OCL_BENCH_FILTER=collect cargo bench -p ocl`
-- Limit expressions: `OCL_BENCH_LIMIT=50 cargo bench -p ocl`
-- Override expressions file: `OCL_BENCH_FILE=/path/to/expressions.txt cargo bench -p ocl`
+- Run: `cargo bench -p ocl-lang`
+- Filter expressions: `OCL_BENCH_FILTER=collect cargo bench -p ocl-lang`
+- Limit expressions: `OCL_BENCH_LIMIT=50 cargo bench -p ocl-lang`
+- Override expressions file: `OCL_BENCH_FILE=/path/to/expressions.txt cargo bench -p ocl-lang`
 
 ## Eclipse comparison
 
