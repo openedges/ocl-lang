@@ -1,0 +1,68 @@
+use ocl::{Metamodel, Ocl, OclBindable, OclValue};
+
+struct EmptyMetamodel;
+
+impl Metamodel for EmptyMetamodel {
+    type Classifier = String;
+    type Operation = String;
+    type Property = String;
+
+    fn get_classifier(&self, name: &str) -> Option<Self::Classifier> {
+        Some(name.to_string())
+    }
+
+    fn get_properties(&self, _classifier: &Self::Classifier) -> Vec<Self::Property> {
+        Vec::new()
+    }
+
+    fn get_operations(&self, _classifier: &Self::Classifier) -> Vec<Self::Operation> {
+        Vec::new()
+    }
+
+    fn conforms_to(&self, subtype: &Self::Classifier, supertype: &Self::Classifier) -> bool {
+        subtype == supertype
+    }
+
+    fn property_type(&self, _property: &Self::Property) -> Self::Classifier {
+        "OclAny".to_string()
+    }
+
+    fn operation_return_type(&self, _operation: &Self::Operation) -> Self::Classifier {
+        "OclAny".to_string()
+    }
+}
+
+struct EmptyContext;
+
+impl OclBindable for EmptyContext {
+    fn to_ocl_value(&self) -> OclValue {
+        OclValue::Null
+    }
+
+    fn get_property(&self, _name: &str) -> Option<OclValue> {
+        None
+    }
+
+    fn ocl_type_name(&self) -> &str {
+        "OclVoid"
+    }
+}
+
+fn main() {
+    let ocl = Ocl::new(EmptyMetamodel);
+    let result = ocl
+        .evaluate("1 + 2", &EmptyContext)
+        .expect("eval failed");
+    assert!(matches!(result, OclValue::Integer(3)));
+
+    let helper = ocl.create_helper();
+    let expr = helper.create_query("x + 1").expect("parse failed");
+
+    let mut query = ocl.create_query(&expr);
+    query
+        .evaluation_environment()
+        .add("x", OclValue::Integer(41));
+
+    let result = query.evaluate(&EmptyContext).expect("eval failed");
+    assert!(matches!(result, OclValue::Integer(42)));
+}

@@ -4,20 +4,61 @@ use std::collections::HashMap;
 use regex::Regex;
 
 use crate::ast::*;
-use crate::environment::{Environment, EvalContext};
+use crate::environment::{AttributeDef, DefinitionOwner, Environment, EvalContext, OperationDef};
 use crate::error::EvalError;
 use crate::metamodel::Metamodel;
 use crate::types::{OclType, OclValue};
 
+/// Expression evaluator bound to a parse-time environment.
+///
+/// ```rust
+/// use ocl::{EvalContext, Evaluator, Metamodel, Ocl, OclValue};
+///
+/// struct EmptyMetamodel;
+///
+/// impl Metamodel for EmptyMetamodel {
+///     type Classifier = String;
+///     type Operation = String;
+///     type Property = String;
+///
+///     fn get_classifier(&self, name: &str) -> Option<Self::Classifier> {
+///         Some(name.to_string())
+///     }
+///     fn get_properties(&self, _classifier: &Self::Classifier) -> Vec<Self::Property> {
+///         Vec::new()
+///     }
+///     fn get_operations(&self, _classifier: &Self::Classifier) -> Vec<Self::Operation> {
+///         Vec::new()
+///     }
+///     fn conforms_to(&self, subtype: &Self::Classifier, supertype: &Self::Classifier) -> bool {
+///         subtype == supertype
+///     }
+///     fn property_type(&self, _property: &Self::Property) -> Self::Classifier {
+///         "OclAny".to_string()
+///     }
+///     fn operation_return_type(&self, _operation: &Self::Operation) -> Self::Classifier {
+///         "OclAny".to_string()
+///     }
+/// }
+///
+/// let ocl = Ocl::new(EmptyMetamodel);
+/// let expr = ocl.parse_expression("1 + 2").unwrap();
+/// let mut ctx = EvalContext::new();
+/// let evaluator = Evaluator::new(ocl.environment());
+/// let result = evaluator.evaluate(&expr, &mut ctx).unwrap();
+/// assert!(matches!(result, OclValue::Integer(3)));
+/// ```
 pub struct Evaluator<'a, M: Metamodel> {
     env: &'a Environment<M>,
 }
 
 impl<'a, M: Metamodel> Evaluator<'a, M> {
+    /// Create a new evaluator for the given environment.
     pub fn new(env: &'a Environment<M>) -> Self {
         Self { env }
     }
 
+    /// Evaluate a parsed expression using the provided evaluation context.
     pub fn evaluate(&self, expr: &OclExpr, ctx: &mut EvalContext) -> Result<OclValue, EvalError> {
         match &expr.kind {
             OclExprKind::Literal(lit) => self.eval_literal(lit),
@@ -28,7 +69,8 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
                 navigation,
                 name,
                 args,
-            } => self.eval_property_call(source, navigation, name, args, ctx),
+                has_arguments,
+            } => self.eval_property_call(source, navigation, name, args, *has_arguments, ctx),
             OclExprKind::MessageExpr { .. } => Ok(OclValue::Invalid),
             OclExprKind::CollectionOp {
                 source,
@@ -69,6 +111,10 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
             OclLiteral::Real(v) => OclValue::Real(*v),
             OclLiteral::String(v) => OclValue::String(v.clone()),
             OclLiteral::UnlimitedNatural(v) => OclValue::UnlimitedNatural(*v),
+            OclLiteral::EnumLiteral { type_name, literal } => OclValue::EnumLiteral {
+                type_name: type_name.clone(),
+                literal: literal.clone(),
+            },
             OclLiteral::Null => OclValue::Null,
             OclLiteral::Invalid => OclValue::Invalid,
         })
@@ -90,10 +136,19 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
         navigation: &NavigationKind,
         name: &str,
         args: &[OclExpr],
+        has_arguments: bool,
         ctx: &mut EvalContext,
     ) -> Result<OclValue, EvalError> {
         let source_value = self.evaluate(source, ctx)?;
-        self.eval_property_call_value(source_value, Some(source), navigation, name, args, ctx)
+        self.eval_property_call_value(
+            source_value,
+            Some(source),
+            navigation,
+            name,
+            args,
+            has_arguments,
+            ctx,
+        )
     }
 
     fn eval_property_call_value(
@@ -103,10 +158,15 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
         navigation: &NavigationKind,
         name: &str,
         args: &[OclExpr],
+        has_arguments: bool,
         ctx: &mut EvalContext,
     ) -> Result<OclValue, EvalError> {
         if matches!(navigation, NavigationKind::Arrow) {
-            source_value = coerce_collection(source_value);
+            if let Some(expr) = source_expr {
+                source_value = coerce_collection_for_op(expr, source_value, ctx);
+            } else {
+                source_value = coerce_collection(source_value);
+            }
         }
         if args.is_empty() {
             if let Some(result) = eval_ocl_any_noargs(name, &source_value) {
@@ -145,15 +205,12 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
             return Ok(OclValue::Null);
         }
 
-        if !args.is_empty() {
-            if let Some(operation) = self.env.lookup_operation(name) {
-                if operation.params.len() != args.len() {
-                    return Err(EvalError::InvalidOperation(format!(
-                        "operation {name} expects {} arguments, got {}",
-                        operation.params.len(),
-                        args.len()
-                    )));
-                }
+        let allow_implicit_collect =
+            matches!(navigation, NavigationKind::Dot) && source_value.is_collection();
+        if has_arguments || !args.is_empty() {
+            let (operation, mut expected_counts) =
+                self.resolve_operation(name, &source_value, args.len());
+            if let Some(operation) = operation {
                 let mut local = ctx.clone();
                 local.set_self(source_value.clone());
                 for (param, arg) in operation.params.iter().zip(args.iter()) {
@@ -162,19 +219,47 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
                 }
                 return self.evaluate(&operation.body, &mut local);
             }
-            return Err(EvalError::Unsupported(format!(
-                "operation call {name} not found"
-            )));
+            if !expected_counts.is_empty() {
+                expected_counts.sort_unstable();
+                expected_counts.dedup();
+                let expected = if expected_counts.len() == 1 {
+                    expected_counts[0].to_string()
+                } else {
+                    expected_counts
+                        .iter()
+                        .map(|count| count.to_string())
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                };
+                if !allow_implicit_collect {
+                    return Err(EvalError::InvalidOperation(format!(
+                        "operation {name} expects {expected} arguments, got {}",
+                        args.len()
+                    )));
+                }
+            }
+            if has_arguments && !allow_implicit_collect {
+                return Err(EvalError::Unsupported(format!(
+                    "operation call {name} not found"
+                )));
+            }
         }
 
-        if let Some(attribute) = self.env.lookup_attribute(name) {
+        if let Some(attribute) = self.resolve_attribute(name, &source_value) {
             let mut local = ctx.clone();
             local.set_self(source_value.clone());
             return self.evaluate(&attribute.body, &mut local);
         }
 
         if matches!(navigation, NavigationKind::Dot) && source_value.is_collection() {
-            return self.eval_implicit_collect(&source_value, navigation, name, args, ctx);
+            return self.eval_implicit_collect(
+                &source_value,
+                navigation,
+                name,
+                args,
+                has_arguments,
+                ctx,
+            );
         }
 
         match source_value {
@@ -189,12 +274,106 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
         }
     }
 
+    fn resolve_operation<'b>(
+        &'b self,
+        name: &str,
+        source: &OclValue,
+        arg_count: usize,
+    ) -> (Option<&'b OperationDef<M>>, Vec<usize>) {
+        let mut candidates = Vec::new();
+        self.env.collect_operations(name, &mut candidates);
+
+        let mut best: Option<(&OperationDef<M>, u8)> = None;
+        let mut expected_counts = Vec::new();
+
+        for operation in candidates {
+            let rank = match &operation.owner {
+                None => Some(0),
+                Some(owner) => self.owner_rank(owner, source),
+            };
+            let Some(rank) = rank else {
+                continue;
+            };
+            if operation.params.len() != arg_count {
+                expected_counts.push(operation.params.len());
+                continue;
+            }
+            let replace = match best {
+                None => true,
+                Some((_, best_rank)) => rank > best_rank,
+            };
+            if replace {
+                best = Some((operation, rank));
+            }
+        }
+
+        (best.map(|(operation, _)| operation), expected_counts)
+    }
+
+    fn resolve_attribute<'b>(
+        &'b self,
+        name: &str,
+        source: &OclValue,
+    ) -> Option<&'b AttributeDef<M>> {
+        let mut candidates = Vec::new();
+        self.env.collect_attributes(name, &mut candidates);
+
+        let mut best: Option<(&AttributeDef<M>, u8)> = None;
+        for attribute in candidates {
+            let rank = match &attribute.owner {
+                None => Some(0),
+                Some(owner) => self.owner_rank(owner, source),
+            };
+            let Some(rank) = rank else {
+                continue;
+            };
+            let replace = match best {
+                None => true,
+                Some((_, best_rank)) => rank > best_rank,
+            };
+            if replace {
+                best = Some((attribute, rank));
+            }
+        }
+
+        best.map(|(attribute, _)| attribute)
+    }
+
+    fn owner_rank(&self, owner: &DefinitionOwner<M>, value: &OclValue) -> Option<u8> {
+        match owner {
+            DefinitionOwner::TypeExpr(type_expr) => {
+                if is_type_of(self.env, value, type_expr) {
+                    Some(2)
+                } else if is_kind_of(self.env, value, type_expr) {
+                    Some(1)
+                } else {
+                    None
+                }
+            }
+            DefinitionOwner::Classifier(classifier) => match value.ocl_type() {
+                OclType::Classifier(name) => {
+                    let model = self.env.metamodel();
+                    let value_classifier = model.get_classifier(&name)?;
+                    if &value_classifier == classifier {
+                        Some(2)
+                    } else if model.conforms_to(&value_classifier, classifier) {
+                        Some(1)
+                    } else {
+                        None
+                    }
+                }
+                _ => None,
+            },
+        }
+    }
+
     fn eval_implicit_collect(
         &self,
         source: &OclValue,
         navigation: &NavigationKind,
         name: &str,
         args: &[OclExpr],
+        has_arguments: bool,
         ctx: &mut EvalContext,
     ) -> Result<OclValue, EvalError> {
         let elements = source.as_collection()?;
@@ -206,6 +385,7 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
                 navigation,
                 name,
                 args,
+                has_arguments,
                 ctx,
             )?;
             results.push(value);
@@ -257,6 +437,7 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
             "trim" => Some(Ok(OclValue::String(value.trim().to_string()))),
             "startsWith" => Some(self.string_starts_with(value, args, ctx)),
             "endsWith" => Some(self.string_ends_with(value, args, ctx)),
+            "equalsIgnoreCase" => Some(self.string_equals_ignore_case(value, args, ctx)),
             "indexOf" => Some(self.string_index_of(value, args, ctx)),
             "lastIndexOf" => Some(self.string_last_index_of(value, args, ctx)),
             "replaceAll" => Some(self.string_replace_all(value, args, ctx)),
@@ -589,6 +770,24 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
         Ok(OclValue::Boolean(value.ends_with(&other)))
     }
 
+    fn string_equals_ignore_case(
+        &self,
+        value: &str,
+        args: &[OclExpr],
+        ctx: &mut EvalContext,
+    ) -> Result<OclValue, EvalError> {
+        if args.len() != 1 {
+            return Err(EvalError::InvalidOperation(
+                "equalsIgnoreCase expects 1 argument".to_string(),
+            ));
+        }
+        let other = match self.string_arg(args, 0, "equalsIgnoreCase", ctx)? {
+            Some(v) => v,
+            None => return Ok(OclValue::Invalid),
+        };
+        Ok(OclValue::Boolean(value.eq_ignore_ascii_case(&other)))
+    }
+
     fn string_index_of(
         &self,
         value: &str,
@@ -789,12 +988,10 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
                 "toBoolean expects 0 arguments".to_string(),
             ));
         }
-        if value.eq_ignore_ascii_case("true") {
+        if value == "true" {
             Ok(OclValue::Boolean(true))
-        } else if value.eq_ignore_ascii_case("false") {
-            Ok(OclValue::Boolean(false))
         } else {
-            Ok(OclValue::Invalid)
+            Ok(OclValue::Boolean(false))
         }
     }
 
@@ -970,12 +1167,11 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
             CollectionOp::First => source_value.first(),
             CollectionOp::Last => source_value.last(),
             CollectionOp::At => {
-                let arg = expect_arg(args, 0, "at")?;
-                let value = self.evaluate(arg, ctx)?;
-                match value {
-                    OclValue::Integer(index) => source_value.at(index),
-                    _ => Err(EvalError::type_mismatch("Integer", value.type_name())),
-                }
+                let index = match self.int_arg(args, 0, "at", ctx)? {
+                    Some(value) => value,
+                    None => return Ok(OclValue::Invalid),
+                };
+                source_value.at(index)
             }
             CollectionOp::IndexOf => {
                 let arg = expect_arg(args, 0, "indexOf")?;
@@ -1023,36 +1219,35 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
                 source_value.prepend(&value)
             }
             CollectionOp::InsertAt => {
-                let idx = expect_arg(args, 0, "insertAt")?;
+                let index = match self.int_arg(args, 0, "insertAt", ctx)? {
+                    Some(value) => value,
+                    None => return Ok(OclValue::Invalid),
+                };
                 let value = expect_arg(args, 1, "insertAt")?;
-                let index = self.evaluate(idx, ctx)?;
                 let value = self.evaluate(value, ctx)?;
-                match index {
-                    OclValue::Integer(i) => source_value.insert_at(i, &value),
-                    _ => Err(EvalError::type_mismatch("Integer", index.type_name())),
-                }
+                source_value.insert_at(index, &value)
             }
             CollectionOp::SubSequence => {
-                let start = expect_arg(args, 0, "subSequence")?;
-                let end = expect_arg(args, 1, "subSequence")?;
-                let start = self.evaluate(start, ctx)?;
-                let end = self.evaluate(end, ctx)?;
-                match (start, end) {
-                    (OclValue::Integer(s), OclValue::Integer(e)) => source_value.sub_sequence(s, e),
-                    (s, _) => Err(EvalError::type_mismatch("Integer", s.type_name())),
-                }
+                let start = match self.int_arg(args, 0, "subSequence", ctx)? {
+                    Some(value) => value,
+                    None => return Ok(OclValue::Invalid),
+                };
+                let end = match self.int_arg(args, 1, "subSequence", ctx)? {
+                    Some(value) => value,
+                    None => return Ok(OclValue::Invalid),
+                };
+                source_value.sub_sequence(start, end)
             }
             CollectionOp::SubOrderedSet => {
-                let start = expect_arg(args, 0, "subOrderedSet")?;
-                let end = expect_arg(args, 1, "subOrderedSet")?;
-                let start = self.evaluate(start, ctx)?;
-                let end = self.evaluate(end, ctx)?;
-                match (start, end) {
-                    (OclValue::Integer(s), OclValue::Integer(e)) => {
-                        source_value.sub_ordered_set(s, e)
-                    }
-                    (s, _) => Err(EvalError::type_mismatch("Integer", s.type_name())),
-                }
+                let start = match self.int_arg(args, 0, "subOrderedSet", ctx)? {
+                    Some(value) => value,
+                    None => return Ok(OclValue::Invalid),
+                };
+                let end = match self.int_arg(args, 1, "subOrderedSet", ctx)? {
+                    Some(value) => value,
+                    None => return Ok(OclValue::Invalid),
+                };
+                source_value.sub_ordered_set(start, end)
             }
             CollectionOp::Reverse => source_value.reverse(),
             CollectionOp::Sum => source_value.sum(),
@@ -1108,7 +1303,7 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
         body: &OclExpr,
         ctx: &mut EvalContext,
     ) -> Result<OclValue, EvalError> {
-        let collection = coerce_collection(self.evaluate(source, ctx)?);
+        let collection = coerce_collection_for_op(source, self.evaluate(source, ctx)?, ctx);
         if collection.is_invalid() {
             return Ok(OclValue::Invalid);
         }
@@ -1231,6 +1426,9 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
                 let mut collected = Vec::new();
                 for elem in elements {
                     let result = eval_body(ctx, elem)?;
+                    if result.is_invalid() {
+                        return Ok(OclValue::Invalid);
+                    }
                     collected.push(result);
                 }
                 let result = collection_for_collect(&collection, collected);
@@ -1404,63 +1602,176 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
         right: &OclExpr,
         ctx: &mut EvalContext,
     ) -> Result<OclValue, EvalError> {
+        match op {
+            BinaryOp::And | BinaryOp::Or | BinaryOp::Xor | BinaryOp::Implies => {
+                self.eval_boolean_binary(op, left, right, ctx)
+            }
+            _ => {
+                let left_value = self.evaluate(left, ctx)?;
+                let right_value = self.evaluate(right, ctx)?;
+
+                match op {
+                    BinaryOp::Eq => Ok(left_value.ocl_equals(&right_value)),
+                    BinaryOp::Neq => match left_value.ocl_equals(&right_value) {
+                        OclValue::Boolean(value) => Ok(OclValue::Boolean(!value)),
+                        other => Ok(other),
+                    },
+                    BinaryOp::Add => {
+                        if matches!(left_value, OclValue::String(_))
+                            || matches!(right_value, OclValue::String(_))
+                        {
+                            eval_string_add(&left_value, &right_value)
+                        } else {
+                            eval_numeric(op, &left_value, &right_value)
+                        }
+                    }
+                    BinaryOp::Sub => {
+                        if let Some(result) = eval_collection_sub(&left_value, &right_value) {
+                            result
+                        } else {
+                            eval_numeric(op, &left_value, &right_value)
+                        }
+                    }
+                    BinaryOp::Mul | BinaryOp::Div | BinaryOp::IntDiv | BinaryOp::Mod => {
+                        eval_numeric(op, &left_value, &right_value)
+                    }
+                    BinaryOp::Lt
+                    | BinaryOp::Lte
+                    | BinaryOp::Gt
+                    | BinaryOp::Gte => eval_compare(op, &left_value, &right_value),
+                    _ => Err(EvalError::Unsupported("unsupported binary op".to_string())),
+                }
+            }
+        }
+    }
+
+    fn eval_boolean_binary(
+        &self,
+        op: &BinaryOp,
+        left: &OclExpr,
+        right: &OclExpr,
+        ctx: &mut EvalContext,
+    ) -> Result<OclValue, EvalError> {
         let left_value = self.evaluate(left, ctx)?;
-        let right_value = self.evaluate(right, ctx)?;
+        let left_eval = bool_eval_value(&left_value, left, ctx)?;
 
         match op {
-            BinaryOp::Eq => Ok(left_value.ocl_equals(&right_value)),
-            BinaryOp::Neq => match left_value.ocl_equals(&right_value) {
-                OclValue::Boolean(value) => Ok(OclValue::Boolean(!value)),
-                other => Ok(other),
+            BinaryOp::And => match left_eval {
+                BoolEval::Invalid => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    let result = match right_eval {
+                        BoolEval::False => BoolEval::False,
+                        _ => BoolEval::Invalid,
+                    };
+                    Ok(bool_eval_to_value(result))
+                }
+                BoolEval::False => Ok(OclValue::Boolean(false)),
+                BoolEval::True => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    Ok(bool_eval_to_value(right_eval))
+                }
+                BoolEval::Null => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    let result = match right_eval {
+                        BoolEval::Invalid => BoolEval::Invalid,
+                        BoolEval::False => BoolEval::False,
+                        BoolEval::True | BoolEval::Null => BoolEval::Null,
+                    };
+                    Ok(bool_eval_to_value(result))
+                }
             },
-            BinaryOp::And | BinaryOp::Or | BinaryOp::Xor | BinaryOp::Implies => {
-                if left_value.is_invalid() || right_value.is_invalid() {
-                    return Ok(OclValue::Invalid);
+            BinaryOp::Or => match left_eval {
+                BoolEval::Invalid => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    let result = match right_eval {
+                        BoolEval::True => BoolEval::True,
+                        _ => BoolEval::Invalid,
+                    };
+                    Ok(bool_eval_to_value(result))
                 }
-                if matches!(left_value, OclValue::Null) || matches!(right_value, OclValue::Null) {
-                    if (matches!(left_value, OclValue::Null) && expr_is_typed_boolean(left, ctx))
-                        || (matches!(right_value, OclValue::Null)
-                            && expr_is_typed_boolean(right, ctx))
-                    {
-                        return Ok(OclValue::Invalid);
-                    }
-                    return Ok(OclValue::Null);
+                BoolEval::True => Ok(OclValue::Boolean(true)),
+                BoolEval::False => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    Ok(bool_eval_to_value(right_eval))
                 }
-                let l = bool_value(&left_value)?;
-                let r = bool_value(&right_value)?;
-                let result = match op {
-                    BinaryOp::And => l && r,
-                    BinaryOp::Or => l || r,
-                    BinaryOp::Xor => l ^ r,
-                    BinaryOp::Implies => !l || r,
-                    _ => false,
-                };
-                Ok(OclValue::Boolean(result))
-            }
-            BinaryOp::Add => {
-                if matches!(left_value, OclValue::String(_))
-                    || matches!(right_value, OclValue::String(_))
-                {
-                    eval_string_add(&left_value, &right_value)
-                } else {
-                    eval_numeric(op, &left_value, &right_value)
+                BoolEval::Null => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    let result = match right_eval {
+                        BoolEval::Invalid => BoolEval::Invalid,
+                        BoolEval::True => BoolEval::True,
+                        BoolEval::False | BoolEval::Null => BoolEval::Null,
+                    };
+                    Ok(bool_eval_to_value(result))
                 }
-            }
-            BinaryOp::Sub => {
-                if let Some(result) = eval_collection_sub(&left_value, &right_value) {
-                    result
-                } else {
-                    eval_numeric(op, &left_value, &right_value)
+            },
+            BinaryOp::Implies => match left_eval {
+                BoolEval::Invalid => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    let result = match right_eval {
+                        BoolEval::True => BoolEval::True,
+                        _ => BoolEval::Invalid,
+                    };
+                    Ok(bool_eval_to_value(result))
                 }
-            }
-            BinaryOp::Mul | BinaryOp::Div | BinaryOp::IntDiv | BinaryOp::Mod => {
-                eval_numeric(op, &left_value, &right_value)
-            }
-            BinaryOp::Lt
-            | BinaryOp::Lte
-            | BinaryOp::Gt
-            | BinaryOp::Gte => eval_compare(op, &left_value, &right_value),
+                BoolEval::False => Ok(OclValue::Boolean(true)),
+                BoolEval::True => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    Ok(bool_eval_to_value(right_eval))
+                }
+                BoolEval::Null => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    let result = match right_eval {
+                        BoolEval::Invalid => BoolEval::Invalid,
+                        BoolEval::True => BoolEval::True,
+                        BoolEval::False | BoolEval::Null => BoolEval::Null,
+                    };
+                    Ok(bool_eval_to_value(result))
+                }
+            },
+            BinaryOp::Xor => match left_eval {
+                BoolEval::Invalid => Ok(OclValue::Invalid),
+                BoolEval::True | BoolEval::False => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    let result = match right_eval {
+                        BoolEval::Invalid => BoolEval::Invalid,
+                        BoolEval::Null => BoolEval::Null,
+                        BoolEval::True => {
+                            if matches!(left_eval, BoolEval::True) {
+                                BoolEval::False
+                            } else {
+                                BoolEval::True
+                            }
+                        }
+                        BoolEval::False => {
+                            if matches!(left_eval, BoolEval::True) {
+                                BoolEval::True
+                            } else {
+                                BoolEval::False
+                            }
+                        }
+                    };
+                    Ok(bool_eval_to_value(result))
+                }
+                BoolEval::Null => {
+                    let right_eval = self.eval_boolean_operand(right, ctx)?;
+                    let result = match right_eval {
+                        BoolEval::Invalid => BoolEval::Invalid,
+                        _ => BoolEval::Null,
+                    };
+                    Ok(bool_eval_to_value(result))
+                }
+            },
+            _ => Err(EvalError::Unsupported("unsupported boolean op".to_string())),
         }
+    }
+
+    fn eval_boolean_operand(
+        &self,
+        expr: &OclExpr,
+        ctx: &mut EvalContext,
+    ) -> Result<BoolEval, EvalError> {
+        let value = self.evaluate(expr, ctx)?;
+        bool_eval_value(&value, expr, ctx)
     }
 
     fn eval_unary(
@@ -1504,7 +1815,7 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
         match value {
             OclValue::Boolean(true) => self.evaluate(then_expr, ctx),
             OclValue::Boolean(false) => self.evaluate(else_expr, ctx),
-            OclValue::Null => Ok(OclValue::Null),
+            OclValue::Null => Ok(OclValue::Invalid),
             _ => Err(EvalError::type_mismatch("Boolean", value.type_name())),
         }
     }
@@ -1579,6 +1890,12 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
                 if matches!(value, OclValue::Null) {
                     return Ok(OclValue::Null);
                 }
+                let target_type = type_expr_to_type(target);
+                if matches!(value, OclValue::UnlimitedNatural(None))
+                    && matches!(target_type, OclType::Integer | OclType::Real)
+                {
+                    return Ok(OclValue::Invalid);
+                }
                 if is_kind_of(self.env, &value, target) {
                     Ok(value)
                 } else {
@@ -1650,10 +1967,40 @@ fn expect_arg<'a>(args: &'a [OclExpr], index: usize, name: &str) -> Result<&'a O
     })
 }
 
-fn bool_value(value: &OclValue) -> Result<bool, EvalError> {
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum BoolEval {
+    True,
+    False,
+    Null,
+    Invalid,
+}
+
+fn bool_eval_value(
+    value: &OclValue,
+    expr: &OclExpr,
+    ctx: &EvalContext,
+) -> Result<BoolEval, EvalError> {
     match value {
-        OclValue::Boolean(v) => Ok(*v),
+        OclValue::Boolean(true) => Ok(BoolEval::True),
+        OclValue::Boolean(false) => Ok(BoolEval::False),
+        OclValue::Invalid => Ok(BoolEval::Invalid),
+        OclValue::Null => {
+            if expr_is_typed_boolean(expr, ctx) {
+                Ok(BoolEval::Invalid)
+            } else {
+                Ok(BoolEval::Null)
+            }
+        }
         _ => Err(EvalError::type_mismatch("Boolean", value.type_name())),
+    }
+}
+
+fn bool_eval_to_value(value: BoolEval) -> OclValue {
+    match value {
+        BoolEval::True => OclValue::Boolean(true),
+        BoolEval::False => OclValue::Boolean(false),
+        BoolEval::Null => OclValue::Null,
+        BoolEval::Invalid => OclValue::Invalid,
     }
 }
 
@@ -1701,9 +2048,7 @@ fn eval_collection_sub(left: &OclValue, right: &OclValue) -> Option<Result<OclVa
     }
     let mut result = Vec::new();
     for elem in left_elems {
-        let exists = right_elems
-            .iter()
-            .any(|r| r.ocl_equals(elem).as_bool() == Some(true));
+        let exists = right_elems.iter().any(|r| r == elem);
         if !exists {
             result.push(elem.clone());
         }
@@ -1927,6 +2272,33 @@ fn eval_compare(op: &BinaryOp, left: &OclValue, right: &OclValue) -> Result<OclV
         };
         return Ok(OclValue::Boolean(result));
     }
+    let left_unbounded = matches!(left, OclValue::UnlimitedNatural(None));
+    let right_unbounded = matches!(right, OclValue::UnlimitedNatural(None));
+    if left_unbounded || right_unbounded {
+        let left_numeric = matches!(
+            left,
+            OclValue::Integer(_) | OclValue::Real(_) | OclValue::UnlimitedNatural(_)
+        );
+        let right_numeric = matches!(
+            right,
+            OclValue::Integer(_) | OclValue::Real(_) | OclValue::UnlimitedNatural(_)
+        );
+        if !left_numeric || !right_numeric {
+            return Err(EvalError::type_mismatch("Number", left.type_name()));
+        }
+        if left_unbounded && right_unbounded {
+            let result = matches!(op, BinaryOp::Lte | BinaryOp::Gte);
+            return Ok(OclValue::Boolean(result));
+        }
+        if left_unbounded {
+            let result = matches!(op, BinaryOp::Gt | BinaryOp::Gte);
+            return Ok(OclValue::Boolean(result));
+        }
+        if right_unbounded {
+            let result = matches!(op, BinaryOp::Lt | BinaryOp::Lte);
+            return Ok(OclValue::Boolean(result));
+        }
+    }
     let (a, b) = match (left, right) {
         (OclValue::Integer(a), OclValue::Integer(b)) => (*a as f64, *b as f64),
         (OclValue::Real(a), OclValue::Real(b)) => (*a, *b),
@@ -1939,9 +2311,6 @@ fn eval_compare(op: &BinaryOp, left: &OclValue, right: &OclValue) -> Result<OclV
         (OclValue::Integer(a), OclValue::UnlimitedNatural(Some(b))) => (*a as f64, *b as f64),
         (OclValue::UnlimitedNatural(Some(a)), OclValue::Real(b)) => (*a as f64, *b),
         (OclValue::Real(a), OclValue::UnlimitedNatural(Some(b))) => (*a, *b as f64),
-        (OclValue::UnlimitedNatural(None), _) | (_, OclValue::UnlimitedNatural(None)) => {
-            return Ok(OclValue::Invalid)
-        }
         _ => return Err(EvalError::type_mismatch("Number", left.type_name())),
     };
 
@@ -1959,7 +2328,7 @@ fn eval_compare(op: &BinaryOp, left: &OclValue, right: &OclValue) -> Result<OclV
 fn unique_collection(values: Vec<OclValue>, ordered: bool) -> OclValue {
     let mut result: Vec<OclValue> = Vec::new();
     for value in values {
-        if !result.iter().any(|e| e.ocl_equals(&value).as_bool() == Some(true)) {
+        if !result.iter().any(|e| e == &value) {
             result.push(value);
         } else if ordered {
             continue;
@@ -2124,6 +2493,7 @@ fn is_string_op_name(name: &str) -> bool {
             | "trim"
             | "startsWith"
             | "endsWith"
+            | "equalsIgnoreCase"
             | "indexOf"
             | "lastIndexOf"
             | "replaceAll"
@@ -2188,9 +2558,11 @@ fn collection_op_from_name(name: &str) -> Option<CollectionOp> {
 
 fn is_kind_of<M: Metamodel>(env: &Environment<M>, value: &OclValue, target: &TypeExpr) -> bool {
     let target_type = type_expr_to_type(target);
-    let value_type = value.ocl_type();
-    if matches!(value, OclValue::UnlimitedNatural(None)) {
-        return matches!(target_type, OclType::UnlimitedNatural | OclType::OclAny);
+    if matches!(value, OclValue::Invalid) {
+        return true;
+    }
+    if matches!(value, OclValue::Null) {
+        return !matches!(target_type, OclType::OclInvalid);
     }
     if matches!(target_type, OclType::UnlimitedNatural) {
         return match value {
@@ -2199,6 +2571,7 @@ fn is_kind_of<M: Metamodel>(env: &Environment<M>, value: &OclValue, target: &Typ
             _ => false,
         };
     }
+    let value_type = value.ocl_type();
     if value_type.conforms_to_basic(&target_type) {
         return true;
     }
@@ -2270,7 +2643,22 @@ fn type_expr_to_type(expr: &TypeExpr) -> OclType {
                 .map(|(name, ty)| (name.clone(), type_expr_to_type(ty)))
                 .collect(),
         ),
-        TypeExpr::Path(parts) => OclType::Classifier(parts.join("::")),
+        TypeExpr::Path(parts) => {
+            if parts.len() == 1 {
+                match parts[0].as_str() {
+                    "Boolean" => return OclType::Boolean,
+                    "Integer" => return OclType::Integer,
+                    "Real" => return OclType::Real,
+                    "String" => return OclType::String,
+                    "UnlimitedNatural" => return OclType::UnlimitedNatural,
+                    "OclAny" => return OclType::OclAny,
+                    "OclVoid" => return OclType::OclVoid,
+                    "OclInvalid" => return OclType::OclInvalid,
+                    _ => {}
+                }
+            }
+            OclType::Classifier(parts.join("::"))
+        }
     }
 }
 

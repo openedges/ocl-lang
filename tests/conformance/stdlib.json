@@ -1,0 +1,685 @@
+{
+  "suite": "Stdlib",
+  "tests": [
+    {
+      "name": "integer_abs",
+      "expression": "(-5).abs()",
+      "expected": { "type": "Integer", "value": 5 }
+    },
+    {
+      "name": "integer_abs_null",
+      "expression": "null.abs()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_abs_invalid",
+      "expression": "invalid.abs()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_div",
+      "expression": "5.div(2)",
+      "expected": { "type": "Integer", "value": 2 }
+    },
+    {
+      "name": "integer_div_by_zero",
+      "expression": "1.div(0)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_div_null_arg",
+      "expression": "1.div(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_div_invalid_arg",
+      "expression": "1.div(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_mod",
+      "expression": "5.mod(2)",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "integer_mod_by_zero",
+      "expression": "1.mod(0)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_mod_null_arg",
+      "expression": "1.mod(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_mod_invalid_arg",
+      "expression": "1.mod(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_floor",
+      "expression": "5.floor()",
+      "expected": { "type": "Integer", "value": 5 }
+    },
+    {
+      "name": "integer_floor_null",
+      "expression": "null.floor()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_floor_invalid",
+      "expression": "invalid.floor()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_round",
+      "expression": "5.round()",
+      "expected": { "type": "Integer", "value": 5 }
+    },
+    {
+      "name": "integer_round_null",
+      "expression": "null.round()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_round_invalid",
+      "expression": "invalid.round()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_to_real",
+      "expression": "2.toReal()",
+      "expected": { "type": "Real", "value": 2.0 }
+    },
+    {
+      "name": "real_floor",
+      "expression": "1.9.floor()",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "real_floor_null",
+      "expression": "null.floor()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "real_floor_invalid",
+      "expression": "invalid.floor()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "real_abs",
+      "expression": "(-1.5).abs()",
+      "expected": { "type": "Real", "value": 1.5 }
+    },
+    {
+      "name": "real_abs_null",
+      "expression": "null.abs()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "real_abs_invalid",
+      "expression": "invalid.abs()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "real_round",
+      "expression": "1.6.round()",
+      "expected": { "type": "Integer", "value": 2 }
+    },
+    {
+      "name": "real_round_null",
+      "expression": "null.round()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "real_round_invalid",
+      "expression": "invalid.round()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "real_to_integer",
+      "expression": "3.7.toInteger()",
+      "expected": { "type": "Integer", "value": 3 }
+    },
+    {
+      "name": "integer_max_real",
+      "expression": "2.max(3.5)",
+      "expected": { "type": "Real", "value": 3.5 }
+    },
+    {
+      "name": "integer_min_real",
+      "expression": "2.min(3.5)",
+      "expected": { "type": "Real", "value": 2.0 }
+    },
+    {
+      "name": "real_max_integer",
+      "expression": "3.5.max(2)",
+      "expected": { "type": "Real", "value": 3.5 }
+    },
+    {
+      "name": "real_min_integer",
+      "expression": "3.5.min(2)",
+      "expected": { "type": "Real", "value": 2.0 }
+    },
+    {
+      "name": "string_size",
+      "expression": "'abc'.size()",
+      "expected": { "type": "Integer", "value": 3 }
+    },
+    {
+      "name": "string_concat_null_receiver",
+      "expression": "null.concat('a')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_concat_invalid_receiver",
+      "expression": "invalid.concat('a')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substring_null_receiver",
+      "expression": "null.substring(1, 2)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_tokenize_null_receiver",
+      "expression": "null.tokenize(',')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_starts_with_null_receiver",
+      "expression": "null.startsWith('a')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_ends_with_null_receiver",
+      "expression": "null.endsWith('a')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_index_of_null_receiver",
+      "expression": "null.indexOf('a')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_matches_null_receiver",
+      "expression": "null.matches('[a-z]+')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_integer_null_receiver",
+      "expression": "null.toInteger()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_boolean_null_receiver",
+      "expression": "null.toBoolean()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_at",
+      "expression": "'abc'.at(2)",
+      "expected": { "type": "String", "value": "b" }
+    },
+    {
+      "name": "string_at_null",
+      "expression": "'abc'.at(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_at_out_of_range",
+      "expression": "'abc'.at(4)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substring",
+      "expression": "'abcd'.substring(2, 3)",
+      "expected": { "type": "String", "value": "bc" }
+    },
+    {
+      "name": "string_substring_null_start",
+      "expression": "'abcd'.substring(null, 3)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substring_null_end",
+      "expression": "'abcd'.substring(2, null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substring_invalid_range",
+      "expression": "'abc'.substring(3, 2)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_concat",
+      "expression": "'ab'.concat('cd')",
+      "expected": { "type": "String", "value": "abcd" }
+    },
+    {
+      "name": "string_concat_null",
+      "expression": "'ab'.concat(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_concat_invalid",
+      "expression": "'ab'.concat(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_starts_with",
+      "expression": "'abcd'.startsWith('ab')",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "string_starts_with_null",
+      "expression": "'abcd'.startsWith(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_starts_with_invalid",
+      "expression": "'abcd'.startsWith(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_starts_with_false",
+      "expression": "'abcd'.startsWith('bc')",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "string_ends_with",
+      "expression": "'abcd'.endsWith('cd')",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "string_ends_with_null",
+      "expression": "'abcd'.endsWith(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_ends_with_invalid",
+      "expression": "'abcd'.endsWith(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_ends_with_false",
+      "expression": "'abcd'.endsWith('bc')",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "string_tokenize",
+      "expression": "'a,b,c'.tokenize(',')",
+      "expected": { "type": "Sequence", "value": ["a", "b", "c"] }
+    },
+    {
+      "name": "string_tokenize_default",
+      "expression": "'a b'.tokenize()",
+      "expected": { "type": "Sequence", "value": ["a", "b"] }
+    },
+    {
+      "name": "string_tokenize_return_delimiters",
+      "expression": "'a,b'.tokenize(',', true)",
+      "expected": { "type": "Sequence", "value": ["a", ",", "b"] }
+    },
+    {
+      "name": "string_tokenize_null_delims",
+      "expression": "'a,b'.tokenize(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_tokenize_null_return_delims",
+      "expression": "'a,b'.tokenize(',', null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_tokenize_empty_delimiters",
+      "expression": "'abc'.tokenize('')",
+      "expected": { "type": "Sequence", "value": ["abc"] }
+    },
+    {
+      "name": "string_tokenize_empty_delimiters_return",
+      "expression": "'abc'.tokenize('', true)",
+      "expected": { "type": "Sequence", "value": ["abc"] }
+    },
+    {
+      "name": "string_tokenize_empty",
+      "expression": "''.tokenize()",
+      "expected": { "type": "Sequence", "value": [] }
+    },
+    {
+      "name": "string_tokenize_empty_with_delims",
+      "expression": "''.tokenize(',')",
+      "expected": { "type": "Sequence", "value": [] }
+    },
+    {
+      "name": "string_index_of",
+      "expression": "'abca'.indexOf('b')",
+      "expected": { "type": "Integer", "value": 2 }
+    },
+    {
+      "name": "string_index_of_null",
+      "expression": "'abc'.indexOf(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_index_of_missing",
+      "expression": "'abc'.indexOf('z')",
+      "expected": { "type": "Integer", "value": 0 }
+    },
+    {
+      "name": "string_index_of_empty",
+      "expression": "'abc'.indexOf('')",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "string_last_index_of",
+      "expression": "'abca'.lastIndexOf('a')",
+      "expected": { "type": "Integer", "value": 4 }
+    },
+    {
+      "name": "string_last_index_of_null",
+      "expression": "'abc'.lastIndexOf(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_last_index_of_missing",
+      "expression": "'abc'.lastIndexOf('z')",
+      "expected": { "type": "Integer", "value": 0 }
+    },
+    {
+      "name": "string_last_index_of_empty",
+      "expression": "'abc'.lastIndexOf('')",
+      "expected": { "type": "Integer", "value": 4 }
+    },
+    {
+      "name": "string_replace_all",
+      "expression": "'a1b2'.replaceAll('[0-9]', 'x')",
+      "expected": { "type": "String", "value": "axbx" }
+    },
+    {
+      "name": "string_replace_all_invalid_regex",
+      "expression": "'abc'.replaceAll('[', 'x')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_replace_all_invalid_group_ref",
+      "expression": "'abc'.replaceAll('a', '$2')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_replace_first",
+      "expression": "'a1b2'.replaceFirst('[0-9]', 'x')",
+      "expected": { "type": "String", "value": "axb2" }
+    },
+    {
+      "name": "string_replace_first_invalid_regex",
+      "expression": "'abc'.replaceFirst('[', 'x')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_replace_first_invalid_group_ref",
+      "expression": "'abc'.replaceFirst('a', '$2')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_replace_first_group_ref",
+      "expression": "'abc'.replaceFirst('(a)', '$1$1')",
+      "expected": { "type": "String", "value": "aabc" }
+    },
+    {
+      "name": "string_replace_first_no_match",
+      "expression": "'abc'.replaceFirst('z', 'x')",
+      "expected": { "type": "String", "value": "abc" }
+    },
+    {
+      "name": "string_substitute_all",
+      "expression": "'a-b-a'.substituteAll('a', 'x')",
+      "expected": { "type": "String", "value": "x-b-x" }
+    },
+    {
+      "name": "string_substitute_all_null_old",
+      "expression": "'a-b-a'.substituteAll(null, 'x')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substitute_all_null_new",
+      "expression": "'a-b-a'.substituteAll('a', null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substitute_all_invalid_old",
+      "expression": "'a-b-a'.substituteAll(invalid, 'x')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substitute_all_invalid_new",
+      "expression": "'a-b-a'.substituteAll('a', invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substitute_all_no_match",
+      "expression": "'abc'.substituteAll('z', 'x')",
+      "expected": { "type": "String", "value": "abc" }
+    },
+    {
+      "name": "string_substitute_all_empty_old",
+      "expression": "'abc'.substituteAll('', '-')",
+      "expected": { "type": "String", "value": "-a-b-c-" }
+    },
+    {
+      "name": "string_substitute_first",
+      "expression": "'a-b-a'.substituteFirst('a', 'x')",
+      "expected": { "type": "String", "value": "x-b-a" }
+    },
+    {
+      "name": "string_substitute_first_null_old",
+      "expression": "'a-b-a'.substituteFirst(null, 'x')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substitute_first_null_new",
+      "expression": "'a-b-a'.substituteFirst('a', null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substitute_first_invalid_old",
+      "expression": "'a-b-a'.substituteFirst(invalid, 'x')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substitute_first_invalid_new",
+      "expression": "'a-b-a'.substituteFirst('a', invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substitute_first_no_match",
+      "expression": "'abc'.substituteFirst('z', 'x')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substitute_first_empty_old",
+      "expression": "'abc'.substituteFirst('', '-')",
+      "expected": { "type": "String", "value": "-abc" }
+    },
+    {
+      "name": "string_matches",
+      "expression": "'abc'.matches('[a-z]+')",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "string_matches_null_pattern",
+      "expression": "'abc'.matches(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_matches_false",
+      "expression": "'abc'.matches('[0-9]+')",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "string_matches_invalid_pattern",
+      "expression": "'abc'.matches('[')",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_trim",
+      "expression": "'  a  '.trim()",
+      "expected": { "type": "String", "value": "a" }
+    },
+    {
+      "name": "string_trim_null_receiver",
+      "expression": "null.trim()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_trim_invalid_receiver",
+      "expression": "invalid.trim()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_upper",
+      "expression": "'Ab'.toUpper()",
+      "expected": { "type": "String", "value": "AB" }
+    },
+    {
+      "name": "string_to_upper_null_receiver",
+      "expression": "null.toUpper()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_upper_case",
+      "expression": "'Ab'.toUpperCase()",
+      "expected": { "type": "String", "value": "AB" }
+    },
+    {
+      "name": "string_to_lower",
+      "expression": "'Ab'.toLower()",
+      "expected": { "type": "String", "value": "ab" }
+    },
+    {
+      "name": "string_to_lower_null_receiver",
+      "expression": "null.toLower()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_lower_case",
+      "expression": "'Ab'.toLowerCase()",
+      "expected": { "type": "String", "value": "ab" }
+    },
+    {
+      "name": "string_characters",
+      "expression": "'ab'.characters()",
+      "expected": { "type": "Sequence", "value": ["a", "b"] }
+    },
+    {
+      "name": "string_characters_empty",
+      "expression": "''.characters()",
+      "expected": { "type": "Sequence", "value": [] }
+    },
+    {
+      "name": "string_characters_null_receiver",
+      "expression": "null.characters()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_characters_invalid_receiver",
+      "expression": "invalid.characters()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_integer",
+      "expression": "'42'.toInteger()",
+      "expected": { "type": "Integer", "value": 42 }
+    },
+    {
+      "name": "string_to_integer_exponent_invalid",
+      "expression": "'1e2'.toInteger()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_integer_negative",
+      "expression": "'-7'.toInteger()",
+      "expected": { "type": "Integer", "value": -7 }
+    },
+    {
+      "name": "string_to_integer_positive",
+      "expression": "'+7'.toInteger()",
+      "expected": { "type": "Integer", "value": 7 }
+    },
+    {
+      "name": "string_to_integer_invalid",
+      "expression": "'1.5'.toInteger()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_real",
+      "expression": "'3.5'.toReal()",
+      "expected": { "type": "Real", "value": 3.5 }
+    },
+    {
+      "name": "string_to_real_null_receiver",
+      "expression": "null.toReal()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_real_invalid_receiver",
+      "expression": "invalid.toReal()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_real_integer",
+      "expression": "'3'.toReal()",
+      "expected": { "type": "Real", "value": 3.0 }
+    },
+    {
+      "name": "string_to_real_exponent",
+      "expression": "'1e2'.toReal()",
+      "expected": { "type": "Real", "value": 100.0 }
+    },
+    {
+      "name": "string_to_real_invalid",
+      "expression": "'1.2.3'.toReal()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_to_boolean",
+      "expression": "'true'.toBoolean()",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "string_to_boolean_false",
+      "expression": "'false'.toBoolean()",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "string_to_boolean_uppercase_false",
+      "expression": "'TRUE'.toBoolean()",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "string_to_boolean_non_boolean_false",
+      "expression": "'yes'.toBoolean()",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "binary_div",
+      "expression": "5 / 2",
+      "expected": { "type": "Real", "value": 2.5 }
+    },
+    {
+      "name": "binary_int_div",
+      "expression": "5 div 2",
+      "expected": { "type": "Integer", "value": 2 }
+    },
+    {
+      "name": "binary_string_add",
+      "expression": "'a' + 'b'",
+      "expected": { "type": "String", "value": "ab" }
+    },
+    {
+      "name": "binary_add_real",
+      "expression": "1 + 2.5",
+      "expected": { "type": "Real", "value": 3.5 }
+    }
+  ]
+}

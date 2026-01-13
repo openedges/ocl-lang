@@ -12,3 +12,33 @@ self^doThing(1)
     (identifier)
     (argument_list
       (integer_literal))))
+
+================
+Message Expr With Args
+================
+
+self^notify(1, 2)
+
+---
+
+(source_file
+  (message_expression
+    (self_expression)
+    (identifier)
+    (argument_list
+      (integer_literal)
+      (integer_literal))))
+
+================
+Super Message Expr
+================
+
+obj^^notify()
+
+---
+
+(source_file
+  (message_expression
+    (variable_expression (identifier))
+    (identifier)
+    (argument_list)))

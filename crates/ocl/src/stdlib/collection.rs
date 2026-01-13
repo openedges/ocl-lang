@@ -1,9 +1,28 @@
+//! Collection helper operations for `OclValue`.
+//!
+//! ```rust
+//! use ocl::OclValue;
+//!
+//! let value = OclValue::Sequence(vec![OclValue::Integer(1), OclValue::Integer(2)]);
+//! let size = value.size().unwrap();
+//! assert!(matches!(size, OclValue::Integer(2)));
+//! ```
+
 use std::collections::HashMap;
 
 use crate::error::EvalError;
 use crate::types::OclValue;
 
 impl OclValue {
+    /// Return the size of a collection or the length of a string.
+    ///
+    /// ```rust
+    /// use ocl::OclValue;
+    ///
+    /// let value = OclValue::Sequence(vec![OclValue::Integer(1), OclValue::Integer(2)]);
+    /// let size = value.size().unwrap();
+    /// assert!(matches!(size, OclValue::Integer(2)));
+    /// ```
     pub fn size(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -23,6 +42,7 @@ impl OclValue {
         }
     }
 
+    /// Return true if the collection is empty.
     pub fn is_empty(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -41,6 +61,7 @@ impl OclValue {
         }
     }
 
+    /// Return true if the collection is not empty.
     pub fn not_empty(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -59,6 +80,15 @@ impl OclValue {
         }
     }
 
+    /// Return true if the collection includes the provided element.
+    ///
+    /// ```rust
+    /// use ocl::OclValue;
+    ///
+    /// let value = OclValue::Set(vec![OclValue::Integer(1)]);
+    /// let result = value.includes(&OclValue::Integer(1)).unwrap();
+    /// assert!(matches!(result, OclValue::Boolean(true)));
+    /// ```
     pub fn includes(&self, element: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -73,10 +103,11 @@ impl OclValue {
         Ok(OclValue::Boolean(
             collection
                 .iter()
-                .any(|e| e.ocl_equals(element).as_bool() == Some(true)),
+                .any(|e| e == element),
         ))
     }
 
+    /// Return true if the collection excludes the provided element.
     pub fn excludes(&self, element: &OclValue) -> Result<OclValue, EvalError> {
         let result = self.includes(element)?;
         match result {
@@ -87,6 +118,7 @@ impl OclValue {
         }
     }
 
+    /// Return true if the collection includes all elements in `other`.
     pub fn includes_all(&self, other: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -104,10 +136,11 @@ impl OclValue {
         }
         let result = other_values
             .iter()
-            .all(|item| collection.iter().any(|e| e.ocl_equals(item).as_bool() == Some(true)));
+            .all(|item| collection.iter().any(|e| e == item));
         Ok(OclValue::Boolean(result))
     }
 
+    /// Return true if the collection excludes all elements in `other`.
     pub fn excludes_all(&self, other: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -125,10 +158,11 @@ impl OclValue {
         }
         let result = other_values
             .iter()
-            .all(|item| collection.iter().all(|e| e.ocl_equals(item).as_bool() != Some(true)));
+            .all(|item| collection.iter().all(|e| e != item));
         Ok(OclValue::Boolean(result))
     }
 
+    /// Count occurrences of the provided element.
     pub fn count(&self, element: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -147,6 +181,7 @@ impl OclValue {
         Ok(OclValue::Integer(count as i64))
     }
 
+    /// Return the first element of an ordered collection.
     pub fn first(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -165,6 +200,7 @@ impl OclValue {
         }
     }
 
+    /// Return the last element of an ordered collection.
     pub fn last(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -183,6 +219,7 @@ impl OclValue {
         }
     }
 
+    /// Return the element at the given 1-based index.
     pub fn at(&self, index: i64) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -202,6 +239,7 @@ impl OclValue {
         }
     }
 
+    /// Return the 1-based index of the provided element.
     pub fn index_of(&self, element: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -215,7 +253,7 @@ impl OclValue {
                     return Ok(OclValue::Invalid);
                 }
                 for (idx, item) in v.iter().enumerate() {
-                    if item.ocl_equals(element).as_bool() == Some(true) {
+                    if item == element {
                         return Ok(OclValue::Integer((idx + 1) as i64));
                     }
                 }
@@ -225,6 +263,7 @@ impl OclValue {
         }
     }
 
+    /// Return the union of this collection with `other`.
     pub fn union(&self, other: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -257,7 +296,7 @@ impl OclValue {
         match result_kind {
             "Set" | "OrderedSet" => {
                 for elem in other_elems {
-                    if !result.iter().any(|e| e.ocl_equals(elem).as_bool() == Some(true)) {
+                    if !result.iter().any(|e| e == elem) {
                         result.push(elem.clone());
                     }
                 }
@@ -274,6 +313,7 @@ impl OclValue {
         Ok(value)
     }
 
+    /// Return the intersection of this collection with `other`.
     pub fn intersection(&self, other: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -297,10 +337,10 @@ impl OclValue {
             for elem in self_elems {
                 if other_elems
                     .iter()
-                    .any(|o| o.ocl_equals(elem).as_bool() == Some(true))
+                    .any(|o| o == elem)
                     && !result
                         .iter()
-                        .any(|r| r.ocl_equals(elem).as_bool() == Some(true))
+                        .any(|r| r == elem)
                 {
                     result.push(elem.clone());
                 }
@@ -330,6 +370,7 @@ impl OclValue {
         }
     }
 
+    /// Return a collection with `element` included.
     pub fn including(&self, element: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -343,7 +384,7 @@ impl OclValue {
         }
         match self {
             OclValue::Set(_) | OclValue::OrderedSet(_) => {
-                if !result.iter().any(|e| e.ocl_equals(element).as_bool() == Some(true)) {
+                if !result.iter().any(|e| e == element) {
                     result.push(element.clone());
                 }
             }
@@ -352,6 +393,7 @@ impl OclValue {
         Ok(self.with_elements(result))
     }
 
+    /// Return a collection with `element` excluded.
     pub fn excluding(&self, element: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -365,12 +407,13 @@ impl OclValue {
         }
         let result: Vec<_> = collection
             .iter()
-            .filter(|e| e.ocl_equals(element).as_bool() != Some(true))
+            .filter(|e| *e != element)
             .cloned()
             .collect();
         Ok(self.with_elements(result))
     }
 
+    /// Return the symmetric difference with `other`.
     pub fn symmetric_difference(&self, other: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -389,13 +432,13 @@ impl OclValue {
         let mut result = Vec::new();
 
         for elem in self_elems {
-            if !other_elems.iter().any(|o| o.ocl_equals(elem).as_bool() == Some(true)) {
+            if !other_elems.iter().any(|o| o == elem) {
                 result.push(elem.clone());
             }
         }
 
         for elem in other_elems {
-            if !self_elems.iter().any(|o| o.ocl_equals(elem).as_bool() == Some(true)) {
+            if !self_elems.iter().any(|o| o == elem) {
                 result.push(elem.clone());
             }
         }
@@ -403,6 +446,7 @@ impl OclValue {
         Ok(self.with_elements(result))
     }
 
+    /// Convert the collection to a Set.
     pub fn as_set(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -414,7 +458,7 @@ impl OclValue {
         let mut seen = Vec::new();
         let mut result = Vec::new();
         for item in collection {
-            if !seen.iter().any(|e: &OclValue| e.ocl_equals(item).as_bool() == Some(true)) {
+            if !seen.iter().any(|e: &OclValue| e == item) {
                 seen.push(item.clone());
                 result.push(item.clone());
             }
@@ -422,6 +466,7 @@ impl OclValue {
         Ok(OclValue::Set(result))
     }
 
+    /// Convert the collection to an OrderedSet.
     pub fn as_ordered_set(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -433,7 +478,7 @@ impl OclValue {
         let mut seen = Vec::new();
         let mut result = Vec::new();
         for item in collection {
-            if !seen.iter().any(|e: &OclValue| e.ocl_equals(item).as_bool() == Some(true)) {
+            if !seen.iter().any(|e: &OclValue| e == item) {
                 seen.push(item.clone());
                 result.push(item.clone());
             }
@@ -441,6 +486,7 @@ impl OclValue {
         Ok(OclValue::OrderedSet(result))
     }
 
+    /// Convert the collection to a Bag.
     pub fn as_bag(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -452,6 +498,7 @@ impl OclValue {
         Ok(OclValue::Bag(collection.to_vec()))
     }
 
+    /// Convert the collection to a Sequence.
     pub fn as_sequence(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -463,6 +510,7 @@ impl OclValue {
         Ok(OclValue::Sequence(collection.to_vec()))
     }
 
+    /// Flatten nested collections.
     pub fn flatten(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -486,9 +534,14 @@ impl OclValue {
                 result.push(elem.clone());
             }
         }
-        Ok(self.with_elements(result))
+        match self {
+            OclValue::Set(_) => Ok(OclValue::Set(unique_values(result))),
+            OclValue::OrderedSet(_) => Ok(OclValue::OrderedSet(unique_values(result))),
+            _ => Ok(self.with_elements(result)),
+        }
     }
 
+    /// Reverse an ordered collection.
     pub fn reverse(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -507,6 +560,7 @@ impl OclValue {
         }
     }
 
+    /// Append a value to an ordered collection.
     pub fn append(&self, value: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -523,6 +577,7 @@ impl OclValue {
         Ok(self.with_elements(values))
     }
 
+    /// Prepend a value to an ordered collection.
     pub fn prepend(&self, value: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -539,6 +594,7 @@ impl OclValue {
         Ok(self.with_elements(values))
     }
 
+    /// Insert a value at the given 1-based index.
     pub fn insert_at(&self, index: i64, value: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -564,6 +620,7 @@ impl OclValue {
         Ok(self.with_elements(values))
     }
 
+    /// Return a subsequence from `start` to `end` (1-based, inclusive).
     pub fn sub_sequence(&self, start: i64, end: i64) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -592,6 +649,7 @@ impl OclValue {
         }
     }
 
+    /// Return an ordered set slice from `start` to `end` (1-based, inclusive).
     pub fn sub_ordered_set(&self, start: i64, end: i64) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -620,6 +678,7 @@ impl OclValue {
         }
     }
 
+    /// Sum numeric elements in the collection.
     pub fn sum(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -644,6 +703,7 @@ impl OclValue {
         }
     }
 
+    /// Return the cartesian product with `other`.
     pub fn product(&self, other: &OclValue) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -668,6 +728,7 @@ impl OclValue {
         Ok(OclValue::Set(tuples))
     }
 
+    /// Return the minimum element in the collection.
     pub fn min(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -700,6 +761,7 @@ impl OclValue {
         }
     }
 
+    /// Return the maximum element in the collection.
     pub fn max(&self) -> Result<OclValue, EvalError> {
         if let Some(undefined) = undefined_result(self) {
             return Ok(undefined);
@@ -743,4 +805,16 @@ fn undefined_result(value: &OclValue) -> Option<OclValue> {
 
 fn contains_invalid(values: &[OclValue]) -> bool {
     values.iter().any(|value| value.is_invalid())
+}
+
+fn unique_values(values: Vec<OclValue>) -> Vec<OclValue> {
+    let mut seen = Vec::new();
+    let mut result = Vec::new();
+    for item in values {
+        if !seen.iter().any(|e: &OclValue| e == &item) {
+            seen.push(item.clone());
+            result.push(item);
+        }
+    }
+    result
 }

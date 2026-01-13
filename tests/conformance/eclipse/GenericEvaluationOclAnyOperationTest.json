@@ -114,6 +114,238 @@
       }
     },
     {
+      "name": "result::null = null",
+      "expression": "null = null",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null <> 3",
+      "expression": "null <> 3",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3 <> null",
+      "expression": "3 <> null",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null <> 3.0",
+      "expression": "null <> 3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.0 <> null",
+      "expression": "3.0 <> null",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null <> 'test'",
+      "expression": "null <> 'test'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'test' <> null",
+      "expression": "'test' <> null",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null <> true",
+      "expression": "null <> true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::false <> null",
+      "expression": "false <> null",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null <> Sequence{}",
+      "expression": "null <> Sequence{}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{} <> null",
+      "expression": "Sequence{} <> null",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::invalid.oclIsInvalid()",
+      "expression": "invalid.oclIsInvalid()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::invalid.oclIsUndefined()",
+      "expression": "invalid.oclIsUndefined()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null.oclIsUndefined()",
+      "expression": "null.oclIsUndefined()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null = 3",
+      "expression": "null = 3",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3 = null",
+      "expression": "3 = null",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null = 3.0",
+      "expression": "null = 3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.0 = null",
+      "expression": "3.0 = null",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null = 'test'",
+      "expression": "null = 'test'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test' = null",
+      "expression": "'test' = null",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null = true",
+      "expression": "null = true",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::false = null",
+      "expression": "false = null",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null = Sequence{}",
+      "expression": "null = Sequence{}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{} = null",
+      "expression": "Sequence{} = null",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null <> null",
+      "expression": "null <> null",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null.oclIsInvalid()",
+      "expression": "null.oclIsInvalid()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null.oclIsTypeOf(OclAny)",
+      "expression": "null.oclIsTypeOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'abc'.oclIsTypeOf(OclAny)",
+      "expression": "'abc'.oclIsTypeOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::invalid.oclIsTypeOf(OclAny)",
+      "expression": "invalid.oclIsTypeOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
       "name": "invalid::invalid = 3",
       "expression": "invalid = 3",
       "expected": {
@@ -433,6 +665,22 @@
       "expression": "invalid <> invalid",
       "expected": {
         "type": "Invalid"
+      }
+    },
+    {
+      "name": "result::'1234'.size()",
+      "expression": "'1234'.size()",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
+    },
+    {
+      "name": "result::'1234'->size()",
+      "expression": "'1234'->size()",
+      "expected": {
+        "type": "Integer",
+        "value": 1
       }
     }
   ]

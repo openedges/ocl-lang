@@ -1,0 +1,53 @@
+{
+  "suite": "Tuples",
+  "tests": [
+    {
+      "name": "tuple_access",
+      "expression": "Tuple{a=1, b=2}.a",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "tuple_access_string",
+      "expression": "Tuple{name='Alice', age=30}.name",
+      "expected": { "type": "String", "value": "Alice" }
+    },
+    {
+      "name": "tuple_nested_collection",
+      "expression": "Tuple{items=Sequence{1, 2, 3}}.items->size()",
+      "expected": { "type": "Integer", "value": 3 }
+    },
+    {
+      "name": "tuple_expression",
+      "expression": "Tuple{a=1, b=2}.a + Tuple{a=1, b=2}.b",
+      "expected": { "type": "Integer", "value": 3 }
+    },
+    {
+      "name": "tuple_equality_order_independent",
+      "expression": "Tuple{a=1, b=2} = Tuple{b=2, a=1}",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "tuple_equality_false",
+      "expression": "Tuple{a=1} = Tuple{a=2}",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "tuple_includes",
+      "expression": "Set{Tuple{a=1, b=2}}->includes(Tuple{a=1, b=2})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "tuple_literal_value",
+      "expression": "Tuple{a=1, b=2}",
+      "expected": { "type": "Tuple", "value": { "a": 1, "b": 2 } }
+    },
+    {
+      "name": "tuple_in_sequence",
+      "expression": "Sequence{Tuple{a=1}}",
+      "expected": {
+        "type": "Sequence",
+        "value": [{ "type": "Tuple", "value": { "a": 1 } }]
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-TREE_SITTER_BIN="${ROOT_DIR}/tools/bin/tree-sitter"
+TREE_SITTER_BIN="${TREE_SITTER_BIN:-${ROOT_DIR}/tools/bin/tree-sitter}"
 
 if [[ ! -x "${TREE_SITTER_BIN}" ]]; then
   if command -v tree-sitter >/dev/null 2>&1; then

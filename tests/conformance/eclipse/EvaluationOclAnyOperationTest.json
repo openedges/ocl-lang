@@ -2,6 +2,206 @@
   "suite": "EvaluationOclAnyOperationTest",
   "tests": [
     {
+      "name": "result::invalid.oclIsKindOf(String)",
+      "expression": "invalid.oclIsKindOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::invalid.oclIsKindOf(EClass)",
+      "expression": "invalid.oclIsKindOf(EClass)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::invalid.oclIsKindOf(OclVoid)",
+      "expression": "invalid.oclIsKindOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null.oclIsKindOf(OclVoid)",
+      "expression": "null.oclIsKindOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::invalid.oclIsKindOf(OclInvalid)",
+      "expression": "invalid.oclIsKindOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null.oclIsKindOf(String)",
+      "expression": "null.oclIsKindOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null.oclIsKindOf(Integer)",
+      "expression": "null.oclIsKindOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null.oclIsKindOf(EClass)",
+      "expression": "null.oclIsKindOf(EClass)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null.oclIsKindOf(OclVoid)#2",
+      "expression": "null.oclIsKindOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null.oclIsKindOf(OclAny)",
+      "expression": "null.oclIsKindOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abc'.oclIsKindOf(OclAny)",
+      "expression": "'abc'.oclIsKindOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::invalid.oclIsKindOf(OclAny)",
+      "expression": "invalid.oclIsKindOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::invalid.oclIsTypeOf(OclInvalid)",
+      "expression": "invalid.oclIsTypeOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null.oclIsTypeOf(OclVoid)",
+      "expression": "null.oclIsTypeOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null.oclIsTypeOf(OclVoid)#2",
+      "expression": "null.oclIsTypeOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null.oclIsKindOf(OclInvalid)",
+      "expression": "null.oclIsKindOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null.oclIsKindOf(OclInvalid)#2",
+      "expression": "null.oclIsKindOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::invalid.oclIsTypeOf(String)",
+      "expression": "invalid.oclIsTypeOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::invalid.oclIsTypeOf(EClass)",
+      "expression": "invalid.oclIsTypeOf(EClass)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::invalid.oclIsTypeOf(OclVoid)",
+      "expression": "invalid.oclIsTypeOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null.oclIsTypeOf(OclInvalid)",
+      "expression": "null.oclIsTypeOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null.oclIsTypeOf(String)",
+      "expression": "null.oclIsTypeOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null.oclIsTypeOf(Integer)",
+      "expression": "null.oclIsTypeOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null.oclIsTypeOf(EClass)",
+      "expression": "null.oclIsTypeOf(EClass)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null.oclIsTypeOf(OclInvalid)#2",
+      "expression": "null.oclIsTypeOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
       "name": "invalid::invalid.oclAsType(String)",
       "expression": "invalid.oclAsType(String)",
       "expected": {

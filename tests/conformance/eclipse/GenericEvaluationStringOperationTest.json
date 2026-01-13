@@ -74,6 +74,710 @@
       }
     },
     {
+      "name": "result::'abcdef'.endsWith('abcdef')",
+      "expression": "'abcdef'.endsWith('abcdef')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abcdef'.endsWith('cdef')",
+      "expression": "'abcdef'.endsWith('cdef')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abcdef'.endsWith('f')",
+      "expression": "'abcdef'.endsWith('f')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abcdef'.endsWith('')",
+      "expression": "'abcdef'.endsWith('')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::''.endsWith('')",
+      "expression": "''.endsWith('')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abcdef'.endsWith('')#2",
+      "expression": "'abcdef'.endsWith('')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'test' = 'test'",
+      "expression": "'test' = 'test'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let s1 : String = null, s2 : String = null in s1 = s2",
+      "expression": "let s1 : String = null, s2 : String = null in s1 = s2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'test'.equalsIgnoreCase('test')",
+      "expression": "'test'.equalsIgnoreCase('test')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'Test'.equalsIgnoreCase('tEst')",
+      "expression": "'Test'.equalsIgnoreCase('tEst')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'tesT'.equalsIgnoreCase('teSt')",
+      "expression": "'tesT'.equalsIgnoreCase('teSt')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'TEST'.equalsIgnoreCase('test')",
+      "expression": "'TEST'.equalsIgnoreCase('test')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'test'.equalsIgnoreCase('TEST')",
+      "expression": "'test'.equalsIgnoreCase('TEST')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'3.2' > '3.1'",
+      "expression": "'3.2' > '3.1'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'a' > 'A'",
+      "expression": "'a' > 'A'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'aardvark' > 'aardvarK'",
+      "expression": "'aardvark' > 'aardvarK'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'3.2' >= '3.1'",
+      "expression": "'3.2' >= '3.1'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'a' >= 'A'",
+      "expression": "'a' >= 'A'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'aardvark' >= 'aardvarK'",
+      "expression": "'aardvark' >= 'aardvarK'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'3' >= '3'",
+      "expression": "'3' >= '3'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'a' >= 'a'",
+      "expression": "'a' >= 'a'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'aardvark' >= 'aardvark'",
+      "expression": "'aardvark' >= 'aardvark'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'3' < '4'",
+      "expression": "'3' < '4'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'a' < 'b'",
+      "expression": "'a' < 'b'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'aardvark' < 'aardvarks'",
+      "expression": "'aardvark' < 'aardvarks'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'3' <= '4'",
+      "expression": "'3' <= '4'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'a' <= 'b'",
+      "expression": "'a' <= 'b'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'aardvark' <= 'aardvarks'",
+      "expression": "'aardvark' <= 'aardvarks'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'3' <= '3'",
+      "expression": "'3' <= '3'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'a' <= 'a'",
+      "expression": "'a' <= 'a'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'aardvark' <= 'aardvark'",
+      "expression": "'aardvark' <= 'aardvark'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::''.matches('')",
+      "expression": "''.matches('')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::''.matches('')#2",
+      "expression": "''.matches('')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'test' <> 'se'",
+      "expression": "'test' <> 'se'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let s : String = null in s <> 'se'",
+      "expression": "let s : String = null in s <> 'se'",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let s : String = null in 'test' <> s",
+      "expression": "let s : String = null in 'test' <> s",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abcdef'.startsWith('abcdef')",
+      "expression": "'abcdef'.startsWith('abcdef')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abcdef'.startsWith('abcd')",
+      "expression": "'abcdef'.startsWith('abcd')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abcdef'.startsWith('a')",
+      "expression": "'abcdef'.startsWith('a')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abcdef'.startsWith('')",
+      "expression": "'abcdef'.startsWith('')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::''.startsWith('')",
+      "expression": "''.startsWith('')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abcdef'.startsWith('')#2",
+      "expression": "'abcdef'.startsWith('')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'true'.toBoolean()",
+      "expression": "'true'.toBoolean()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'abcdef'.endsWith('aabcdef')",
+      "expression": "'abcdef'.endsWith('aabcdef')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::''.endsWith('a')",
+      "expression": "''.endsWith('a')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'abcdef'.endsWith('bcd')",
+      "expression": "'abcdef'.endsWith('bcd')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'abcdef'.endsWith('ab')",
+      "expression": "'abcdef'.endsWith('ab')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'abcdef'.endsWith('a')",
+      "expression": "'abcdef'.endsWith('a')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test' = 'se'",
+      "expression": "'test' = 'se'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let s : String = null in s = 'se'",
+      "expression": "let s : String = null in s = 'se'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let s : String = null in 'test' = s",
+      "expression": "let s : String = null in 'test' = s",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test'.equalsIgnoreCase('se')",
+      "expression": "'test'.equalsIgnoreCase('se')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'3' > '4'",
+      "expression": "'3' > '4'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'a' > 'b'",
+      "expression": "'a' > 'b'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'aardvark' > 'aardvarks'",
+      "expression": "'aardvark' > 'aardvarks'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'3' > '3'",
+      "expression": "'3' > '3'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'a' > 'a'",
+      "expression": "'a' > 'a'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'aardvark' > 'aardvark'",
+      "expression": "'aardvark' > 'aardvark'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'3' >= '4'",
+      "expression": "'3' >= '4'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'a' >= 'b'",
+      "expression": "'a' >= 'b'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'aardvark' >= 'aardvarks'",
+      "expression": "'aardvark' >= 'aardvarks'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'3.2' < '3.1'",
+      "expression": "'3.2' < '3.1'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'a' < 'A'",
+      "expression": "'a' < 'A'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'aardvark' < 'aardvarK'",
+      "expression": "'aardvark' < 'aardvarK'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'3' < '3'",
+      "expression": "'3' < '3'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'a' < 'a'",
+      "expression": "'a' < 'a'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'aardvark' < 'aardvark'",
+      "expression": "'aardvark' < 'aardvark'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'3.2' <= '3.1'",
+      "expression": "'3.2' <= '3.1'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'a' <= 'A'",
+      "expression": "'a' <= 'A'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'aardvark' <= 'aardvarK'",
+      "expression": "'aardvark' <= 'aardvarK'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'a'.matches('')",
+      "expression": "'a'.matches('')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::''.matches('b')",
+      "expression": "''.matches('b')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test' <> 'test'",
+      "expression": "'test' <> 'test'",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let s1 : String = null, s2 : String = null in s1 <> s2",
+      "expression": "let s1 : String = null, s2 : String = null in s1 <> s2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test'.oclIsInvalid()",
+      "expression": "'test'.oclIsInvalid()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::''.oclIsInvalid()",
+      "expression": "''.oclIsInvalid()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test'.oclIsUndefined()",
+      "expression": "'test'.oclIsUndefined()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::''.oclIsUndefined()",
+      "expression": "''.oclIsUndefined()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'abcdef'.startsWith('abcdefg')",
+      "expression": "'abcdef'.startsWith('abcdefg')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::''.startsWith('a')",
+      "expression": "''.startsWith('a')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'abcdef'.startsWith('bcd')",
+      "expression": "'abcdef'.startsWith('bcd')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'abcdef'.startsWith('ef')",
+      "expression": "'abcdef'.startsWith('ef')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'abcdef'.startsWith('f')",
+      "expression": "'abcdef'.startsWith('f')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::' true'.toBoolean()",
+      "expression": "' true'.toBoolean()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'true '.toBoolean()",
+      "expression": "'true '.toBoolean()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'True'.toBoolean()",
+      "expression": "'True'.toBoolean()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'false'.toBoolean()",
+      "expression": "'false'.toBoolean()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'-4'.toBoolean()",
+      "expression": "'-4'.toBoolean()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
       "name": "invalid::'test'.at(0)",
       "expression": "'test'.at(0)",
       "expected": {
@@ -515,28 +1219,28 @@
       }
     },
     {
-      "name": "invalid::let s : String = invalid in 'concatenation' + s",
+      "name": "invalid::let s : String = invalid in 'concatenation' + s#2",
       "expression": "let s : String = invalid in 'concatenation' + s",
       "expected": {
         "type": "Invalid"
       }
     },
     {
-      "name": "invalid::let s : String = invalid in s + 'concatenation'",
+      "name": "invalid::let s : String = invalid in s + 'concatenation'#2",
       "expression": "let s : String = invalid in s + 'concatenation'",
       "expected": {
         "type": "Invalid"
       }
     },
     {
-      "name": "invalid::let s : String = null in 'concatenation' + s",
+      "name": "invalid::let s : String = null in 'concatenation' + s#2",
       "expression": "let s : String = null in 'concatenation' + s",
       "expected": {
         "type": "Invalid"
       }
     },
     {
-      "name": "invalid::let s : String = null in s + 'concatenation'",
+      "name": "invalid::let s : String = null in s + 'concatenation'#2",
       "expression": "let s : String = null in s + 'concatenation'",
       "expected": {
         "type": "Invalid"
@@ -984,6 +1688,174 @@
       }
     },
     {
+      "name": "result::'test'.indexOf('t')",
+      "expression": "'test'.indexOf('t')",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::'test'.indexOf('te')",
+      "expression": "'test'.indexOf('te')",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::'test'.indexOf('es')",
+      "expression": "'test'.indexOf('es')",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::'test'.indexOf('st')",
+      "expression": "'test'.indexOf('st')",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::'tesla'.indexOf('a')",
+      "expression": "'tesla'.indexOf('a')",
+      "expected": {
+        "type": "Integer",
+        "value": 5
+      }
+    },
+    {
+      "name": "result::'test'.indexOf('xyzzy')",
+      "expression": "'test'.indexOf('xyzzy')",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::'test'.indexOf('est2')",
+      "expression": "'test'.indexOf('est2')",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::'test'.indexOf('')",
+      "expression": "'test'.indexOf('')",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::''.indexOf('')",
+      "expression": "''.indexOf('')",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::''.indexOf('t')",
+      "expression": "''.indexOf('t')",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::'test'.lastIndexOf('t')",
+      "expression": "'test'.lastIndexOf('t')",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
+    },
+    {
+      "name": "result::'test'.lastIndexOf('te')",
+      "expression": "'test'.lastIndexOf('te')",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::'test'.lastIndexOf('es')",
+      "expression": "'test'.lastIndexOf('es')",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::'test'.lastIndexOf('st')",
+      "expression": "'test'.lastIndexOf('st')",
+      "expected": {
+        "type": "Integer",
+        "value": 3
+      }
+    },
+    {
+      "name": "result::'tesla'.lastIndexOf('a')",
+      "expression": "'tesla'.lastIndexOf('a')",
+      "expected": {
+        "type": "Integer",
+        "value": 5
+      }
+    },
+    {
+      "name": "result::'ates'.lastIndexOf('a')",
+      "expression": "'ates'.lastIndexOf('a')",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::'test'.lastIndexOf('xyzzy')",
+      "expression": "'test'.lastIndexOf('xyzzy')",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::'test'.lastIndexOf('est2')",
+      "expression": "'test'.lastIndexOf('est2')",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
+      "name": "result::'test'.lastIndexOf('')",
+      "expression": "'test'.lastIndexOf('')",
+      "expected": {
+        "type": "Integer",
+        "value": 5
+      }
+    },
+    {
+      "name": "result::''.lastIndexOf('')",
+      "expression": "''.lastIndexOf('')",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::''.lastIndexOf('t')",
+      "expression": "''.lastIndexOf('t')",
+      "expected": {
+        "type": "Integer",
+        "value": 0
+      }
+    },
+    {
       "name": "result::'test'.oclAsType(String)",
       "expression": "'test'.oclAsType(String)",
       "expected": {
@@ -1000,7 +1872,7 @@
       }
     },
     {
-      "name": "result::'concatenation' + 'Test'",
+      "name": "result::'concatenation' + 'Test'#2",
       "expression": "'concatenation' + 'Test'",
       "expected": {
         "type": "String",
@@ -1008,7 +1880,7 @@
       }
     },
     {
-      "name": "result::'concatenation' + '\\n'",
+      "name": "result::'concatenation' + '\\n'#2",
       "expression": "'concatenation' + '\\n'",
       "expected": {
         "type": "String",
@@ -1136,7 +2008,7 @@
       }
     },
     {
-      "name": "result::''.replaceAll('', 'xx')",
+      "name": "result::''.replaceAll('', 'xx')#2",
       "expression": "''.replaceAll('', 'xx')",
       "expected": {
         "type": "String",
@@ -1309,6 +2181,30 @@
       "expected": {
         "type": "String",
         "value": "upper"
+      }
+    },
+    {
+      "name": "result::'4'.toReal()",
+      "expression": "'4'.toReal()",
+      "expected": {
+        "type": "Real",
+        "value": 4.0
+      }
+    },
+    {
+      "name": "result::'-4'.toReal()",
+      "expression": "'-4'.toReal()",
+      "expected": {
+        "type": "Real",
+        "value": -4.0
+      }
+    },
+    {
+      "name": "result::'4.0'.toReal()",
+      "expression": "'4.0'.toReal()",
+      "expected": {
+        "type": "Real",
+        "value": 4.0
       }
     },
     {

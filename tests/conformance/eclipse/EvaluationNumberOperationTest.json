@@ -2,6 +2,254 @@
   "suite": "EvaluationNumberOperationTest",
   "tests": [
     {
+      "name": "result::3.oclIsKindOf(Integer)",
+      "expression": "3.oclIsKindOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.oclIsKindOf(Real)",
+      "expression": "3.oclIsKindOf(Real)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.oclIsKindOf(OclAny)",
+      "expression": "3.oclIsKindOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsKindOf(Real)",
+      "expression": "(3.0).oclIsKindOf(Real)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsKindOf(OclAny)",
+      "expression": "(3.0).oclIsKindOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.oclIsTypeOf(Integer)",
+      "expression": "3.oclIsTypeOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsTypeOf(Real)",
+      "expression": "(3.0).oclIsTypeOf(Real)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::*.oclIsKindOf(Integer)",
+      "expression": "*.oclIsKindOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::*.oclIsKindOf(Real)",
+      "expression": "*.oclIsKindOf(Real)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::*.oclIsKindOf(UnlimitedNatural)",
+      "expression": "*.oclIsKindOf(UnlimitedNatural)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::*.oclIsKindOf(OclAny)",
+      "expression": "*.oclIsKindOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.oclIsKindOf(String)",
+      "expression": "3.oclIsKindOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.oclIsKindOf(OclVoid)",
+      "expression": "3.oclIsKindOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.oclIsKindOf(OclInvalid)",
+      "expression": "3.oclIsKindOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsKindOf(Integer)",
+      "expression": "(3.0).oclIsKindOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsKindOf(String)",
+      "expression": "(3.0).oclIsKindOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsKindOf(OclVoid)",
+      "expression": "(3.0).oclIsKindOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsKindOf(OclInvalid)",
+      "expression": "(3.0).oclIsKindOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.oclIsTypeOf(Real)",
+      "expression": "3.oclIsTypeOf(Real)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.oclIsTypeOf(String)",
+      "expression": "3.oclIsTypeOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.oclIsTypeOf(OclAny)",
+      "expression": "3.oclIsTypeOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.oclIsTypeOf(OclVoid)",
+      "expression": "3.oclIsTypeOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.oclIsTypeOf(OclInvalid)",
+      "expression": "3.oclIsTypeOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsTypeOf(Integer)",
+      "expression": "(3.0).oclIsTypeOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsTypeOf(String)",
+      "expression": "(3.0).oclIsTypeOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsTypeOf(OclAny)",
+      "expression": "(3.0).oclIsTypeOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsTypeOf(OclVoid)",
+      "expression": "(3.0).oclIsTypeOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsTypeOf(OclInvalid)",
+      "expression": "(3.0).oclIsTypeOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsKindOf(String)",
+      "expression": "*.oclIsKindOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsKindOf(OclVoid)",
+      "expression": "*.oclIsKindOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsKindOf(OclInvalid)",
+      "expression": "*.oclIsKindOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
       "name": "invalid::3.oclAsType(String)",
       "expression": "3.oclAsType(String)",
       "expected": {

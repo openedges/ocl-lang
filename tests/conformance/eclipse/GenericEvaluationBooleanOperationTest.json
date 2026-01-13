@@ -2,6 +2,390 @@
   "suite": "GenericEvaluationBooleanOperationTest",
   "tests": [
     {
+      "name": "result::true and true",
+      "expression": "true and true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true = true",
+      "expression": "true = true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::false = false",
+      "expression": "false = false",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let b1 : Boolean = null, b2 : Boolean = null in b1 = b2",
+      "expression": "let b1 : Boolean = null, b2 : Boolean = null in b1 = b2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::false implies false",
+      "expression": "false implies false",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::false implies true",
+      "expression": "false implies true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true implies true",
+      "expression": "true implies true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let b : Boolean = invalid in false implies b",
+      "expression": "let b : Boolean = invalid in false implies b",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let a : Boolean = invalid in a implies true",
+      "expression": "let a : Boolean = invalid in a implies true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let b : Boolean = null in false implies b",
+      "expression": "let b : Boolean = null in false implies b",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let a : Boolean = null in a implies true",
+      "expression": "let a : Boolean = null in a implies true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::not false",
+      "expression": "not false",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true <> false",
+      "expression": "true <> false",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let b : Boolean = null in b <> true",
+      "expression": "let b : Boolean = null in b <> true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let b : Boolean = null in false <> b",
+      "expression": "let b : Boolean = null in false <> b",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true.oclAsType(Boolean)",
+      "expression": "true.oclAsType(Boolean)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true.oclAsType(OclAny)",
+      "expression": "true.oclAsType(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::false or true",
+      "expression": "false or true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true or false",
+      "expression": "true or false",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true or true",
+      "expression": "true or true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let b : Boolean = invalid in true or b",
+      "expression": "let b : Boolean = invalid in true or b",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let a : Boolean = invalid in a or true",
+      "expression": "let a : Boolean = invalid in a or true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let b : Boolean = null in true or b",
+      "expression": "let b : Boolean = null in true or b",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let a : Boolean = null in a or true",
+      "expression": "let a : Boolean = null in a or true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::false xor true",
+      "expression": "false xor true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true xor false",
+      "expression": "true xor false",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::false and false",
+      "expression": "false and false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::false and true",
+      "expression": "false and true",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true and false",
+      "expression": "true and false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let b : Boolean = invalid in false and b",
+      "expression": "let b : Boolean = invalid in false and b",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let a : Boolean = invalid in a and false",
+      "expression": "let a : Boolean = invalid in a and false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let b : Boolean = null in false and b",
+      "expression": "let b : Boolean = null in false and b",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let a : Boolean = null in a and false",
+      "expression": "let a : Boolean = null in a and false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true = false",
+      "expression": "true = false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let b : Boolean = null in b = true",
+      "expression": "let b : Boolean = null in b = true",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let b : Boolean = null in false = b",
+      "expression": "let b : Boolean = null in false = b",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true implies false",
+      "expression": "true implies false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::not true",
+      "expression": "not true",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true <> true",
+      "expression": "true <> true",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::false <> false",
+      "expression": "false <> false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let b1 : Boolean = null, b2 : Boolean = null in b1 <> b2",
+      "expression": "let b1 : Boolean = null, b2 : Boolean = null in b1 <> b2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true.oclIsInvalid()",
+      "expression": "true.oclIsInvalid()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::false.oclIsInvalid()",
+      "expression": "false.oclIsInvalid()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true.oclIsUndefined()",
+      "expression": "true.oclIsUndefined()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::false.oclIsUndefined()",
+      "expression": "false.oclIsUndefined()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::false or false",
+      "expression": "false or false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::false xor false",
+      "expression": "false xor false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true xor true",
+      "expression": "true xor true",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
       "name": "invalid::let b : Boolean = invalid in true and b",
       "expression": "let b : Boolean = invalid in true and b",
       "expected": {

@@ -1,0 +1,822 @@
+{
+  "suite": "Collections",
+  "tests": [
+    {
+      "name": "includes",
+      "expression": "Set{1, 2, 3}->includes(2)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_null",
+      "expression": "Sequence{null}->includes(null)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_invalid",
+      "expression": "Set{1, 2, 3}->includes(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "excludes_null",
+      "expression": "Sequence{null}->excludes(null)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "excludes_invalid",
+      "expression": "Set{1, 2, 3}->excludes(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "excludes",
+      "expression": "Set{1, 2, 3}->excludes(4)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_all",
+      "expression": "Set{1, 2, 3}->includesAll(Set{2, 3})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_all_false",
+      "expression": "Set{1, 2}->includesAll(Set{2, 3})",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "includes_all_invalid_arg",
+      "expression": "Set{1, 2}->includesAll(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "includes_all_with_invalid_element",
+      "expression": "Set{1, 2}->includesAll(Sequence{1, invalid})",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "includes_all_bag_duplicates_true",
+      "expression": "Bag{1, 1, 2}->includesAll(Bag{1, 1})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_all_bag_duplicates_ignored",
+      "expression": "Bag{1, 2}->includesAll(Bag{1, 1})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_all_sequence_duplicates_true",
+      "expression": "Sequence{1, 1, 2}->includesAll(Sequence{1, 1})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_all_sequence_duplicates_ignored",
+      "expression": "Sequence{1, 2}->includesAll(Sequence{1, 1})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_all_null_duplicates_true",
+      "expression": "Sequence{null, null}->includesAll(Sequence{null, null})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_all_null_duplicates_ignored",
+      "expression": "Sequence{null}->includesAll(Sequence{null, null})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_all_empty",
+      "expression": "Set{1, 2, 3}->includesAll(Set{})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "includes_all_null",
+      "expression": "Sequence{null}->includesAll(Sequence{null})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "excludes_all",
+      "expression": "Set{1, 2, 3}->excludesAll(Set{4, 5})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "excludes_all_invalid_arg",
+      "expression": "Set{1, 2}->excludesAll(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "excludes_all_with_invalid_element",
+      "expression": "Set{1, 2}->excludesAll(Sequence{invalid})",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "excludes_all_duplicates_true",
+      "expression": "Sequence{1, 2}->excludesAll(Sequence{3, 3})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "excludes_all_duplicates_false",
+      "expression": "Sequence{1, 2}->excludesAll(Sequence{1, 1})",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "excludes_all_with_bag_duplicates_false",
+      "expression": "Set{1, 2}->excludesAll(Bag{2, 2})",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "excludes_all_empty",
+      "expression": "Set{1, 2, 3}->excludesAll(Set{})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "excludes_all_null",
+      "expression": "Sequence{null}->excludesAll(Sequence{null})",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "first",
+      "expression": "Sequence{1, 2, 3}->first()",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "first_empty",
+      "expression": "Sequence{}->first()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "last",
+      "expression": "Sequence{1, 2, 3}->last()",
+      "expected": { "type": "Integer", "value": 3 }
+    },
+    {
+      "name": "last_empty",
+      "expression": "Sequence{}->last()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "at",
+      "expression": "Sequence{1, 2, 3}->at(2)",
+      "expected": { "type": "Integer", "value": 2 }
+    },
+    {
+      "name": "at_invalid_index",
+      "expression": "Sequence{1, 2, 3}->at(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "at_null_index",
+      "expression": "Sequence{1, 2, 3}->at(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "at_out_of_range",
+      "expression": "Sequence{1, 2, 3}->at(4)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "at_null",
+      "expression": "Sequence{null, 2}->at(1)",
+      "expected": { "type": "Null" }
+    },
+    {
+      "name": "index_of",
+      "expression": "Sequence{1, 2, 3}->indexOf(2)",
+      "expected": { "type": "Integer", "value": 2 }
+    },
+    {
+      "name": "index_of_missing",
+      "expression": "Sequence{1, 2, 3}->indexOf(4)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "index_of_null",
+      "expression": "Sequence{null, 1}->indexOf(null)",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "index_of_invalid",
+      "expression": "Sequence{1, 2}->indexOf(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "count",
+      "expression": "Bag{1, 1, 2}->count(1)",
+      "expected": { "type": "Integer", "value": 2 }
+    },
+    {
+      "name": "count_missing",
+      "expression": "Sequence{1, 2}->count(3)",
+      "expected": { "type": "Integer", "value": 0 }
+    },
+    {
+      "name": "count_null",
+      "expression": "Sequence{null, 1, null}->count(null)",
+      "expected": { "type": "Integer", "value": 2 }
+    },
+    {
+      "name": "count_invalid",
+      "expression": "Bag{1, 2}->count(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "union",
+      "expression": "Set{1, 2}->union(Set{2, 3})",
+      "expected": { "type": "Set", "value": [1, 2, 3] }
+    },
+    {
+      "name": "union_bag",
+      "expression": "Bag{1, 1}->union(Bag{1, 2})",
+      "expected": { "type": "Bag", "value": [1, 1, 1, 2] }
+    },
+    {
+      "name": "union_set_bag",
+      "expression": "Set{1, 2}->union(Bag{2, 2})",
+      "expected": { "type": "Bag", "value": [1, 2, 2, 2] }
+    },
+    {
+      "name": "union_empty",
+      "expression": "Set{1, 2}->union(Set{})",
+      "expected": { "type": "Set", "value": [1, 2] }
+    },
+    {
+      "name": "union_invalid_arg",
+      "expression": "Set{1, 2}->union(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "union_invalid_element",
+      "expression": "Set{1, 2}->union(Sequence{invalid})",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "union_ordered_set_sequence",
+      "expression": "OrderedSet{1, 2}->union(Sequence{2, 3})",
+      "expected": { "type": "OrderedSet", "value": [1, 2, 3] }
+    },
+    {
+      "name": "sequence_union",
+      "expression": "Sequence{1, 2}->union(Sequence{2, 3})",
+      "expected": { "type": "Sequence", "value": [1, 2, 2, 3] }
+    },
+    {
+      "name": "set_literal_dedup",
+      "expression": "Set{1, 1, 2}",
+      "expected": { "type": "Set", "value": [1, 2] }
+    },
+    {
+      "name": "ordered_set_literal_dedup",
+      "expression": "OrderedSet{1, 1, 2}",
+      "expected": { "type": "OrderedSet", "value": [1, 2] }
+    },
+    {
+      "name": "bag_literal_duplicates",
+      "expression": "Bag{1, 1, 2}",
+      "expected": { "type": "Bag", "value": [1, 1, 2] }
+    },
+    {
+      "name": "sequence_range_ascending",
+      "expression": "Sequence{1..3}",
+      "expected": { "type": "Sequence", "value": [1, 2, 3] }
+    },
+    {
+      "name": "sequence_range_descending",
+      "expression": "Sequence{3..1}",
+      "expected": { "type": "Sequence", "value": [3, 2, 1] }
+    },
+    {
+      "name": "intersection",
+      "expression": "Set{1, 2, 3}->intersection(Set{2, 4})",
+      "expected": { "type": "Set", "value": [2] }
+    },
+    {
+      "name": "intersection_empty",
+      "expression": "Set{1, 2, 3}->intersection(Set{})",
+      "expected": { "type": "Set", "value": [] }
+    },
+    {
+      "name": "intersection_invalid_arg",
+      "expression": "Set{1, 2}->intersection(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "intersection_invalid_element",
+      "expression": "Set{1, 2}->intersection(Sequence{invalid})",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "bag_intersection",
+      "expression": "Bag{1, 1, 2}->intersection(Bag{1, 2, 2})",
+      "expected": { "type": "Bag", "value": [1, 2] }
+    },
+    {
+      "name": "including",
+      "expression": "Set{1, 2}->including(3)",
+      "expected": { "type": "Set", "value": [1, 2, 3] }
+    },
+    {
+      "name": "including_null",
+      "expression": "Set{1}->including(null)",
+      "expected": { "type": "Set", "value": [1, { "type": "Null" }] }
+    },
+    {
+      "name": "including_bag_duplicate",
+      "expression": "Bag{1, 1}->including(1)",
+      "expected": { "type": "Bag", "value": [1, 1, 1] }
+    },
+    {
+      "name": "including_sequence_duplicate",
+      "expression": "Sequence{1, 2}->including(2)",
+      "expected": { "type": "Sequence", "value": [1, 2, 2] }
+    },
+    {
+      "name": "including_existing_set",
+      "expression": "Set{1, 2}->including(2)",
+      "expected": { "type": "Set", "value": [1, 2] }
+    },
+    {
+      "name": "including_existing_ordered_set",
+      "expression": "OrderedSet{1, 2}->including(2)",
+      "expected": { "type": "OrderedSet", "value": [1, 2] }
+    },
+    {
+      "name": "including_invalid",
+      "expression": "Set{1, 2}->including(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "excluding",
+      "expression": "Set{1, 2, 3}->excluding(2)",
+      "expected": { "type": "Set", "value": [1, 3] }
+    },
+    {
+      "name": "excluding_null",
+      "expression": "Set{1, null}->excluding(null)",
+      "expected": { "type": "Set", "value": [1] }
+    },
+    {
+      "name": "excluding_sequence_duplicates",
+      "expression": "Sequence{1, 2, 2}->excluding(2)",
+      "expected": { "type": "Sequence", "value": [1] }
+    },
+    {
+      "name": "excluding_bag_duplicates",
+      "expression": "Bag{1, 1, 2}->excluding(1)",
+      "expected": { "type": "Bag", "value": [2] }
+    },
+    {
+      "name": "excluding_invalid",
+      "expression": "Set{1, 2}->excluding(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "symmetric_difference",
+      "expression": "Set{1, 2}->symmetricDifference(Set{2, 3})",
+      "expected": { "type": "Set", "value": [1, 3] }
+    },
+    {
+      "name": "symmetric_difference_invalid_arg",
+      "expression": "Set{1, 2}->symmetricDifference(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "symmetric_difference_invalid_element",
+      "expression": "Set{1, 2}->symmetricDifference(Sequence{invalid})",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "set_difference",
+      "expression": "Set{1, 2, 3} - Set{2}",
+      "expected": { "type": "Set", "value": [1, 3] }
+    },
+    {
+      "name": "set_difference_invalid_rhs",
+      "expression": "Set{1, 2} - invalid",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "set_difference_invalid_element",
+      "expression": "Set{1, 2} - Set{invalid}",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "ordered_set_difference",
+      "expression": "OrderedSet{1, 2, 3} - Set{2}",
+      "expected": { "type": "Set", "value": [1, 3] }
+    },
+    {
+      "name": "ordered_set_difference_invalid_rhs",
+      "expression": "OrderedSet{1, 2} - invalid",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "ordered_set_difference_invalid_element",
+      "expression": "OrderedSet{1, 2} - Set{invalid}",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "append",
+      "expression": "Sequence{1, 2}->append(3)",
+      "expected": { "type": "Sequence", "value": [1, 2, 3] }
+    },
+    {
+      "name": "append_null",
+      "expression": "Sequence{1}->append(null)",
+      "expected": { "type": "Sequence", "value": [1, { "type": "Null" }] }
+    },
+    {
+      "name": "append_invalid",
+      "expression": "Sequence{1, 2}->append(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "prepend",
+      "expression": "Sequence{1, 2}->prepend(0)",
+      "expected": { "type": "Sequence", "value": [0, 1, 2] }
+    },
+    {
+      "name": "prepend_null",
+      "expression": "Sequence{1}->prepend(null)",
+      "expected": { "type": "Sequence", "value": [{ "type": "Null" }, 1] }
+    },
+    {
+      "name": "prepend_invalid",
+      "expression": "Sequence{1, 2}->prepend(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "insert_at",
+      "expression": "Sequence{1, 2, 3}->insertAt(2, 9)",
+      "expected": { "type": "Sequence", "value": [1, 9, 2, 3] }
+    },
+    {
+      "name": "insert_at_invalid_index",
+      "expression": "Sequence{1, 2, 3}->insertAt(invalid, 9)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "insert_at_null_index",
+      "expression": "Sequence{1, 2, 3}->insertAt(null, 9)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "insert_at_zero",
+      "expression": "Sequence{1, 2, 3}->insertAt(0, 9)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "insert_at_out_of_range",
+      "expression": "Sequence{1, 2, 3}->insertAt(5, 9)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_sequence",
+      "expression": "Sequence{1, 2, 3}->subSequence(2, 3)",
+      "expected": { "type": "Sequence", "value": [2, 3] }
+    },
+    {
+      "name": "sub_sequence_invalid_start",
+      "expression": "Sequence{1, 2, 3}->subSequence(invalid, 2)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_sequence_null_start",
+      "expression": "Sequence{1, 2, 3}->subSequence(null, 2)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_sequence_invalid_end",
+      "expression": "Sequence{1, 2, 3}->subSequence(1, invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_sequence_null_end",
+      "expression": "Sequence{1, 2, 3}->subSequence(1, null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_sequence_out_of_bounds",
+      "expression": "Sequence{1, 2, 3}->subSequence(2, 5)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_sequence_zero",
+      "expression": "Sequence{1, 2, 3}->subSequence(0, 1)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_ordered_set",
+      "expression": "OrderedSet{1, 2, 3}->subOrderedSet(1, 2)",
+      "expected": { "type": "OrderedSet", "value": [1, 2] }
+    },
+    {
+      "name": "sub_ordered_set_invalid_start",
+      "expression": "OrderedSet{1, 2, 3}->subOrderedSet(invalid, 2)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_ordered_set_null_start",
+      "expression": "OrderedSet{1, 2, 3}->subOrderedSet(null, 2)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_ordered_set_invalid_end",
+      "expression": "OrderedSet{1, 2, 3}->subOrderedSet(1, invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_ordered_set_null_end",
+      "expression": "OrderedSet{1, 2, 3}->subOrderedSet(1, null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_ordered_set_zero",
+      "expression": "OrderedSet{1, 2, 3}->subOrderedSet(0, 1)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_ordered_set_invalid",
+      "expression": "OrderedSet{1, 2, 3}->subOrderedSet(3, 2)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "reverse",
+      "expression": "Sequence{1, 2, 3}->reverse()",
+      "expected": { "type": "Sequence", "value": [3, 2, 1] }
+    },
+    {
+      "name": "reverse_with_null",
+      "expression": "Sequence{1, null}->reverse()",
+      "expected": { "type": "Sequence", "value": [{ "type": "Null" }, 1] }
+    },
+    {
+      "name": "reverse_invalid",
+      "expression": "Sequence{1, invalid}->reverse()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "reverse_ordered_set",
+      "expression": "OrderedSet{1, 2, 3}->reverse()",
+      "expected": { "type": "OrderedSet", "value": [3, 2, 1] }
+    },
+    {
+      "name": "is_empty",
+      "expression": "Set{}->isEmpty()",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "is_empty_invalid",
+      "expression": "Sequence{invalid}->isEmpty()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "is_empty_with_null",
+      "expression": "Sequence{null}->isEmpty()",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "not_empty",
+      "expression": "Set{1}->notEmpty()",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "not_empty_invalid",
+      "expression": "Sequence{invalid}->notEmpty()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "not_empty_with_null",
+      "expression": "Sequence{null}->notEmpty()",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "sum",
+      "expression": "Set{1, 2, 3}->sum()",
+      "expected": { "type": "Integer", "value": 6 }
+    },
+    {
+      "name": "sum_empty",
+      "expression": "Sequence{}->sum()",
+      "expected": { "type": "Integer", "value": 0 }
+    },
+    {
+      "name": "sum_real",
+      "expression": "Sequence{1, 2.5}->sum()",
+      "expected": { "type": "Real", "value": 3.5 }
+    },
+    {
+      "name": "sum_invalid",
+      "expression": "Sequence{1, invalid}->sum()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sum_null",
+      "expression": "Sequence{1, null}->sum()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "min",
+      "expression": "Set{1, 2, 3}->min()",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "min_real",
+      "expression": "Sequence{1, 2.5}->min()",
+      "expected": { "type": "Real", "value": 1.0 }
+    },
+    {
+      "name": "min_invalid",
+      "expression": "Sequence{1, invalid}->min()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "min_null",
+      "expression": "Sequence{1, null}->min()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "max",
+      "expression": "Set{1, 2, 3}->max()",
+      "expected": { "type": "Integer", "value": 3 }
+    },
+    {
+      "name": "max_real",
+      "expression": "Sequence{1, 2.5}->max()",
+      "expected": { "type": "Real", "value": 2.5 }
+    },
+    {
+      "name": "max_invalid",
+      "expression": "Sequence{1, invalid}->max()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "max_null",
+      "expression": "Sequence{1, null}->max()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "product",
+      "expression": "Set{1, 2}->product(Set{3})",
+      "expected": {
+        "type": "Set",
+        "value": [
+          { "type": "Tuple", "value": { "first": 1, "second": 3 } },
+          { "type": "Tuple", "value": { "first": 2, "second": 3 } }
+        ]
+      }
+    },
+    {
+      "name": "product_empty",
+      "expression": "Set{}->product(Set{1})",
+      "expected": { "type": "Set", "value": [] }
+    },
+    {
+      "name": "flatten",
+      "expression": "Sequence{Sequence{1, 2}, Sequence{3}}->flatten()",
+      "expected": { "type": "Sequence", "value": [1, 2, 3] }
+    },
+    {
+      "name": "flatten_invalid",
+      "expression": "Sequence{Sequence{1}, invalid}->flatten()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "flatten_with_null",
+      "expression": "Sequence{Sequence{1}, null}->flatten()",
+      "expected": {
+        "type": "Sequence",
+        "value": [1, { "type": "Null" }]
+      }
+    },
+    {
+      "name": "flatten_set",
+      "expression": "Set{Set{1, 2}, Set{2, 3}}->flatten()",
+      "expected": { "type": "Set", "value": [1, 2, 3] }
+    },
+    {
+      "name": "flatten_ordered_set",
+      "expression": "OrderedSet{Sequence{1, 2}, Sequence{2, 3}}->flatten()",
+      "expected": { "type": "OrderedSet", "value": [1, 2, 3] }
+    },
+    {
+      "name": "as_set",
+      "expression": "Sequence{1, 1, 2}->asSet()",
+      "expected": { "type": "Set", "value": [1, 2] }
+    },
+    {
+      "name": "as_set_invalid",
+      "expression": "Sequence{1, invalid}->asSet()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "as_set_with_nulls",
+      "expression": "Sequence{null, null, 1}->asSet()",
+      "expected": { "type": "Set", "value": [{ "type": "Null" }, 1] }
+    },
+    {
+      "name": "as_ordered_set",
+      "expression": "Sequence{2, 1, 2}->asOrderedSet()",
+      "expected": { "type": "OrderedSet", "value": [2, 1] }
+    },
+    {
+      "name": "as_ordered_set_invalid",
+      "expression": "Sequence{1, invalid}->asOrderedSet()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "as_ordered_set_with_nulls",
+      "expression": "Sequence{null, 1, null}->asOrderedSet()",
+      "expected": { "type": "OrderedSet", "value": [{ "type": "Null" }, 1] }
+    },
+    {
+      "name": "as_sequence",
+      "expression": "Set{1, 2}->asSequence()",
+      "expected": { "type": "Sequence", "value": [1, 2] }
+    },
+    {
+      "name": "as_sequence_invalid",
+      "expression": "Set{1, invalid}->asSequence()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "as_sequence_from_bag",
+      "expression": "Bag{1, 1}->asSequence()",
+      "expected": { "type": "Sequence", "value": [1, 1] }
+    },
+    {
+      "name": "as_bag",
+      "expression": "Sequence{1, 2, 2}->asBag()",
+      "expected": { "type": "Bag", "value": [1, 2, 2] }
+    },
+    {
+      "name": "as_bag_invalid",
+      "expression": "Sequence{1, invalid}->asBag()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "as_bag_from_set",
+      "expression": "Set{1, 2}->asBag()",
+      "expected": { "type": "Bag", "value": [1, 2] }
+    },
+    {
+      "name": "sequence_with_null_element",
+      "expression": "Sequence{null}",
+      "expected": { "type": "Sequence", "value": [{ "type": "Null" }] }
+    },
+    {
+      "name": "ordered_set_at",
+      "expression": "OrderedSet{1, 2, 3}->at(2)",
+      "expected": { "type": "Integer", "value": 2 }
+    },
+    {
+      "name": "ordered_set_at_invalid_index",
+      "expression": "OrderedSet{1, 2, 3}->at(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "ordered_set_at_null_index",
+      "expression": "OrderedSet{1, 2, 3}->at(null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "ordered_set_at_out_of_range",
+      "expression": "OrderedSet{1, 2, 3}->at(4)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "ordered_set_index_of",
+      "expression": "OrderedSet{2, 1, 3}->indexOf(1)",
+      "expected": { "type": "Integer", "value": 2 }
+    },
+    {
+      "name": "ordered_set_index_of_missing",
+      "expression": "OrderedSet{1, 2, 3}->indexOf(4)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "ordered_set_first",
+      "expression": "OrderedSet{1, 2, 3}->first()",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "ordered_set_first_empty",
+      "expression": "OrderedSet{}->first()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "ordered_set_last",
+      "expression": "OrderedSet{1, 2, 3}->last()",
+      "expected": { "type": "Integer", "value": 3 }
+    },
+    {
+      "name": "ordered_set_last_empty",
+      "expression": "OrderedSet{}->last()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sequence_of_sequence",
+      "expression": "Sequence{Sequence{1, 2}}",
+      "expected": {
+        "type": "Sequence",
+        "value": [{ "type": "Sequence", "value": [1, 2] }]
+      }
+    }
+  ]
+}

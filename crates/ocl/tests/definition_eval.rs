@@ -54,6 +54,23 @@ impl OclBindable for Person {
     }
 }
 
+#[derive(Clone)]
+struct Company;
+
+impl OclBindable for Company {
+    fn to_ocl_value(&self) -> OclValue {
+        OclValue::Object(std::sync::Arc::new(self.clone()))
+    }
+
+    fn get_property(&self, _name: &str) -> Option<OclValue> {
+        None
+    }
+
+    fn ocl_type_name(&self) -> &str {
+        "Company"
+    }
+}
+
 #[test]
 fn evaluates_definitions_from_document() {
     if !tree_sitter_ocl::has_parser() {
@@ -68,17 +85,92 @@ fn evaluates_definitions_from_document() {
 context Person
 def: doubleAge(x: Integer): Integer = x + x
 def: ageTwice: Integer = self.age * 2
+def: ping(): Integer = 1
 "#,
         )
         .expect("parse document");
 
     let expr = helper
-        .create_query("self.doubleAge(2) + self.ageTwice")
+        .create_query("self.doubleAge(2) + self.ageTwice + self.ping()")
         .expect("parse query");
     let env = helper.into_environment();
     let query = ocl.create_query_with_environment(&expr, env);
 
     let person = Person { age: 10 };
     let value = query.evaluate(&person).unwrap();
-    assert_eq!(value, OclValue::Integer(24));
+    assert_eq!(value, OclValue::Integer(25));
+}
+
+#[test]
+fn resolves_definitions_by_context_owner() {
+    if !tree_sitter_ocl::has_parser() {
+        return;
+    }
+
+    let ocl = Ocl::new(EmptyMetamodel);
+    let mut helper = ocl.create_helper();
+    helper
+        .parse_document(
+            r#"
+context Person
+def: label: String = 'person'
+def: bump(x: Integer): Integer = x + 1
+context Company
+def: label: String = 'company'
+def: bump(x: Integer): Integer = x + 2
+"#,
+        )
+        .expect("parse document");
+
+    let label_expr = helper.create_query("self.label").expect("parse label");
+    let bump_expr = helper.create_query("self.bump(1)").expect("parse bump");
+    let env = helper.into_environment();
+
+    let label_query = ocl.create_query_with_environment(&label_expr, env.clone());
+    let bump_query = ocl.create_query_with_environment(&bump_expr, env);
+
+    let person = Person { age: 0 };
+    let company = Company;
+
+    assert_eq!(
+        label_query.evaluate(&person).unwrap(),
+        OclValue::String("person".to_string())
+    );
+    assert_eq!(
+        label_query.evaluate(&company).unwrap(),
+        OclValue::String("company".to_string())
+    );
+    assert_eq!(bump_query.evaluate(&person).unwrap(), OclValue::Integer(2));
+    assert_eq!(
+        bump_query.evaluate(&company).unwrap(),
+        OclValue::Integer(3)
+    );
+}
+
+#[test]
+fn evaluates_definitions_on_primitive_contexts() {
+    if !tree_sitter_ocl::has_parser() {
+        return;
+    }
+
+    let ocl = Ocl::new(EmptyMetamodel);
+    let mut helper = ocl.create_helper();
+    helper
+        .parse_document(
+            r#"
+context String
+def: shout(): String = self.concat('!')
+"#,
+        )
+        .expect("parse document");
+
+    let expr = helper
+        .create_query("'hi'.shout()")
+        .expect("parse query");
+    let env = helper.into_environment();
+    let query = ocl.create_query_with_environment(&expr, env);
+
+    let person = Person { age: 0 };
+    let value = query.evaluate(&person).unwrap();
+    assert_eq!(value, OclValue::String("hi!".to_string()));
 }

@@ -18,3 +18,172 @@ inv positiveAge: self.age > 0
           (self_expression)
           (identifier))
         (integer_literal)))))
+
+================
+Operation Context
+================
+
+context Person::age(x: Integer): Integer
+pre ok: result > 0
+
+---
+
+(source_file
+  (context_declaration
+    (context_type
+      (operation_context
+        (path_name (identifier))
+        (operation_signature
+          (identifier)
+          (parameter_list
+            (parameter
+              (identifier)
+              (type_expression (path_name (identifier)))))
+          (type_expression (path_name (identifier))))))
+    (precondition
+      (constraint_name (identifier))
+      (binary_expression
+        (variable_expression (identifier))
+        (integer_literal)))))
+
+================
+Operation Context No Return
+================
+
+context Person::age(x: Integer)
+pre: true
+
+---
+
+(source_file
+  (context_declaration
+    (context_type
+      (operation_context
+        (path_name (identifier))
+        (operation_signature
+          (identifier)
+          (parameter_list
+            (parameter
+              (identifier)
+              (type_expression (path_name (identifier))))))))
+    (precondition
+      (boolean_literal))))
+
+================
+Body Expression
+================
+
+context Person::age(): Integer
+body: 1
+
+---
+
+(source_file
+  (context_declaration
+    (context_type
+      (operation_context
+        (path_name (identifier))
+        (operation_signature
+          (identifier)
+          (type_expression (path_name (identifier))))))
+    (body_expression
+      (integer_literal))))
+
+================
+Property Context
+================
+
+context Person::name : String
+init: 'x'
+
+---
+
+(source_file
+  (context_declaration
+    (context_type
+      (property_context
+        (path_name (identifier))
+        (identifier)
+        (type_expression (path_name (identifier)))))
+    (initial_expression
+      (string_literal))))
+
+================
+Derived Expression
+================
+
+context Person::score : Integer
+derive: 2
+
+---
+
+(source_file
+  (context_declaration
+    (context_type
+      (property_context
+        (path_name (identifier))
+        (identifier)
+        (type_expression (path_name (identifier)))))
+    (derived_expression
+      (integer_literal))))
+
+================
+Definitions
+================
+
+context Person
+def: label: String = 'person'
+def: bump(x: Integer): Integer = x + 1
+def badge: String = 'ID'
+
+---
+
+(source_file
+  (context_declaration
+    (context_type
+      (classifier_context (path_name (identifier))))
+    (definition
+      (attribute_definition
+        (identifier)
+        (type_expression (path_name (identifier)))
+        (string_literal)))
+    (definition
+      (operation_definition
+        (identifier)
+        (parameter_list
+          (parameter
+            (identifier)
+            (type_expression (path_name (identifier)))))
+        (type_expression (path_name (identifier)))
+        (binary_expression
+          (variable_expression (identifier))
+          (integer_literal))))
+    (definition
+      (attribute_definition
+        (identifier)
+        (type_expression (path_name (identifier)))
+        (string_literal)))))
+
+================
+Package Context
+================
+
+package demo
+context Person
+inv: self.age > 0
+endpackage
+
+---
+
+(source_file
+  (package_declaration
+    (path_name (identifier))
+    (context_declaration
+      (context_type
+        (classifier_context (path_name (identifier))))
+      (invariant
+        (binary_expression
+          (property_call
+            (self_expression)
+            (identifier))
+          (integer_literal))))))

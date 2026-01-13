@@ -1,0 +1,327 @@
+{
+  "suite": "Iterators",
+  "tests": [
+    {
+      "name": "for_all_true",
+      "expression": "Set{1, 2, 3}->forAll(x | x > 0)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "for_all_false",
+      "expression": "Set{1, 2, 3}->forAll(x | x > 2)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "for_all_short_circuit_false",
+      "expression": "Sequence{1, 2}->forAll(x | if x = 1 then false else invalid endif)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "for_all_null",
+      "expression": "Set{1, 2}->forAll(x | null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "for_all_empty",
+      "expression": "Set{}->forAll(x | invalid)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "exists_true",
+      "expression": "Set{1, 2, 3}->exists(x | x = 2)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "exists_false",
+      "expression": "Set{1, 2, 3}->exists(x | x = 5)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "exists_short_circuit_true",
+      "expression": "Sequence{1, 2}->exists(x | if x = 1 then true else invalid endif)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "exists_null",
+      "expression": "Set{1, 2}->exists(x | null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "exists_empty",
+      "expression": "Set{}->exists(x | invalid)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "select",
+      "expression": "Sequence{1, 2, 3, 4}->select(x | x mod 2 = 0)",
+      "expected": { "type": "Sequence", "value": [2, 4] }
+    },
+    {
+      "name": "select_empty",
+      "expression": "Sequence{}->select(x | x > 0)",
+      "expected": { "type": "Sequence", "value": [] }
+    },
+    {
+      "name": "select_set_preserves_kind",
+      "expression": "Set{1, 2, 3}->select(x | x > 1)",
+      "expected": { "type": "Set", "value": [2, 3] }
+    },
+    {
+      "name": "select_ordered_set_preserves_order",
+      "expression": "OrderedSet{3, 1, 2}->select(x | x > 1)",
+      "expected": { "type": "OrderedSet", "value": [3, 2] }
+    },
+    {
+      "name": "select_bag_preserves_duplicates",
+      "expression": "Bag{1, 1, 2, 3}->select(x | x = 1)",
+      "expected": { "type": "Bag", "value": [1, 1] }
+    },
+    {
+      "name": "select_null",
+      "expression": "Set{1, 2}->select(x | null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "reject",
+      "expression": "Sequence{1, 2, 3, 4}->reject(x | x mod 2 = 0)",
+      "expected": { "type": "Sequence", "value": [1, 3] }
+    },
+    {
+      "name": "reject_empty",
+      "expression": "Sequence{}->reject(x | x > 0)",
+      "expected": { "type": "Sequence", "value": [] }
+    },
+    {
+      "name": "reject_set_preserves_kind",
+      "expression": "Set{1, 2, 3}->reject(x | x > 1)",
+      "expected": { "type": "Set", "value": [1] }
+    },
+    {
+      "name": "reject_ordered_set_preserves_order",
+      "expression": "OrderedSet{3, 1, 2}->reject(x | x > 1)",
+      "expected": { "type": "OrderedSet", "value": [1] }
+    },
+    {
+      "name": "reject_bag_preserves_duplicates",
+      "expression": "Bag{1, 1, 2, 3}->reject(x | x = 1)",
+      "expected": { "type": "Bag", "value": [2, 3] }
+    },
+    {
+      "name": "reject_null",
+      "expression": "Set{1, 2}->reject(x | null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "collect",
+      "expression": "Sequence{1, 2, 3}->collect(x | x * 2)",
+      "expected": { "type": "Sequence", "value": [2, 4, 6] }
+    },
+    {
+      "name": "collect_empty_sequence",
+      "expression": "Sequence{}->collect(x | x)",
+      "expected": { "type": "Sequence", "value": [] }
+    },
+    {
+      "name": "collect_empty_set",
+      "expression": "Set{}->collect(x | x)",
+      "expected": { "type": "Bag", "value": [] }
+    },
+    {
+      "name": "collect_set_returns_bag",
+      "expression": "Set{1, 2}->collect(x | x)",
+      "expected": { "type": "Bag", "value": [1, 2] }
+    },
+    {
+      "name": "collect_bag_returns_bag",
+      "expression": "Bag{1, 1}->collect(x | x)",
+      "expected": { "type": "Bag", "value": [1, 1] }
+    },
+    {
+      "name": "collect_ordered_set_returns_sequence",
+      "expression": "OrderedSet{2, 1}->collect(x | x)",
+      "expected": { "type": "Sequence", "value": [2, 1] }
+    },
+    {
+      "name": "collect_invalid",
+      "expression": "Sequence{1, 2}->collect(x | invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "collect_nested",
+      "expression": "Sequence{Sequence{1, 2}, Sequence{3}}->collectNested(x | x)",
+      "expected": { "type": "Expression", "expression": "Sequence{Sequence{1, 2}, Sequence{3}}" }
+    },
+    {
+      "name": "collect_nested_set",
+      "expression": "Set{1, 2}->collectNested(x | Set{x})",
+      "expected": {
+        "type": "Bag",
+        "value": [
+          { "type": "Set", "value": [1] },
+          { "type": "Set", "value": [2] }
+        ]
+      }
+    },
+    {
+      "name": "collect_nested_ordered_set",
+      "expression": "OrderedSet{1, 2}->collectNested(x | Set{x})",
+      "expected": {
+        "type": "Sequence",
+        "value": [
+          { "type": "Set", "value": [1] },
+          { "type": "Set", "value": [2] }
+        ]
+      }
+    },
+    {
+      "name": "collect_nested_empty",
+      "expression": "Set{}->collectNested(x | x)",
+      "expected": { "type": "Bag", "value": [] }
+    },
+    {
+      "name": "collect_nested_invalid",
+      "expression": "Sequence{1, 2}->collectNested(x | invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "is_unique_false",
+      "expression": "Sequence{1, 2, 1}->isUnique(x | x)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "is_unique_nested_sets",
+      "expression": "Sequence{Set{1, 2}, Set{2, 1}}->isUnique(x | x)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "is_unique_null",
+      "expression": "Sequence{1, 2}->isUnique(x | null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "is_unique_empty",
+      "expression": "Sequence{}->isUnique(x | x)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "one_true",
+      "expression": "Set{1, 2, 3}->one(x | x > 2)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "one_null",
+      "expression": "Set{1, 2}->one(x | null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "one_with_invalid_after_match",
+      "expression": "Sequence{1, 2}->one(x | if x = 1 then true else invalid endif)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "one_empty",
+      "expression": "Set{}->one(x | x > 0)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "any_invalid",
+      "expression": "Set{1, 2}->any(x | invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "any_null",
+      "expression": "Set{1, 2}->any(x | null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "any_false",
+      "expression": "Set{1, 2}->any(x | x > 3)",
+      "expected": { "type": "Null" }
+    },
+    {
+      "name": "any_empty",
+      "expression": "Set{}->any(x | x > 0)",
+      "expected": { "type": "Null" }
+    },
+    {
+      "name": "any_short_circuit",
+      "expression": "Sequence{1, 2}->any(x | if x = 1 then true else invalid endif)",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "sorted_by",
+      "expression": "Sequence{3, 1, 2}->sortedBy(x | x)",
+      "expected": { "type": "Sequence", "value": [1, 2, 3] }
+    },
+    {
+      "name": "sorted_by_set_returns_sequence",
+      "expression": "Set{3, 1, 2}->sortedBy(x | x)",
+      "expected": { "type": "Sequence", "value": [1, 2, 3] }
+    },
+    {
+      "name": "sorted_by_ordered_set_returns_sequence",
+      "expression": "OrderedSet{3, 1, 2}->sortedBy(x | x)",
+      "expected": { "type": "Sequence", "value": [1, 2, 3] }
+    },
+    {
+      "name": "sorted_by_empty",
+      "expression": "Sequence{}->sortedBy(x | x)",
+      "expected": { "type": "Sequence", "value": [] }
+    },
+    {
+      "name": "sorted_by_invalid",
+      "expression": "Sequence{3, 1, 2}->sortedBy(x | invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sorted_by_null",
+      "expression": "Sequence{3, 1, 2}->sortedBy(x | null)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "closure",
+      "expression": "Set{1}->closure(x | if x < 3 then Set{x + 1} else Set{} endif)",
+      "expected": { "type": "Set", "value": [1, 2, 3] }
+    },
+    {
+      "name": "closure_sequence",
+      "expression": "Sequence{1}->closure(x | if x < 3 then Set{x + 1} else Set{} endif)",
+      "expected": { "type": "Set", "value": [1, 2, 3] }
+    },
+    {
+      "name": "closure_ordered_set",
+      "expression": "OrderedSet{1}->closure(x | if x < 3 then Set{x + 1} else Set{} endif)",
+      "expected": { "type": "Set", "value": [1, 2, 3] }
+    },
+    {
+      "name": "closure_empty",
+      "expression": "Set{}->closure(x | Set{})",
+      "expected": { "type": "Set", "value": [] }
+    },
+    {
+      "name": "closure_invalid_body",
+      "expression": "Set{1}->closure(x | invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "iterate",
+      "expression": "Sequence{1, 2, 3}->iterate(x; acc = 0 | acc + x)",
+      "expected": { "type": "Integer", "value": 6 }
+    },
+    {
+      "name": "iterate_empty",
+      "expression": "Sequence{}->iterate(x; acc = 1 | acc + x)",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "iterate_invalid_accumulator",
+      "expression": "Sequence{1}->iterate(x; acc = invalid | acc)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "iterate_invalid_body",
+      "expression": "Sequence{1}->iterate(x; acc = 0 | invalid)",
+      "expected": { "type": "Invalid" }
+    }
+  ]
+}

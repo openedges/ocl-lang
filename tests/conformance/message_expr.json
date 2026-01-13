@@ -1,0 +1,15 @@
+{
+  "suite": "MessageExpr",
+  "tests": [
+    {
+      "name": "message_sent",
+      "expression": "self^foo()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "message_sent_and_returned",
+      "expression": "self^^bar(1)",
+      "expected": { "type": "Invalid" }
+    }
+  ]
+}

@@ -5,12 +5,48 @@ use crate::ast::{OclExpr, TypeExpr};
 use crate::metamodel::Metamodel;
 use crate::types::{OclType, OclValue};
 
+/// Parse-time environment holding metamodel, variables, and definitions.
+///
+/// ```rust
+/// use ocl::{Environment, Metamodel};
+///
+/// struct EmptyMetamodel;
+///
+/// impl Metamodel for EmptyMetamodel {
+///     type Classifier = String;
+///     type Operation = String;
+///     type Property = String;
+///
+///     fn get_classifier(&self, name: &str) -> Option<Self::Classifier> {
+///         Some(name.to_string())
+///     }
+///     fn get_properties(&self, _classifier: &Self::Classifier) -> Vec<Self::Property> {
+///         Vec::new()
+///     }
+///     fn get_operations(&self, _classifier: &Self::Classifier) -> Vec<Self::Operation> {
+///         Vec::new()
+///     }
+///     fn conforms_to(&self, subtype: &Self::Classifier, supertype: &Self::Classifier) -> bool {
+///         subtype == supertype
+///     }
+///     fn property_type(&self, _property: &Self::Property) -> Self::Classifier {
+///         "OclAny".to_string()
+///     }
+///     fn operation_return_type(&self, _operation: &Self::Operation) -> Self::Classifier {
+///         "OclAny".to_string()
+///     }
+/// }
+///
+/// let mut env = Environment::new(EmptyMetamodel);
+/// env.add_variable("x", "Integer".to_string());
+/// assert_eq!(env.lookup_variable("x").unwrap(), "Integer");
+/// ```
 pub struct Environment<M: Metamodel> {
     metamodel: Arc<M>,
     parent: Option<Arc<Environment<M>>>,
     variables: HashMap<String, M::Classifier>,
-    operations: HashMap<String, OperationDef>,
-    attributes: HashMap<String, AttributeDef>,
+    operations: HashMap<String, Vec<OperationDef<M>>>,
+    attributes: HashMap<String, Vec<AttributeDef<M>>>,
 }
 
 impl<M: Metamodel> Clone for Environment<M> {
@@ -26,6 +62,7 @@ impl<M: Metamodel> Clone for Environment<M> {
 }
 
 impl<M: Metamodel> Environment<M> {
+    /// Create a new root environment from a metamodel adapter.
     pub fn new(metamodel: M) -> Self {
         Self {
             metamodel: Arc::new(metamodel),
@@ -36,6 +73,7 @@ impl<M: Metamodel> Environment<M> {
         }
     }
 
+    /// Create a child environment that inherits from this one.
     pub fn child(&self) -> Self {
         Self {
             metamodel: Arc::clone(&self.metamodel),
@@ -46,10 +84,12 @@ impl<M: Metamodel> Environment<M> {
         }
     }
 
+    /// Bind a variable name to a classifier type for parsing.
     pub fn add_variable(&mut self, name: &str, type_: M::Classifier) {
         self.variables.insert(name.to_string(), type_);
     }
 
+    /// Resolve a variable type from this environment or its parents.
     pub fn lookup_variable(&self, name: &str) -> Option<&M::Classifier> {
         if let Some(value) = self.variables.get(name) {
             return Some(value);
@@ -60,13 +100,20 @@ impl<M: Metamodel> Environment<M> {
         None
     }
 
-    pub fn add_operation(&mut self, op: OperationDef) {
-        self.operations.insert(op.name.clone(), op);
+    /// Register an operation definition for evaluation.
+    pub fn add_operation(&mut self, op: OperationDef<M>) {
+        self.operations
+            .entry(op.name.clone())
+            .or_default()
+            .push(op);
     }
 
-    pub fn lookup_operation(&self, name: &str) -> Option<&OperationDef> {
-        if let Some(value) = self.operations.get(name) {
-            return Some(value);
+    /// Lookup the first operation definition with the given name.
+    pub fn lookup_operation(&self, name: &str) -> Option<&OperationDef<M>> {
+        if let Some(values) = self.operations.get(name) {
+            if let Some(value) = values.first() {
+                return Some(value);
+            }
         }
         if let Some(parent) = &self.parent {
             return parent.lookup_operation(name);
@@ -74,13 +121,20 @@ impl<M: Metamodel> Environment<M> {
         None
     }
 
-    pub fn add_attribute(&mut self, attr: AttributeDef) {
-        self.attributes.insert(attr.name.clone(), attr);
+    /// Register an attribute definition for evaluation.
+    pub fn add_attribute(&mut self, attr: AttributeDef<M>) {
+        self.attributes
+            .entry(attr.name.clone())
+            .or_default()
+            .push(attr);
     }
 
-    pub fn lookup_attribute(&self, name: &str) -> Option<&AttributeDef> {
-        if let Some(value) = self.attributes.get(name) {
-            return Some(value);
+    /// Lookup the first attribute definition with the given name.
+    pub fn lookup_attribute(&self, name: &str) -> Option<&AttributeDef<M>> {
+        if let Some(values) = self.attributes.get(name) {
+            if let Some(value) = values.first() {
+                return Some(value);
+            }
         }
         if let Some(parent) = &self.parent {
             return parent.lookup_attribute(name);
@@ -88,32 +142,128 @@ impl<M: Metamodel> Environment<M> {
         None
     }
 
+    pub(crate) fn collect_operations<'a>(
+        &'a self,
+        name: &str,
+        out: &mut Vec<&'a OperationDef<M>>,
+    ) {
+        if let Some(values) = self.operations.get(name) {
+            out.extend(values.iter());
+        }
+        if let Some(parent) = &self.parent {
+            parent.collect_operations(name, out);
+        }
+    }
+
+    pub(crate) fn collect_attributes<'a>(
+        &'a self,
+        name: &str,
+        out: &mut Vec<&'a AttributeDef<M>>,
+    ) {
+        if let Some(values) = self.attributes.get(name) {
+            out.extend(values.iter());
+        }
+        if let Some(parent) = &self.parent {
+            parent.collect_attributes(name, out);
+        }
+    }
+
+    /// Access the underlying metamodel adapter.
     pub fn metamodel(&self) -> &M {
         &self.metamodel
     }
 }
 
-#[derive(Clone, Debug)]
-pub struct OperationDef {
+/// Owner metadata for operation/attribute definitions.
+pub enum DefinitionOwner<M: Metamodel> {
+    /// Owner specified as a parsed type expression.
+    TypeExpr(TypeExpr),
+    /// Owner specified as a concrete metamodel classifier.
+    Classifier(M::Classifier),
+}
+
+/// Parsed operation definition (signature + body).
+pub struct OperationDef<M: Metamodel> {
+    /// Operation name.
     pub name: String,
+    /// Optional owner context for resolution.
+    pub owner: Option<DefinitionOwner<M>>,
+    /// Operation parameter metadata.
     pub params: Vec<ParamDef>,
+    /// Optional declared return type.
     pub return_type: Option<TypeExpr>,
+    /// Parsed operation body expression.
     pub body: OclExpr,
 }
 
-#[derive(Clone, Debug)]
-pub struct AttributeDef {
+/// Parsed attribute definition (name + body).
+pub struct AttributeDef<M: Metamodel> {
+    /// Attribute name.
     pub name: String,
+    /// Optional owner context for resolution.
+    pub owner: Option<DefinitionOwner<M>>,
+    /// Optional declared attribute type.
     pub type_expr: Option<TypeExpr>,
+    /// Parsed attribute body expression.
     pub body: OclExpr,
 }
 
+impl<M: Metamodel> Clone for DefinitionOwner<M> {
+    fn clone(&self) -> Self {
+        match self {
+            DefinitionOwner::TypeExpr(expr) => DefinitionOwner::TypeExpr(expr.clone()),
+            DefinitionOwner::Classifier(classifier) => {
+                DefinitionOwner::Classifier(classifier.clone())
+            }
+        }
+    }
+}
+
+impl<M: Metamodel> Clone for OperationDef<M> {
+    fn clone(&self) -> Self {
+        Self {
+            name: self.name.clone(),
+            owner: self.owner.clone(),
+            params: self.params.clone(),
+            return_type: self.return_type.clone(),
+            body: self.body.clone(),
+        }
+    }
+}
+
+impl<M: Metamodel> Clone for AttributeDef<M> {
+    fn clone(&self) -> Self {
+        Self {
+            name: self.name.clone(),
+            owner: self.owner.clone(),
+            type_expr: self.type_expr.clone(),
+            body: self.body.clone(),
+        }
+    }
+}
+
+/// Parsed parameter signature metadata.
 #[derive(Clone, Debug)]
 pub struct ParamDef {
+    /// Parameter name.
     pub name: String,
+    /// Optional declared parameter type.
     pub type_expr: Option<TypeExpr>,
 }
 
+/// Runtime evaluation bindings (self, locals, optional type hints).
+///
+/// ```rust
+/// use ocl::{EvalContext, OclType, OclValue};
+///
+/// let mut ctx = EvalContext::new();
+/// ctx.set_self(OclValue::Integer(1));
+/// ctx.add("x", OclValue::Integer(2));
+/// ctx.add_typed("y", OclValue::Real(3.5), OclType::Real);
+///
+/// assert_eq!(ctx.get("x"), Some(&OclValue::Integer(2)));
+/// assert_eq!(ctx.get_type("y"), Some(&OclType::Real));
+/// ```
 #[derive(Clone, Default)]
 pub struct EvalContext {
     variables: HashMap<String, OclValue>,
@@ -122,14 +272,17 @@ pub struct EvalContext {
 }
 
 impl EvalContext {
+    /// Create an empty evaluation context.
     pub fn new() -> Self {
         Self::default()
     }
 
+    /// Set the implicit `self` value for evaluation.
     pub fn set_self(&mut self, value: OclValue) {
         self.self_value = Some(value);
     }
 
+    /// Temporarily replace `self` for the duration of the callback.
     pub fn with_self<F, R>(&mut self, value: OclValue, f: F) -> R
     where
         F: FnOnce(&mut Self) -> R,
@@ -140,45 +293,55 @@ impl EvalContext {
         result
     }
 
+    /// Fetch the current `self` value, if any.
     pub fn get_self(&self) -> Option<&OclValue> {
         self.self_value.as_ref()
     }
 
+    /// Add a variable binding.
     pub fn add(&mut self, name: &str, value: OclValue) {
         self.variables.insert(name.to_string(), value);
     }
 
+    /// Insert or replace a variable binding.
     pub fn replace(&mut self, name: &str, value: OclValue) {
         self.variables.insert(name.to_string(), value);
     }
 
+    /// Remove a variable binding and any stored type hint.
     pub fn remove(&mut self, name: &str) {
         self.variables.remove(name);
         self.variable_types.remove(name);
     }
 
+    /// Fetch a variable binding by name.
     pub fn get(&self, name: &str) -> Option<&OclValue> {
         self.variables.get(name)
     }
 
+    /// Add a variable binding with an explicit type hint.
     pub fn add_typed(&mut self, name: &str, value: OclValue, type_: OclType) {
         self.variables.insert(name.to_string(), value);
         self.variable_types.insert(name.to_string(), type_);
     }
 
+    /// Insert or replace a binding and its type hint.
     pub fn replace_typed(&mut self, name: &str, value: OclValue, type_: OclType) {
         self.variables.insert(name.to_string(), value);
         self.variable_types.insert(name.to_string(), type_);
     }
 
+    /// Fetch a stored type hint for a variable.
     pub fn get_type(&self, name: &str) -> Option<&OclType> {
         self.variable_types.get(name)
     }
 
+    /// Remove a stored type hint.
     pub fn remove_type(&mut self, name: &str) {
         self.variable_types.remove(name);
     }
 
+    /// Temporarily bind a value for the duration of the callback.
     pub fn with_binding<F, R>(&mut self, name: &str, value: OclValue, f: F) -> R
     where
         F: FnOnce(&mut Self) -> R,
@@ -196,6 +359,7 @@ impl EvalContext {
         result
     }
 
+    /// Temporarily bind a value with an optional type hint for the callback.
     pub fn with_binding_typed<F, R>(
         &mut self,
         name: &str,

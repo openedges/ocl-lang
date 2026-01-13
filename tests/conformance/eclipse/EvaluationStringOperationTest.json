@@ -1,0 +1,85 @@
+{
+  "suite": "EvaluationStringOperationTest",
+  "tests": [
+    {
+      "name": "result::'test'.oclIsKindOf(String)",
+      "expression": "'test'.oclIsKindOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'test'.oclIsKindOf(OclAny)",
+      "expression": "'test'.oclIsKindOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'test'.oclIsTypeOf(String)",
+      "expression": "'test'.oclIsTypeOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'test'.oclIsKindOf(Integer)",
+      "expression": "'test'.oclIsKindOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test'.oclIsKindOf(OclVoid)",
+      "expression": "'test'.oclIsKindOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test'.oclIsKindOf(OclInvalid)",
+      "expression": "'test'.oclIsKindOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test'.oclIsTypeOf(Integer)",
+      "expression": "'test'.oclIsTypeOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test'.oclIsTypeOf(OclAny)",
+      "expression": "'test'.oclIsTypeOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test'.oclIsTypeOf(OclVoid)",
+      "expression": "'test'.oclIsTypeOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test'.oclIsTypeOf(OclInvalid)",
+      "expression": "'test'.oclIsTypeOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    }
+  ]
+}

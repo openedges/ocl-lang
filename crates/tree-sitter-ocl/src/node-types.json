@@ -823,6 +823,32 @@
     }
   },
   {
+    "type": "enum_literal",
+    "named": true,
+    "fields": {
+      "literal": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "path_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "if_expression",
     "named": true,
     "fields": {
@@ -1581,6 +1607,10 @@
         },
         {
           "type": "collection_literal",
+          "named": true
+        },
+        {
+          "type": "enum_literal",
           "named": true
         },
         {

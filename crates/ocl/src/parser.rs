@@ -8,11 +8,13 @@ use crate::definition::{Definition, DefinitionKind};
 use crate::document::ParsedDocument;
 use crate::error::ParseError;
 
+/// Tree-sitter backed parser for OCL expressions and documents.
 pub struct OclParser {
     parser: TsParser,
 }
 
 impl OclParser {
+    /// Create a parser instance and load the generated OCL grammar.
     pub fn new() -> Result<Self, ParseError> {
         if !tree_sitter_ocl::has_parser() {
             return Err(ParseError::ParserUnavailable(
@@ -28,6 +30,7 @@ impl OclParser {
         Ok(Self { parser })
     }
 
+    /// Parse a standalone OCL expression (rejects context declarations).
     pub fn parse_expression(&mut self, source: &str) -> Result<OclExpr, ParseError> {
         let tree = self
             .parser
@@ -55,11 +58,13 @@ impl OclParser {
         parse_expression_node(expr_node, source)
     }
 
+    /// Parse all constraints from an OCL document.
     pub fn parse_constraints(&mut self, source: &str) -> Result<Vec<Constraint>, ParseError> {
         let document = self.parse_document(source)?;
         Ok(document.constraints)
     }
 
+    /// Parse a full OCL document, returning constraints and definitions.
     pub fn parse_document(&mut self, source: &str) -> Result<ParsedDocument, ParseError> {
         let tree = self
             .parser
@@ -529,6 +534,7 @@ fn parse_expression_node(node: Node, source: &str) -> Result<OclExpr, ParseError
         "invalid_literal" => OclExprKind::Literal(OclLiteral::Invalid),
         "collection_literal" => parse_collection_literal(node, source)?,
         "tuple_literal" => parse_tuple_literal(node, source)?,
+        "enum_literal" => parse_enum_literal(node, source)?,
         "self_expression" => OclExprKind::SelfRef,
         "variable_expression" => {
             let text = node_text(node, source)?;
@@ -649,6 +655,22 @@ fn parse_tuple_literal(node: Node, source: &str) -> Result<OclExprKind, ParseErr
     Ok(OclExprKind::TupleLiteral(parts))
 }
 
+fn parse_enum_literal(node: Node, source: &str) -> Result<OclExprKind, ParseError> {
+    let type_node = node
+        .child_by_field_name("type")
+        .ok_or_else(|| ParseError::syntax("missing enum type name", Some(span_from_node(node))))?;
+    let literal_node = node
+        .child_by_field_name("literal")
+        .ok_or_else(|| ParseError::syntax("missing enum literal", Some(span_from_node(node))))?;
+    let type_path = parse_path_name(type_node, source)?;
+    let type_name = type_path.join("::");
+    let literal = node_text(literal_node, source)?.to_string();
+    Ok(OclExprKind::Literal(OclLiteral::EnumLiteral {
+        type_name,
+        literal,
+    }))
+}
+
 fn parse_property_call(node: Node, source: &str) -> Result<OclExprKind, ParseError> {
     let source_node = node
         .child_by_field_name("source")
@@ -675,17 +697,19 @@ fn parse_property_call(node: Node, source: &str) -> Result<OclExprKind, ParseErr
         }
     }
 
-    let args = node
-        .child_by_field_name("arguments")
+    let args_node = node.child_by_field_name("arguments");
+    let args = args_node
         .map(|args| parse_argument_list(args, source))
         .transpose()?
         .unwrap_or_default();
+    let has_arguments = args_node.is_some();
 
     Ok(OclExprKind::PropertyCall {
         source: Box::new(parse_expression_node(source_node, source)?),
         navigation,
         name,
         args,
+        has_arguments,
     })
 }
 

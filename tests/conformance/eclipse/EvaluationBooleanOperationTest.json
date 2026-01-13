@@ -1,0 +1,101 @@
+{
+  "suite": "EvaluationBooleanOperationTest",
+  "tests": [
+    {
+      "name": "result::true.oclIsKindOf(Boolean)",
+      "expression": "true.oclIsKindOf(Boolean)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true.oclIsKindOf(OclAny)",
+      "expression": "true.oclIsKindOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true.oclIsTypeOf(Boolean)",
+      "expression": "true.oclIsTypeOf(Boolean)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::true.oclIsKindOf(Integer)",
+      "expression": "true.oclIsKindOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true.oclIsKindOf(String)",
+      "expression": "true.oclIsKindOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true.oclIsKindOf(OclVoid)",
+      "expression": "true.oclIsKindOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true.oclIsKindOf(OclInvalid)",
+      "expression": "true.oclIsKindOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true.oclIsTypeOf(Integer)",
+      "expression": "true.oclIsTypeOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true.oclIsTypeOf(String)",
+      "expression": "true.oclIsTypeOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true.oclIsTypeOf(OclAny)",
+      "expression": "true.oclIsTypeOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true.oclIsTypeOf(OclVoid)",
+      "expression": "true.oclIsTypeOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::true.oclIsTypeOf(OclInvalid)",
+      "expression": "true.oclIsTypeOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    }
+  ]
+}

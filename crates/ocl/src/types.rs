@@ -5,30 +5,58 @@ use std::sync::Arc;
 use crate::error::EvalError;
 use crate::metamodel::OclBindable;
 
+/// Static OCL type representation used for typing and conformance checks.
+///
+/// ```rust
+/// use ocl::OclType;
+///
+/// let ty = OclType::Set(Box::new(OclType::Integer));
+/// assert_eq!(ty.name(), "Set(Integer)");
+/// assert!(OclType::Integer.conforms_to_basic(&OclType::Real));
+/// ```
 #[derive(Debug, Clone, PartialEq)]
 pub enum OclType {
+    /// Boolean type.
     Boolean,
+    /// Integer type.
     Integer,
+    /// Real (floating-point) type.
     Real,
+    /// String type.
     String,
+    /// UnlimitedNatural type (`*` represents infinity).
     UnlimitedNatural,
+    /// Top type for all OCL values.
     OclAny,
+    /// Void/null type.
     OclVoid,
+    /// Invalid type.
     OclInvalid,
+    /// Collection type with element type.
     Collection(Box<OclType>),
+    /// Set type with element type.
     Set(Box<OclType>),
+    /// OrderedSet type with element type.
     OrderedSet(Box<OclType>),
+    /// Bag type with element type.
     Bag(Box<OclType>),
+    /// Sequence type with element type.
     Sequence(Box<OclType>),
+    /// Tuple type with named fields.
     Tuple(Vec<(String, OclType)>),
+    /// Classifier type resolved via the metamodel.
     Classifier(String),
+    /// Operation type signature.
     Operation {
+        /// Parameter types.
         params: Vec<OclType>,
+        /// Return type.
         return_type: Box<OclType>,
     },
 }
 
 impl OclType {
+    /// Check basic conformance between two OCL types.
     pub fn conforms_to_basic(&self, other: &OclType) -> bool {
         match (self, other) {
             (_, OclType::OclAny) => true,
@@ -46,6 +74,7 @@ impl OclType {
         }
     }
 
+    /// Render a human-readable OCL type name.
     pub fn name(&self) -> String {
         match self {
             OclType::Boolean => "Boolean".to_string(),
@@ -82,22 +111,53 @@ impl OclType {
     }
 }
 
+/// Runtime value representation for evaluation.
+///
+/// ```rust
+/// use ocl::OclValue;
+///
+/// let value = OclValue::Integer(1);
+/// assert_eq!(value.type_name(), "Integer");
+/// assert!(matches!(
+///     value.ocl_equals(&OclValue::Integer(1)),
+///     OclValue::Boolean(true)
+/// ));
+/// ```
 #[derive(Clone)]
 pub enum OclValue {
+    /// Boolean runtime value.
     Boolean(bool),
+    /// Integer runtime value.
     Integer(i64),
+    /// Real runtime value.
     Real(f64),
+    /// String runtime value.
     String(String),
+    /// UnlimitedNatural runtime value (`None` represents `*`).
     UnlimitedNatural(Option<u64>),
+    /// Null value (`OclVoid`).
     Null,
+    /// Invalid value (`OclInvalid`).
     Invalid,
+    /// Set value (unordered, unique).
     Set(Vec<OclValue>),
+    /// OrderedSet value (ordered, unique).
     OrderedSet(Vec<OclValue>),
+    /// Bag value (unordered, non-unique).
     Bag(Vec<OclValue>),
+    /// Sequence value (ordered, non-unique).
     Sequence(Vec<OclValue>),
+    /// Tuple value keyed by field name.
     Tuple(HashMap<String, OclValue>),
+    /// Metamodel-backed object value.
     Object(Arc<dyn OclBindable>),
-    EnumLiteral { type_name: String, literal: String },
+    /// Enum literal value.
+    EnumLiteral {
+        /// Enum type name.
+        type_name: String,
+        /// Enum literal name.
+        literal: String,
+    },
 }
 
 impl fmt::Debug for OclValue {
@@ -152,14 +212,17 @@ impl PartialEq for OclValue {
 impl Eq for OclValue {}
 
 impl OclValue {
+    /// True when the value is Null or Invalid.
     pub fn is_undefined(&self) -> bool {
         matches!(self, OclValue::Null | OclValue::Invalid)
     }
 
+    /// True when the value is Invalid.
     pub fn is_invalid(&self) -> bool {
         matches!(self, OclValue::Invalid)
     }
 
+    /// True when the value is a collection kind.
     pub fn is_collection(&self) -> bool {
         matches!(
             self,
@@ -167,6 +230,7 @@ impl OclValue {
         )
     }
 
+    /// Extract a boolean value if the variant matches.
     pub fn as_bool(&self) -> Option<bool> {
         if let OclValue::Boolean(value) = self {
             Some(*value)
@@ -175,6 +239,7 @@ impl OclValue {
         }
     }
 
+    /// Borrow the underlying collection elements.
     pub fn as_collection(&self) -> Result<&[OclValue], EvalError> {
         match self {
             OclValue::Set(v)
@@ -187,6 +252,7 @@ impl OclValue {
         }
     }
 
+    /// Rebuild a collection with the same kind as `self`.
     pub fn with_elements(&self, elements: Vec<OclValue>) -> OclValue {
         match self {
             OclValue::Set(_) => OclValue::Set(elements),
@@ -197,6 +263,7 @@ impl OclValue {
         }
     }
 
+    /// Derive the OCL type for this runtime value.
     pub fn ocl_type(&self) -> OclType {
         match self {
             OclValue::Boolean(_) => OclType::Boolean,
@@ -221,6 +288,7 @@ impl OclValue {
         }
     }
 
+    /// Apply OCL equality semantics and return a Boolean/Null/Invalid.
     pub fn ocl_equals(&self, other: &OclValue) -> OclValue {
         if self.is_invalid() || other.is_invalid() {
             return OclValue::Invalid;
@@ -260,6 +328,7 @@ impl OclValue {
         OclValue::Boolean(result)
     }
 
+    /// Render the runtime type name for this value.
     pub fn type_name(&self) -> String {
         match self {
             OclValue::Boolean(_) => "Boolean".to_string(),
@@ -279,21 +348,37 @@ impl OclValue {
         }
     }
 
+    /// Stable string key used for hash-based collection operations.
     pub fn hash_key(&self) -> String {
         match self {
             OclValue::Boolean(v) => format!("Boolean:{v}"),
-            OclValue::Integer(v) => format!("Number:{v}"),
-            OclValue::Real(v) => format!("Number:{v}"),
+            OclValue::Integer(v) => format!("Integer:{v}"),
+            OclValue::Real(v) => format!("Real:{v}"),
             OclValue::String(v) => format!("String:{v}"),
-            OclValue::UnlimitedNatural(Some(v)) => format!("Number:{v}"),
+            OclValue::UnlimitedNatural(Some(v)) => format!("UnlimitedNatural:{v}"),
             OclValue::UnlimitedNatural(None) => "UnlimitedNatural:*".to_string(),
             OclValue::Null => "Null".to_string(),
             OclValue::Invalid => "Invalid".to_string(),
-            OclValue::Set(v) => format!("Set:{:?}", v.iter().map(|e| e.hash_key()).collect::<Vec<_>>()),
+            OclValue::Set(v) => {
+                let mut keys: Vec<String> = v.iter().map(|e| e.hash_key()).collect();
+                keys.sort();
+                format!("Set:{keys:?}")
+            }
             OclValue::OrderedSet(v) => format!("OrderedSet:{:?}", v.iter().map(|e| e.hash_key()).collect::<Vec<_>>()),
-            OclValue::Bag(v) => format!("Bag:{:?}", v.iter().map(|e| e.hash_key()).collect::<Vec<_>>()),
+            OclValue::Bag(v) => {
+                let mut keys: Vec<String> = v.iter().map(|e| e.hash_key()).collect();
+                keys.sort();
+                format!("Bag:{keys:?}")
+            }
             OclValue::Sequence(v) => format!("Sequence:{:?}", v.iter().map(|e| e.hash_key()).collect::<Vec<_>>()),
-            OclValue::Tuple(v) => format!("Tuple:{:?}", v.iter().map(|(k, v)| format!("{k}={}", v.hash_key())).collect::<Vec<_>>()),
+            OclValue::Tuple(v) => {
+                let mut keys: Vec<String> = v
+                    .iter()
+                    .map(|(k, v)| format!("{k}={}", v.hash_key()))
+                    .collect();
+                keys.sort();
+                format!("Tuple:{keys:?}")
+            }
             OclValue::Object(obj) => format!("Object:{:p}", Arc::as_ptr(obj)),
             OclValue::EnumLiteral { type_name, literal } => format!("Enum:{type_name}:{literal}"),
         }

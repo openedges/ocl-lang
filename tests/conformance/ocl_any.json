@@ -1,0 +1,55 @@
+{
+  "suite": "OclAny",
+  "tests": [
+    {
+      "name": "ocl_as_set_value",
+      "expression": "1.oclAsSet()",
+      "expected": { "type": "Set", "value": [1] }
+    },
+    {
+      "name": "ocl_as_set_null",
+      "expression": "null.oclAsSet()",
+      "expected": { "type": "Set", "value": [] }
+    },
+    {
+      "name": "ocl_as_set_invalid",
+      "expression": "invalid.oclAsSet()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "to_string_integer",
+      "expression": "1.toString()",
+      "expected": { "type": "String", "value": "1" }
+    },
+    {
+      "name": "to_string_real",
+      "expression": "1.5.toString()",
+      "expected": { "type": "String", "value": "1.5" }
+    },
+    {
+      "name": "to_string_real_round",
+      "expression": "1.0.toString()",
+      "expected": { "type": "String", "value": "1.0" }
+    },
+    {
+      "name": "to_string_boolean",
+      "expression": "true.toString()",
+      "expected": { "type": "String", "value": "true" }
+    },
+    {
+      "name": "to_string_unlimited",
+      "expression": "*.toString()",
+      "expected": { "type": "String", "value": "*" }
+    },
+    {
+      "name": "to_string_null",
+      "expression": "null.toString()",
+      "expected": { "type": "String", "value": "null" }
+    },
+    {
+      "name": "to_string_invalid",
+      "expression": "invalid.toString()",
+      "expected": { "type": "String", "value": "invalid" }
+    }
+  ]
+}

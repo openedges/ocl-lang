@@ -2,6 +2,1054 @@
   "suite": "GenericEvaluationNumberOperationTest",
   "tests": [
     {
+      "name": "result::4 = 4",
+      "expression": "4 = 4",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::1 = 1.0",
+      "expression": "1 = 1.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::1.0 = 1",
+      "expression": "1.0 = 1",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::1.0 = 1.0",
+      "expression": "1.0 = 1.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let i1 : Integer = null, i2 : Integer = null in i1 = i2",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1 = i2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let r1 : Real = null, r2 : Real = null in r1 = r2",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1 = r2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3 > 2",
+      "expression": "3 > 2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3 > -2",
+      "expression": "3 > -2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.0 > 2.0",
+      "expression": "3.0 > 2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.0 > -2.0",
+      "expression": "3.0 > -2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.0 > -3",
+      "expression": "3.0 > -3",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3 > -3.0",
+      "expression": "3 > -3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3 >= 2",
+      "expression": "3 >= 2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3 >= -2",
+      "expression": "3 >= -2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.0 >= 2.0",
+      "expression": "3.0 >= 2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.0 >= -2.0",
+      "expression": "3.0 >= -2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.0 >= 3",
+      "expression": "3.0 >= 3",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.0 >= -3",
+      "expression": "3.0 >= -3",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3.0 >= -3",
+      "expression": "-3.0 >= -3",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3 >= 3.0",
+      "expression": "3 >= 3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3 >= -3.0",
+      "expression": "3 >= -3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3 >= -3.0",
+      "expression": "-3 >= -3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3 < 2",
+      "expression": "-3 < 2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3 < -2",
+      "expression": "-3 < -2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3.0 < 2.0",
+      "expression": "-3.0 < 2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3.0 < -2.0",
+      "expression": "-3.0 < -2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3.0 < 3",
+      "expression": "-3.0 < 3",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3 < 3.0",
+      "expression": "-3 < 3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3 <= 2",
+      "expression": "-3 <= 2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3 <= -2",
+      "expression": "-3 <= -2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3.0 <= 2.0",
+      "expression": "-3.0 <= 2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3.0 <= -2.0",
+      "expression": "-3.0 <= -2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3.0 <= 3",
+      "expression": "3.0 <= 3",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3.0 <= 3",
+      "expression": "-3.0 <= 3",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3.0 <= -3",
+      "expression": "-3.0 <= -3",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::3 <= 3.0",
+      "expression": "3 <= 3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3 <= 3.0",
+      "expression": "-3 <= 3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::-3 <= -3.0",
+      "expression": "-3 <= -3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::4 <> 5",
+      "expression": "4 <> 5",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::1 <> 4.0",
+      "expression": "1 <> 4.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::1.0 <> 4",
+      "expression": "1.0 <> 4",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::1.0 <> 4.0",
+      "expression": "1.0 <> 4.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let i : Integer = null in i <> 0",
+      "expression": "let i : Integer = null in i <> 0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let i : Integer = null in -1 <> i",
+      "expression": "let i : Integer = null in -1 <> i",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let r : Real = null in r <> 0.0",
+      "expression": "let r : Real = null in r <> 0.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let r : Real = null in -1.0 <> r",
+      "expression": "let r : Real = null in -1.0 <> r",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::* = *",
+      "expression": "* = *",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 = u2",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 = u2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::* > 1",
+      "expression": "* > 1",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::* >= 1",
+      "expression": "* >= 1",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::* >= *",
+      "expression": "* >= *",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::1 < *",
+      "expression": "1 < *",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::1 <= *",
+      "expression": "1 <= *",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::* <= *",
+      "expression": "* <= *",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::* <> 1",
+      "expression": "* <> 1",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::1 <> *",
+      "expression": "1 <> *",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::* <> 1.0",
+      "expression": "* <> 1.0",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::1.0 <> *",
+      "expression": "1.0 <> *",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let u : UnlimitedNatural = null in u <> *",
+      "expression": "let u : UnlimitedNatural = null in u <> *",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::*.oclIsTypeOf(UnlimitedNatural)",
+      "expression": "*.oclIsTypeOf(UnlimitedNatural)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::4 = 5",
+      "expression": "4 = 5",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::1 = 4.0",
+      "expression": "1 = 4.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::1.0 = 4",
+      "expression": "1.0 = 4",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::1.0 = 4.0",
+      "expression": "1.0 = 4.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let i : Integer = null in i = 0",
+      "expression": "let i : Integer = null in i = 0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let i : Integer = null in -1 = i",
+      "expression": "let i : Integer = null in -1 = i",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let r : Real = null in r = 0.0",
+      "expression": "let r : Real = null in r = 0.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let r : Real = null in -1.0 = r",
+      "expression": "let r : Real = null in -1.0 = r",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3 > 2",
+      "expression": "-3 > 2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3 > -2",
+      "expression": "-3 > -2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3.0 > 2.0",
+      "expression": "-3.0 > 2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3.0 > -2.0",
+      "expression": "-3.0 > -2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.0 > 3",
+      "expression": "3.0 > 3",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3.0 > 3",
+      "expression": "-3.0 > 3",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3.0 > -3",
+      "expression": "-3.0 > -3",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3 > 3.0",
+      "expression": "3 > 3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3 > 3.0",
+      "expression": "-3 > 3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3 > -3.0",
+      "expression": "-3 > -3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3 >= 2",
+      "expression": "-3 >= 2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3 >= -2",
+      "expression": "-3 >= -2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3.0 >= 2.0",
+      "expression": "-3.0 >= 2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3.0 >= -2.0",
+      "expression": "-3.0 >= -2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3.0 >= 3",
+      "expression": "-3.0 >= 3",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3 >= 3.0",
+      "expression": "-3 >= 3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3 < 2",
+      "expression": "3 < 2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3 < -2",
+      "expression": "3 < -2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.0 < 2.0",
+      "expression": "3.0 < 2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.0 < -2.0",
+      "expression": "3.0 < -2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.0 < 3",
+      "expression": "3.0 < 3",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.0 < -3",
+      "expression": "3.0 < -3",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3.0 < -3",
+      "expression": "-3.0 < -3",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3 < 3.0",
+      "expression": "3 < 3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3 < -3.0",
+      "expression": "3 < -3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::-3 < -3.0",
+      "expression": "-3 < -3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3 <= 2",
+      "expression": "3 <= 2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3 <= -2",
+      "expression": "3 <= -2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.0 <= 2.0",
+      "expression": "3.0 <= 2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.0 <= -2.0",
+      "expression": "3.0 <= -2.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.0 <= -3",
+      "expression": "3.0 <= -3",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3 <= -3.0",
+      "expression": "3 <= -3.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::4 <> 4",
+      "expression": "4 <> 4",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::1 <> 1.0",
+      "expression": "1 <> 1.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::1.0 <> 1",
+      "expression": "1.0 <> 1",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::1.0 <> 1.0",
+      "expression": "1.0 <> 1.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let i1 : Integer = null, i2 : Integer = null in i1 <> i2",
+      "expression": "let i1 : Integer = null, i2 : Integer = null in i1 <> i2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let r1 : Real = null, r2 : Real = null in r1 <> r2",
+      "expression": "let r1 : Real = null, r2 : Real = null in r1 <> r2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.oclIsInvalid()",
+      "expression": "3.oclIsInvalid()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsInvalid()",
+      "expression": "(3.0).oclIsInvalid()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::3.oclIsUndefined()",
+      "expression": "3.oclIsUndefined()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::(3.0).oclIsUndefined()",
+      "expression": "(3.0).oclIsUndefined()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::* = 1",
+      "expression": "* = 1",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::1 = *",
+      "expression": "1 = *",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::* = 1.0",
+      "expression": "* = 1.0",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::1.0 = *",
+      "expression": "1.0 = *",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let u : UnlimitedNatural = null in u = *",
+      "expression": "let u : UnlimitedNatural = null in u = *",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::1 > *",
+      "expression": "1 > *",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::* > *",
+      "expression": "* > *",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::1 >= *",
+      "expression": "1 >= *",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::* < 1",
+      "expression": "* < 1",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::* < *",
+      "expression": "* < *",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::* <= 1",
+      "expression": "* <= 1",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::* <> *",
+      "expression": "* <> *",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 <> u2",
+      "expression": "let u1 : UnlimitedNatural = null, u2 : UnlimitedNatural = null in u1 <> u2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsInvalid()",
+      "expression": "*.oclIsInvalid()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsTypeOf(Integer)",
+      "expression": "*.oclIsTypeOf(Integer)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsTypeOf(Real)",
+      "expression": "*.oclIsTypeOf(Real)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsTypeOf(String)",
+      "expression": "*.oclIsTypeOf(String)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsTypeOf(OclAny)",
+      "expression": "*.oclIsTypeOf(OclAny)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsTypeOf(OclVoid)",
+      "expression": "*.oclIsTypeOf(OclVoid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsTypeOf(OclInvalid)",
+      "expression": "*.oclIsTypeOf(OclInvalid)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::*.oclIsUndefined()",
+      "expression": "*.oclIsUndefined()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
       "name": "invalid::let i : Integer = invalid in i.abs()",
       "expression": "let i : Integer = invalid in i.abs()",
       "expected": {
@@ -1157,28 +2205,28 @@
       }
     },
     {
-      "name": "invalid::let i : Integer = invalid in -i",
+      "name": "invalid::let i : Integer = invalid in -i#2",
       "expression": "let i : Integer = invalid in -i",
       "expected": {
         "type": "Invalid"
       }
     },
     {
-      "name": "invalid::let r : Real = invalid in -r",
+      "name": "invalid::let r : Real = invalid in -r#2",
       "expression": "let r : Real = invalid in -r",
       "expected": {
         "type": "Invalid"
       }
     },
     {
-      "name": "invalid::let i : Integer = null in -i",
+      "name": "invalid::let i : Integer = null in -i#2",
       "expression": "let i : Integer = null in -i",
       "expected": {
         "type": "Invalid"
       }
     },
     {
-      "name": "invalid::let r : Real = null in -r",
+      "name": "invalid::let r : Real = null in -r#2",
       "expression": "let r : Real = null in -r",
       "expected": {
         "type": "Invalid"
@@ -2097,6 +3145,62 @@
       }
     },
     {
+      "name": "result::2147483647.abs()",
+      "expression": "2147483647.abs()",
+      "expected": {
+        "type": "Integer",
+        "value": 2147483647
+      }
+    },
+    {
+      "name": "result::2147483648.abs()",
+      "expression": "2147483648.abs()",
+      "expected": {
+        "type": "Integer",
+        "value": 2147483648
+      }
+    },
+    {
+      "name": "result::(-2147483649).abs()",
+      "expression": "(-2147483649).abs()",
+      "expected": {
+        "type": "Integer",
+        "value": 2147483649
+      }
+    },
+    {
+      "name": "result::(-2147483648).abs()",
+      "expression": "(-2147483648).abs()",
+      "expected": {
+        "type": "Integer",
+        "value": 2147483648
+      }
+    },
+    {
+      "name": "result::(3.0).abs()",
+      "expression": "(3.0).abs()",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::(-3.0).abs()",
+      "expression": "(-3.0).abs()",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::(3.1758).abs()",
+      "expression": "(3.1758).abs()",
+      "expected": {
+        "type": "Real",
+        "value": 3.1758
+      }
+    },
+    {
       "name": "result::3.div(2)",
       "expression": "3.div(2)",
       "expected": {
@@ -2126,6 +3230,62 @@
       "expected": {
         "type": "Integer",
         "value": 1
+      }
+    },
+    {
+      "name": "result::1 / 1",
+      "expression": "1 / 1",
+      "expected": {
+        "type": "Real",
+        "value": 1.0
+      }
+    },
+    {
+      "name": "result::1 / -4",
+      "expression": "1 / -4",
+      "expected": {
+        "type": "Real",
+        "value": -0.25
+      }
+    },
+    {
+      "name": "result::1 / 1.0",
+      "expression": "1 / 1.0",
+      "expected": {
+        "type": "Real",
+        "value": 1.0
+      }
+    },
+    {
+      "name": "result::1 / -4.0",
+      "expression": "1 / -4.0",
+      "expected": {
+        "type": "Real",
+        "value": -0.25
+      }
+    },
+    {
+      "name": "result::1.0 / 1",
+      "expression": "1.0 / 1",
+      "expected": {
+        "type": "Real",
+        "value": 1.0
+      }
+    },
+    {
+      "name": "result::1.0 / -4",
+      "expression": "1.0 / -4",
+      "expected": {
+        "type": "Real",
+        "value": -0.25
+      }
+    },
+    {
+      "name": "result::1.0 / 1.0",
+      "expression": "1.0 / 1.0",
+      "expected": {
+        "type": "Real",
+        "value": 1.0
       }
     },
     {
@@ -2201,6 +3361,134 @@
       }
     },
     {
+      "name": "result::2147483648.max(2147483647)",
+      "expression": "2147483648.max(2147483647)",
+      "expected": {
+        "type": "Integer",
+        "value": 2147483648
+      }
+    },
+    {
+      "name": "result::2147483647.max(2147483648)",
+      "expression": "2147483647.max(2147483648)",
+      "expected": {
+        "type": "Integer",
+        "value": 2147483648
+      }
+    },
+    {
+      "name": "result::(-2147483649).max(-2147483648)",
+      "expression": "(-2147483649).max(-2147483648)",
+      "expected": {
+        "type": "Integer",
+        "value": -2147483648
+      }
+    },
+    {
+      "name": "result::(-2147483648).max(-2147483649)",
+      "expression": "(-2147483648).max(-2147483649)",
+      "expected": {
+        "type": "Integer",
+        "value": -2147483648
+      }
+    },
+    {
+      "name": "result::3.max(2.0)",
+      "expression": "3.max(2.0)",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::(-3).max(2.0)",
+      "expression": "(-3).max(2.0)",
+      "expected": {
+        "type": "Real",
+        "value": 2.0
+      }
+    },
+    {
+      "name": "result::3.max(-2.0)",
+      "expression": "3.max(-2.0)",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::(-3).max(-2.0)",
+      "expression": "(-3).max(-2.0)",
+      "expected": {
+        "type": "Real",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "result::(3.0).max(2)",
+      "expression": "(3.0).max(2)",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::(-3.0).max(2)",
+      "expression": "(-3.0).max(2)",
+      "expected": {
+        "type": "Real",
+        "value": 2.0
+      }
+    },
+    {
+      "name": "result::(3.0).max(-2)",
+      "expression": "(3.0).max(-2)",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::(-3.0).max(-2)",
+      "expression": "(-3.0).max(-2)",
+      "expected": {
+        "type": "Real",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "result::(3.0).max(2.0)",
+      "expression": "(3.0).max(2.0)",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::(-3.0).max(2.0)",
+      "expression": "(-3.0).max(2.0)",
+      "expected": {
+        "type": "Real",
+        "value": 2.0
+      }
+    },
+    {
+      "name": "result::(3.0).max(-2.0)",
+      "expression": "(3.0).max(-2.0)",
+      "expected": {
+        "type": "Real",
+        "value": 3.0
+      }
+    },
+    {
+      "name": "result::(-3.0).max(-2.0)",
+      "expression": "(-3.0).max(-2.0)",
+      "expected": {
+        "type": "Real",
+        "value": -2.0
+      }
+    },
+    {
       "name": "result::3.min(2)",
       "expression": "3.min(2)",
       "expected": {
@@ -2233,6 +3521,134 @@
       }
     },
     {
+      "name": "result::2147483648.min(2147483647)",
+      "expression": "2147483648.min(2147483647)",
+      "expected": {
+        "type": "Integer",
+        "value": 2147483647
+      }
+    },
+    {
+      "name": "result::2147483647.min(2147483648)",
+      "expression": "2147483647.min(2147483648)",
+      "expected": {
+        "type": "Integer",
+        "value": 2147483647
+      }
+    },
+    {
+      "name": "result::(-2147483649).min(-2147483648)",
+      "expression": "(-2147483649).min(-2147483648)",
+      "expected": {
+        "type": "Integer",
+        "value": -2147483649
+      }
+    },
+    {
+      "name": "result::(-2147483648).min(-2147483649)",
+      "expression": "(-2147483648).min(-2147483649)",
+      "expected": {
+        "type": "Integer",
+        "value": -2147483649
+      }
+    },
+    {
+      "name": "result::3.min(2.0)",
+      "expression": "3.min(2.0)",
+      "expected": {
+        "type": "Real",
+        "value": 2.0
+      }
+    },
+    {
+      "name": "result::(-3).min(2.0)",
+      "expression": "(-3).min(2.0)",
+      "expected": {
+        "type": "Real",
+        "value": -3.0
+      }
+    },
+    {
+      "name": "result::3.min(-2.0)",
+      "expression": "3.min(-2.0)",
+      "expected": {
+        "type": "Real",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "result::(-3).min(-2.0)",
+      "expression": "(-3).min(-2.0)",
+      "expected": {
+        "type": "Real",
+        "value": -3.0
+      }
+    },
+    {
+      "name": "result::(3.0).min(2)",
+      "expression": "(3.0).min(2)",
+      "expected": {
+        "type": "Real",
+        "value": 2.0
+      }
+    },
+    {
+      "name": "result::(-3.0).min(2)",
+      "expression": "(-3.0).min(2)",
+      "expected": {
+        "type": "Real",
+        "value": -3.0
+      }
+    },
+    {
+      "name": "result::(3.0).min(-2)",
+      "expression": "(3.0).min(-2)",
+      "expected": {
+        "type": "Real",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "result::(-3.0).min(-2)",
+      "expression": "(-3.0).min(-2)",
+      "expected": {
+        "type": "Real",
+        "value": -3.0
+      }
+    },
+    {
+      "name": "result::(3.0).min(2.0)",
+      "expression": "(3.0).min(2.0)",
+      "expected": {
+        "type": "Real",
+        "value": 2.0
+      }
+    },
+    {
+      "name": "result::(-3.0).min(2.0)",
+      "expression": "(-3.0).min(2.0)",
+      "expected": {
+        "type": "Real",
+        "value": -3.0
+      }
+    },
+    {
+      "name": "result::(3.0).min(-2.0)",
+      "expression": "(3.0).min(-2.0)",
+      "expected": {
+        "type": "Real",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "result::(-3.0).min(-2.0)",
+      "expression": "(-3.0).min(-2.0)",
+      "expected": {
+        "type": "Real",
+        "value": -3.0
+      }
+    },
+    {
       "name": "result::1 - 1",
       "expression": "1 - 1",
       "expected": {
@@ -2246,6 +3662,54 @@
       "expected": {
         "type": "Integer",
         "value": 5
+      }
+    },
+    {
+      "name": "result::1 - 1.0",
+      "expression": "1 - 1.0",
+      "expected": {
+        "type": "Real",
+        "value": 0.0
+      }
+    },
+    {
+      "name": "result::1 - -4.0",
+      "expression": "1 - -4.0",
+      "expected": {
+        "type": "Real",
+        "value": 5.0
+      }
+    },
+    {
+      "name": "result::1.0 - 1",
+      "expression": "1.0 - 1",
+      "expected": {
+        "type": "Real",
+        "value": 0.0
+      }
+    },
+    {
+      "name": "result::1.0 - -4",
+      "expression": "1.0 - -4",
+      "expected": {
+        "type": "Real",
+        "value": 5.0
+      }
+    },
+    {
+      "name": "result::1.0 - 1.0",
+      "expression": "1.0 - 1.0",
+      "expected": {
+        "type": "Real",
+        "value": 0.0
+      }
+    },
+    {
+      "name": "result::1.11 - 1.12",
+      "expression": "1.11 - 1.12",
+      "expected": {
+        "type": "Real",
+        "value": -0.01
       }
     },
     {
@@ -2281,6 +3745,54 @@
       }
     },
     {
+      "name": "result::-1",
+      "expression": "-1",
+      "expected": {
+        "type": "Integer",
+        "value": -1
+      }
+    },
+    {
+      "name": "result::-1.0",
+      "expression": "-1.0",
+      "expected": {
+        "type": "Real",
+        "value": -1.0
+      }
+    },
+    {
+      "name": "result::-2147483647",
+      "expression": "-2147483647",
+      "expected": {
+        "type": "Integer",
+        "value": -2147483647
+      }
+    },
+    {
+      "name": "result::-2147483648",
+      "expression": "-2147483648",
+      "expected": {
+        "type": "Integer",
+        "value": -2147483648
+      }
+    },
+    {
+      "name": "result::-(-2147483648)",
+      "expression": "-(-2147483648)",
+      "expected": {
+        "type": "Integer",
+        "value": 2147483648
+      }
+    },
+    {
+      "name": "result::-2147483649",
+      "expression": "-2147483649",
+      "expected": {
+        "type": "Integer",
+        "value": -2147483649
+      }
+    },
+    {
       "name": "result::1 + 1",
       "expression": "1 + 1",
       "expected": {
@@ -2294,6 +3806,54 @@
       "expected": {
         "type": "Integer",
         "value": -3
+      }
+    },
+    {
+      "name": "result::1 + 1.0",
+      "expression": "1 + 1.0",
+      "expected": {
+        "type": "Real",
+        "value": 2.0
+      }
+    },
+    {
+      "name": "result::1 + -4.0",
+      "expression": "1 + -4.0",
+      "expected": {
+        "type": "Real",
+        "value": -3.0
+      }
+    },
+    {
+      "name": "result::1.0 + 1",
+      "expression": "1.0 + 1",
+      "expected": {
+        "type": "Real",
+        "value": 2.0
+      }
+    },
+    {
+      "name": "result::1.0 + -4",
+      "expression": "1.0 + -4",
+      "expected": {
+        "type": "Real",
+        "value": -3.0
+      }
+    },
+    {
+      "name": "result::1.0 + 1.0",
+      "expression": "1.0 + 1.0",
+      "expected": {
+        "type": "Real",
+        "value": 2.0
+      }
+    },
+    {
+      "name": "result::1.11 + 1.12",
+      "expression": "1.11 + 1.12",
+      "expected": {
+        "type": "Real",
+        "value": 2.23
       }
     },
     {
@@ -2353,6 +3913,46 @@
       }
     },
     {
+      "name": "result::1 * 1.0",
+      "expression": "1 * 1.0",
+      "expected": {
+        "type": "Real",
+        "value": 1.0
+      }
+    },
+    {
+      "name": "result::1 * -4.0",
+      "expression": "1 * -4.0",
+      "expected": {
+        "type": "Real",
+        "value": -4.0
+      }
+    },
+    {
+      "name": "result::1.0 * 1",
+      "expression": "1.0 * 1",
+      "expected": {
+        "type": "Real",
+        "value": 1.0
+      }
+    },
+    {
+      "name": "result::1.0 * -4",
+      "expression": "1.0 * -4",
+      "expected": {
+        "type": "Real",
+        "value": -4.0
+      }
+    },
+    {
+      "name": "result::1.0 * 1.0",
+      "expression": "1.0 * 1.0",
+      "expected": {
+        "type": "Real",
+        "value": 1.0
+      }
+    },
+    {
       "name": "result::1.toString()",
       "expression": "1.toString()",
       "expected": {
@@ -2409,11 +4009,19 @@
       }
     },
     {
-      "name": "result::-1",
+      "name": "result::-1#2",
       "expression": "-1",
       "expected": {
         "type": "Integer",
         "value": -1
+      }
+    },
+    {
+      "name": "result::-1.0#2",
+      "expression": "-1.0",
+      "expected": {
+        "type": "Real",
+        "value": -1.0
       }
     }
   ]

@@ -21,6 +21,68 @@ self.elements->forAll(e | e.value > 0)
       (integer_literal))))
 
 ================
+Typed Iterator Variable
+================
+
+self.elements->forAll(e: Integer | e > 0)
+
+---
+
+(source_file
+  (iterator_expression
+    (property_call
+      (self_expression)
+      (identifier))
+    (iterator_name)
+    (iterator_variables
+      (iterator_variable
+        (identifier)
+        (type_expression (path_name (identifier)))))
+    (binary_expression
+      (variable_expression (identifier))
+      (integer_literal))))
+
+================
+Collect
+================
+
+self.items->collect(i | i.name)
+
+---
+
+(source_file
+  (iterator_expression
+    (property_call
+      (self_expression)
+      (identifier))
+    (iterator_name)
+    (iterator_variables
+      (iterator_variable (identifier)))
+    (property_call
+      (variable_expression (identifier))
+      (identifier))))
+
+================
+Closure
+================
+
+self.items->closure(i | i + 1)
+
+---
+
+(source_file
+  (iterator_expression
+    (property_call
+      (self_expression)
+      (identifier))
+    (iterator_name)
+    (iterator_variables
+      (iterator_variable (identifier)))
+    (binary_expression
+      (variable_expression (identifier))
+      (integer_literal))))
+
+================
 IsUnique
 ================
 
@@ -62,3 +124,62 @@ self.items->iterate(i; acc = 0 | acc + i)
     (binary_expression
       (variable_expression (identifier))
       (variable_expression (identifier)))))
+
+================
+Typed Iterate Accumulator
+================
+
+self.items->iterate(i: Integer; acc: Integer = 0 | acc + i)
+
+---
+
+(source_file
+  (iterator_expression
+    (property_call
+      (self_expression)
+      (identifier))
+    (iterator_name)
+    (iterator_variables
+      (iterator_variable
+        (identifier)
+        (type_expression (path_name (identifier)))))
+    (iterate_accumulator
+      (identifier)
+      (type_expression (path_name (identifier)))
+      (integer_literal))
+    (binary_expression
+      (variable_expression (identifier))
+      (variable_expression (identifier)))))
+
+================
+Collection Operation
+================
+
+self.items->size()
+
+---
+
+(source_file
+  (collection_operation
+    (property_call
+      (self_expression)
+      (identifier))
+    (collection_operation_name)
+    (argument_list)))
+
+================
+Collection Operation With Args
+================
+
+self.items->at(2)
+
+---
+
+(source_file
+  (collection_operation
+    (property_call
+      (self_expression)
+      (identifier))
+    (collection_operation_name)
+    (argument_list
+      (integer_literal))))

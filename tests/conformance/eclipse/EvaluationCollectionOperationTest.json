@@ -400,6 +400,38 @@
         "type": "Expression",
         "expression": "Sequence{'TEST'}"
       }
+    },
+    {
+      "name": "result::Set{4, 4, 5.0, 'test'}->selectByKind(Real)->sum()",
+      "expression": "Set{4, 4, 5.0, 'test'}->selectByKind(Real)->sum()",
+      "expected": {
+        "type": "Real",
+        "value": 9.0
+      }
+    },
+    {
+      "name": "result::Set{4, 4, 5.0, 'test'}->selectByKind(UnlimitedNatural)->sum()",
+      "expression": "Set{4, 4, 5.0, 'test'}->selectByKind(UnlimitedNatural)->sum()",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
+    },
+    {
+      "name": "result::Set{4, 4, 5.0, 'test'}->selectByType(Real)->sum()",
+      "expression": "Set{4, 4, 5.0, 'test'}->selectByType(Real)->sum()",
+      "expected": {
+        "type": "Real",
+        "value": 5.0
+      }
+    },
+    {
+      "name": "result::Set{4, 4, 5.0, 'test'}->selectByType(UnlimitedNatural)->sum()",
+      "expression": "Set{4, 4, 5.0, 'test'}->selectByType(UnlimitedNatural)->sum()",
+      "expected": {
+        "type": "Integer",
+        "value": 4
+      }
     }
   ]
 }

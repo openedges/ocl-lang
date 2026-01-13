@@ -1,0 +1,230 @@
+{
+  "suite": "BooleanLogic",
+  "tests": [
+    {
+      "name": "false_and_invalid",
+      "expression": "false and invalid",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "true_and_invalid",
+      "expression": "true and invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "null_and_false",
+      "expression": "null and false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "null_and_true",
+      "expression": "null and true",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "true_or_invalid",
+      "expression": "true or invalid",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "false_or_invalid",
+      "expression": "false or invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "null_or_true",
+      "expression": "null or true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "null_or_false",
+      "expression": "null or false",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "false_implies_invalid",
+      "expression": "false implies invalid",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "true_implies_false",
+      "expression": "true implies false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "false_implies_true",
+      "expression": "false implies true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "true_implies_null",
+      "expression": "true implies null",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "null_implies_true",
+      "expression": "null implies true",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "null_implies_false",
+      "expression": "null implies false",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "xor_with_null",
+      "expression": "null xor true",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "xor_with_invalid",
+      "expression": "invalid xor false",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "xor_true_true",
+      "expression": "true xor true",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "xor_true_false",
+      "expression": "true xor false",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "xor_false_false",
+      "expression": "false xor false",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "not_true",
+      "expression": "not true",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "not_false",
+      "expression": "not false",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "not_null",
+      "expression": "not null",
+      "expected": {
+        "type": "Null"
+      }
+    },
+    {
+      "name": "not_invalid",
+      "expression": "not invalid",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "typed_null_and",
+      "expression": "let b : Boolean = null in b and true",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "typed_null_or",
+      "expression": "let b : Boolean = null in b or false",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "typed_null_not",
+      "expression": "let b : Boolean = null in not b",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "if_null_condition",
+      "expression": "if null then 1 else 2 endif",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "if_invalid_condition",
+      "expression": "if invalid then 1 else 2 endif",
+      "expected": {
+        "type": "Invalid"
+      }
+    },
+    {
+      "name": "if_true_short_circuit",
+      "expression": "if true then 1 else invalid endif",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "if_false_short_circuit",
+      "expression": "if false then invalid else 1 endif",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    }
+  ]
+}

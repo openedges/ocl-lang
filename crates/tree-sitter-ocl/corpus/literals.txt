@@ -57,3 +57,112 @@ Set{1, 2, 3}
       (collection_literal_part (integer_literal))
       (collection_literal_part (integer_literal))
       (collection_literal_part (integer_literal)))))
+
+================
+Empty Collection Literal
+================
+
+Set{}
+
+---
+
+(source_file
+  (collection_literal
+    (collection_kind)))
+
+================
+Collection Range
+================
+
+Sequence{1..3}
+
+---
+
+(source_file
+  (collection_literal
+    (collection_kind)
+    (collection_literal_parts
+      (collection_literal_part
+        (collection_range
+          (integer_literal)
+          (integer_literal))))))
+
+================
+Enum Literals
+================
+
+Color::Red
+
+---
+
+(source_file
+  (enum_literal
+    (path_name (identifier))
+    (identifier)))
+
+================
+Qualified Enum Literal
+================
+
+Colors::Primary::Red
+
+---
+
+(source_file
+  (enum_literal
+    (path_name
+      (identifier)
+      (identifier))
+    (identifier)))
+
+================
+Null Literal
+================
+
+null
+
+---
+
+(source_file
+  (null_literal))
+
+================
+Invalid Literal
+================
+
+invalid
+
+---
+
+(source_file
+  (invalid_literal))
+
+================
+Unlimited Natural Literal
+================
+
+*
+
+---
+
+(source_file
+  (unlimited_natural_literal))
+
+================
+Tuple Literal
+================
+
+Tuple{a = 1, b: String = 'x'}
+
+---
+
+(source_file
+  (tuple_literal
+    (tuple_literal_parts
+      (tuple_literal_part
+        (identifier)
+        (integer_literal))
+      (tuple_literal_part
+        (identifier)
+        (type_expression (path_name (identifier)))
+        (string_literal)))))

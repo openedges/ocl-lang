@@ -141,6 +141,7 @@ module.exports = grammar({
       $.invalid_literal,
       $.collection_literal,
       $.tuple_literal,
+      $.enum_literal,
     ),
 
     integer_literal: $ => /[0-9]+/,
@@ -207,6 +208,12 @@ module.exports = grammar({
       optional(seq(':', $.type_expression)),
       '=',
       field('value', $._expression)
+    ),
+
+    enum_literal: $ => seq(
+      field('type', $.path_name),
+      '::',
+      field('literal', $.identifier)
     ),
 
     // Self and variables

@@ -1,0 +1,75 @@
+{
+  "suite": "TypeOps",
+  "tests": [
+    {
+      "name": "is_undefined_false",
+      "expression": "1.oclIsUndefined()",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "is_undefined_true",
+      "expression": "null.oclIsUndefined()",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "is_undefined_invalid",
+      "expression": "invalid.oclIsUndefined()",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "is_invalid_true",
+      "expression": "invalid.oclIsInvalid()",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "is_invalid_null",
+      "expression": "null.oclIsInvalid()",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "is_invalid_false",
+      "expression": "1.oclIsInvalid()",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "is_kind_of_true",
+      "expression": "1.oclIsKindOf(Integer)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "is_kind_of_false",
+      "expression": "1.oclIsKindOf(String)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "is_type_of_true",
+      "expression": "1.oclIsTypeOf(Integer)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "is_type_of_false",
+      "expression": "1.oclIsTypeOf(Real)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "ocl_as_type_ok",
+      "expression": "1.oclAsType(Integer)",
+      "expected": { "type": "Integer", "value": 1 }
+    },
+    {
+      "name": "ocl_as_type_invalid",
+      "expression": "1.oclAsType(String)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "ocl_as_type_null",
+      "expression": "null.oclAsType(Integer)",
+      "expected": { "type": "Null" }
+    },
+    {
+      "name": "ocl_as_type_invalid_source",
+      "expression": "invalid.oclAsType(Integer)",
+      "expected": { "type": "Invalid" }
+    }
+  ]
+}

@@ -36,3 +36,232 @@ x >= 0
   (binary_expression
     (variable_expression (identifier))
     (integer_literal)))
+
+================
+Unary Not
+================
+
+not true
+
+---
+
+(source_file
+  (unary_expression
+    (boolean_literal)))
+
+================
+Unary Negation
+================
+
+-1
+
+---
+
+(source_file
+  (unary_expression
+    (integer_literal)))
+
+================
+Arithmetic Precedence
+================
+
+1 + 2 * 3
+
+---
+
+(source_file
+  (binary_expression
+    (integer_literal)
+    (binary_expression
+      (integer_literal)
+      (integer_literal))))
+
+================
+If Expression
+================
+
+if a then b else c endif
+
+---
+
+(source_file
+  (if_expression
+    (variable_expression (identifier))
+    (variable_expression (identifier))
+    (variable_expression (identifier))))
+
+================
+Let Expression
+================
+
+let x = 1 in x + 1
+
+---
+
+(source_file
+  (let_expression
+    (let_variable
+      (identifier)
+      (integer_literal))
+    (binary_expression
+      (variable_expression (identifier))
+      (integer_literal))))
+
+================
+Let Multiple
+================
+
+let x = 1, y = 2 in x + y
+
+---
+
+(source_file
+  (let_expression
+    (let_variable
+      (identifier)
+      (integer_literal))
+    (let_variable
+      (identifier)
+      (integer_literal))
+    (binary_expression
+      (variable_expression (identifier))
+      (variable_expression (identifier)))))
+
+================
+Let With Type
+================
+
+let x: Integer = 1 in x
+
+---
+
+(source_file
+  (let_expression
+    (let_variable
+      (identifier)
+      (type_expression (path_name (identifier)))
+      (integer_literal))
+    (variable_expression (identifier))))
+
+================
+Parenthesized
+================
+
+(1 + 2) * 3
+
+---
+
+(source_file
+  (binary_expression
+    (parenthesized_expression
+      (binary_expression
+        (integer_literal)
+        (integer_literal)))
+    (integer_literal)))
+
+================
+Type Operations
+================
+
+self.oclIsUndefined()
+
+---
+
+(source_file
+  (ocl_is_undefined
+    (self_expression)))
+
+================
+Type Cast
+================
+
+self.oclAsType(String)
+
+---
+
+(source_file
+  (ocl_as_type
+    (self_expression)
+    (type_expression (path_name (identifier)))))
+
+================
+Collection Type Cast
+================
+
+self.oclAsType(Set(Integer))
+
+---
+
+(source_file
+  (ocl_as_type
+    (self_expression)
+    (type_expression
+      (collection_type
+        (collection_kind)
+        (type_expression (path_name (identifier)))))))
+
+================
+Tuple Type Cast
+================
+
+self.oclAsType(Tuple(a: Integer, b: String))
+
+---
+
+(source_file
+  (ocl_as_type
+    (self_expression)
+    (type_expression
+      (tuple_type
+        (tuple_type_parts
+          (tuple_type_part
+            (identifier)
+            (type_expression (path_name (identifier))))
+          (tuple_type_part
+            (identifier)
+            (type_expression (path_name (identifier)))))))))
+
+================
+Property Access
+================
+
+self.age
+
+---
+
+(source_file
+  (property_call
+    (self_expression)
+    (identifier)))
+
+================
+Property Call
+================
+
+self.bump(1)
+
+---
+
+(source_file
+  (property_call
+    (self_expression)
+    (identifier)
+    (argument_list
+      (integer_literal))))
+
+================
+Arrow Property Call
+================
+
+self.items->customOp(1)
+
+---
+
+(source_file
+  (property_call
+    (property_call
+      (self_expression)
+      (identifier))
+    (identifier)
+    (argument_list
+      (integer_literal))))

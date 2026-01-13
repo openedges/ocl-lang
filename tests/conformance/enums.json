@@ -1,0 +1,55 @@
+{
+  "suite": "EnumLiterals",
+  "tests": [
+    {
+      "name": "enum_literal_value",
+      "expression": "Color::RED",
+      "expected": { "type": "EnumLiteral", "type_name": "Color", "literal": "RED" }
+    },
+    {
+      "name": "enum_literal_equality",
+      "expression": "Color::RED = Color::RED",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "enum_literal_inequality",
+      "expression": "Color::RED = Color::GREEN",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "enum_literal_to_string",
+      "expression": "Color::RED.toString()",
+      "expected": { "type": "String", "value": "RED" }
+    },
+    {
+      "name": "enum_literal_includes",
+      "expression": "Set{Color::RED, Color::GREEN}->includes(Color::RED)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "enum_literal_includes_all",
+      "expression": "Set{Color::RED, Color::GREEN}->includesAll(Set{Color::RED})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "enum_literal_sequence_at",
+      "expression": "Sequence{Color::RED}->at(1)",
+      "expected": { "type": "EnumLiteral", "type_name": "Color", "literal": "RED" }
+    },
+    {
+      "name": "enum_literal_is_kind_of",
+      "expression": "Color::RED.oclIsKindOf(Color)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "enum_literal_is_type_of",
+      "expression": "Color::RED.oclIsTypeOf(Color)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "enum_literal_as_type",
+      "expression": "Color::RED.oclAsType(Color)",
+      "expected": { "type": "EnumLiteral", "type_name": "Color", "literal": "RED" }
+    }
+  ]
+}

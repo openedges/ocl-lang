@@ -1,0 +1,190 @@
+{
+  "suite": "EdgeCases",
+  "tests": [
+    {
+      "name": "division_by_zero",
+      "expression": "1 / 0",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "int_div_by_zero",
+      "expression": "1 div 0",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "mod_by_zero",
+      "expression": "1 mod 0",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "add_null",
+      "expression": "1 + null",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "null_add",
+      "expression": "null + 1",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_null",
+      "expression": "1 - null",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "null_mul",
+      "expression": "null * 2",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "div_null",
+      "expression": "1 / null",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "int_div_null",
+      "expression": "null div 2",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "mod_null",
+      "expression": "null mod 2",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_add_null",
+      "expression": "null + 'a'",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "null_equals_null",
+      "expression": "null = null",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "null_not_equals_null",
+      "expression": "null <> null",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "null_equals_value",
+      "expression": "null = 1",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "invalid_equals_value",
+      "expression": "invalid = 1",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "invalid_not_equals_value",
+      "expression": "invalid <> 1",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "invalid_equals_invalid",
+      "expression": "invalid = invalid",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "integer_lt_true",
+      "expression": "1 < 2",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "integer_lt_false",
+      "expression": "2 < 1",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "integer_lte_equal",
+      "expression": "2 <= 2",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "integer_gte_true",
+      "expression": "2 >= 2",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "real_integer_lt",
+      "expression": "1 < 2.5",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "real_integer_gte",
+      "expression": "2.5 >= 2",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "string_lt",
+      "expression": "'a' < 'b'",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "string_gte",
+      "expression": "'b' >= 'b'",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "compare_null",
+      "expression": "null < 1",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "compare_invalid",
+      "expression": "invalid < 1",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "compare_unlimited_natural",
+      "expression": "* < 1",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "sequence_at_zero",
+      "expression": "Sequence{1, 2}->at(0)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "sub_sequence_invalid_range",
+      "expression": "Sequence{1, 2}->subSequence(2, 1)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_at_zero",
+      "expression": "'a'.at(0)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "string_substring_invalid_range",
+      "expression": "'ab'.substring(2, 1)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "set_includes_invalid",
+      "expression": "Set{1, 2}->includes(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "set_with_invalid_size",
+      "expression": "Set{1, invalid}->size()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "min_empty_set",
+      "expression": "Set{}->min()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "max_empty_set",
+      "expression": "Set{}->max()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "unlimited_natural_literal",
+      "expression": "*",
+      "expected": { "type": "UnlimitedNatural", "value": null }
+    }
+  ]
+}

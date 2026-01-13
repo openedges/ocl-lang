@@ -1,3 +1,4 @@
+use std::env;
 use std::fs;
 use std::path::PathBuf;
 
@@ -74,10 +75,17 @@ enum ExpectedValue {
     Integer { value: i64 },
     Real { value: f64 },
     String { value: String },
+    UnlimitedNatural { value: Option<u64> },
     Bag { value: Vec<serde_json::Value> },
     Set { value: Vec<serde_json::Value> },
     OrderedSet { value: Vec<serde_json::Value> },
     Sequence { value: Vec<serde_json::Value> },
+    Tuple { value: std::collections::HashMap<String, serde_json::Value> },
+    EnumLiteral {
+        #[serde(alias = "enum")]
+        type_name: String,
+        literal: String,
+    },
     Expression { expression: String },
     ContainsAll { expression: String },
     Null,
@@ -92,16 +100,33 @@ fn conformance_suites() {
 
     let root = conformance_root();
     if !root.exists() {
+        if env::var("CONFORMANCE_DIR").is_ok() {
+            panic!("conformance directory not found: {}", root.display());
+        }
         return;
     }
+
+    let suite_filter = env::var("CONFORMANCE_SUITE")
+        .ok()
+        .map(|value| value.trim().to_string())
+        .filter(|value| !value.is_empty())
+        .map(|value| value.to_lowercase());
 
     let ocl = Ocl::new(EmptyMetamodel);
     let ctx = EmptyContext;
 
     let entries = collect_json_files(&root);
+    let mut matched_suites = 0;
     for path in entries {
         let content = fs::read_to_string(&path).expect("failed to read conformance file");
         let suite: TestSuite = serde_json::from_str(&content).expect("invalid conformance json");
+
+        if let Some(filter) = &suite_filter {
+            if !suite.suite.to_lowercase().contains(filter) {
+                continue;
+            }
+        }
+        matched_suites += 1;
 
         for test in suite.tests {
             let result = ocl.evaluate(&test.expression, &ctx);
@@ -119,6 +144,9 @@ fn conformance_suites() {
                 ExpectedValue::String { value } => {
                     assert_value(&label, result, OclValue::String(value));
                 }
+                ExpectedValue::UnlimitedNatural { value } => {
+                    assert_value(&label, result, OclValue::UnlimitedNatural(value));
+                }
                 ExpectedValue::Bag { value } => {
                     assert_value(&label, result, OclValue::Bag(json_values(value)));
                 }
@@ -130,6 +158,16 @@ fn conformance_suites() {
                 }
                 ExpectedValue::Sequence { value } => {
                     assert_value(&label, result, OclValue::Sequence(json_values(value)));
+                }
+                ExpectedValue::Tuple { value } => {
+                    assert_value(&label, result, OclValue::Tuple(json_tuple(value)));
+                }
+                ExpectedValue::EnumLiteral { type_name, literal } => {
+                    assert_value(
+                        &label,
+                        result,
+                        OclValue::EnumLiteral { type_name, literal },
+                    );
                 }
                 ExpectedValue::Expression { expression } => {
                     let expected = ocl.evaluate(&expression, &ctx);
@@ -148,9 +186,20 @@ fn conformance_suites() {
             }
         }
     }
+
+    if let Some(filter) = suite_filter {
+        if matched_suites == 0 {
+            panic!("no conformance suites matched filter: {filter}");
+        }
+    }
 }
 
 fn conformance_root() -> PathBuf {
+    if let Ok(dir) = env::var("CONFORMANCE_DIR") {
+        if !dir.is_empty() {
+            return PathBuf::from(dir);
+        }
+    }
     let mut root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     root.push("../..");
     root.push("tests");
@@ -179,6 +228,15 @@ fn json_values(values: Vec<serde_json::Value>) -> Vec<OclValue> {
     values.into_iter().map(json_to_value).collect()
 }
 
+fn json_tuple(
+    values: std::collections::HashMap<String, serde_json::Value>,
+) -> std::collections::HashMap<String, OclValue> {
+    values
+        .into_iter()
+        .map(|(key, value)| (key, json_to_value(value)))
+        .collect()
+}
+
 fn json_to_value(value: serde_json::Value) -> OclValue {
     match value {
         serde_json::Value::Bool(v) => OclValue::Boolean(v),
@@ -193,6 +251,85 @@ fn json_to_value(value: serde_json::Value) -> OclValue {
         }
         serde_json::Value::String(v) => OclValue::String(v),
         serde_json::Value::Null => OclValue::Null,
+        serde_json::Value::Object(mut map) => {
+            if let Some(serde_json::Value::String(kind)) = map.remove("type") {
+                match kind.as_str() {
+                    "Boolean" => {
+                        if let Some(serde_json::Value::Bool(value)) = map.remove("value") {
+                            return OclValue::Boolean(value);
+                        }
+                    }
+                    "Integer" => {
+                        if let Some(serde_json::Value::Number(num)) = map.remove("value") {
+                            if let Some(value) = num.as_i64() {
+                                return OclValue::Integer(value);
+                            }
+                        }
+                    }
+                    "Real" => {
+                        if let Some(serde_json::Value::Number(num)) = map.remove("value") {
+                            if let Some(value) = num.as_f64() {
+                                return OclValue::Real(value);
+                            }
+                        }
+                    }
+                    "String" => {
+                        if let Some(serde_json::Value::String(value)) = map.remove("value") {
+                            return OclValue::String(value);
+                        }
+                    }
+                    "Null" => return OclValue::Null,
+                    "Invalid" => return OclValue::Invalid,
+                    "Bag" | "Set" | "OrderedSet" | "Sequence" => {
+                        if let Some(serde_json::Value::Array(values)) = map.remove("value") {
+                            let values = values.into_iter().map(json_to_value).collect();
+                            return match kind.as_str() {
+                                "Bag" => OclValue::Bag(values),
+                                "Set" => OclValue::Set(values),
+                                "OrderedSet" => OclValue::OrderedSet(values),
+                                "Sequence" => OclValue::Sequence(values),
+                                _ => OclValue::Invalid,
+                            };
+                        }
+                    }
+                    "Tuple" => {
+                        if let Some(serde_json::Value::Object(values)) = map.remove("value") {
+                            let values = values
+                                .into_iter()
+                                .map(|(key, value)| (key, json_to_value(value)))
+                                .collect();
+                            return OclValue::Tuple(values);
+                        }
+                    }
+                    "EnumLiteral" => {
+                        let type_name = match map
+                            .remove("type_name")
+                            .or_else(|| map.remove("enum"))
+                        {
+                            Some(serde_json::Value::String(value)) => Some(value),
+                            _ => None,
+                        };
+                        let literal = match map.remove("literal") {
+                            Some(serde_json::Value::String(value)) => Some(value),
+                            _ => None,
+                        };
+                        if let (Some(type_name), Some(literal)) = (type_name, literal) {
+                            return OclValue::EnumLiteral { type_name, literal };
+                        }
+                    }
+                    _ => {}
+                }
+                if kind == "UnlimitedNatural" {
+                    let value = match map.remove("value") {
+                        Some(serde_json::Value::Number(num)) => num.as_u64(),
+                        Some(serde_json::Value::Null) | None => None,
+                        _ => None,
+                    };
+                    return OclValue::UnlimitedNatural(value);
+                }
+            }
+            OclValue::Invalid
+        }
         _ => OclValue::Invalid,
     }
 }
@@ -248,20 +385,8 @@ fn assert_contains_all(
     if expected_kind != actual_kind {
         panic!("{label} expected {expected_kind} but got {actual_kind}");
     }
-    if expected_values.len() != actual_values.len() {
-        panic!(
-            "{label} expected {expected_kind} size {} but got {}",
-            expected_values.len(),
-            actual_values.len()
-        );
-    }
-    for expected_value in expected_values {
-        if !actual_values
-            .iter()
-            .any(|actual_value| compare_values(expected_value, actual_value))
-        {
-            panic!("{label} expected {expected_kind} to contain {:?}", expected_value);
-        }
+    if !compare_multiset(expected_values, actual_values) {
+        panic!("{label} expected {expected_kind} to match elements");
     }
 }
 

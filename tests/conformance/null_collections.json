@@ -1,0 +1,160 @@
+{
+  "suite": "NullCollections",
+  "tests": [
+    {
+      "name": "null_arrow_size",
+      "expression": "null->size()",
+      "expected": { "type": "Integer", "value": 0 }
+    },
+    {
+      "name": "null_arrow_select",
+      "expression": "null->select(x | x > 0)",
+      "expected": { "type": "Set", "value": [] }
+    },
+    {
+      "name": "null_arrow_for_all",
+      "expression": "null->forAll(x | x > 0)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "null_arrow_is_empty",
+      "expression": "null->isEmpty()",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "null_arrow_not_empty",
+      "expression": "null->notEmpty()",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "null_arrow_includes",
+      "expression": "null->includes(1)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "null_arrow_includes_null",
+      "expression": "null->includes(null)",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "null_arrow_excludes_null",
+      "expression": "null->excludes(null)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "null_arrow_includes_invalid",
+      "expression": "null->includes(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "null_arrow_excludes_invalid",
+      "expression": "null->excludes(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "null_arrow_includes_all_empty",
+      "expression": "null->includesAll(Set{})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "null_arrow_includes_all_nonempty",
+      "expression": "null->includesAll(Set{1})",
+      "expected": { "type": "Boolean", "value": false }
+    },
+    {
+      "name": "null_arrow_includes_all_invalid",
+      "expression": "null->includesAll(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "null_arrow_includes_all_invalid_element",
+      "expression": "null->includesAll(Sequence{invalid})",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "null_arrow_excludes_all_nonempty",
+      "expression": "null->excludesAll(Set{1})",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "null_arrow_excludes_all_invalid",
+      "expression": "null->excludesAll(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "null_arrow_excludes_all_invalid_element",
+      "expression": "null->excludesAll(Sequence{invalid})",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "null_arrow_union",
+      "expression": "null->union(Set{1})",
+      "expected": { "type": "Set", "value": [1] }
+    },
+    {
+      "name": "null_arrow_count",
+      "expression": "null->count(1)",
+      "expected": { "type": "Integer", "value": 0 }
+    },
+    {
+      "name": "null_arrow_count_invalid",
+      "expression": "null->count(invalid)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "null_arrow_collect",
+      "expression": "null->collect(x | x)",
+      "expected": { "type": "Bag", "value": [] }
+    },
+    {
+      "name": "null_arrow_collect_nested",
+      "expression": "null->collectNested(x | x)",
+      "expected": { "type": "Bag", "value": [] }
+    },
+    {
+      "name": "null_arrow_any",
+      "expression": "null->any(x | x)",
+      "expected": { "type": "Null" }
+    },
+    {
+      "name": "null_arrow_is_unique",
+      "expression": "null->isUnique(x | x)",
+      "expected": { "type": "Boolean", "value": true }
+    },
+    {
+      "name": "null_arrow_sorted_by",
+      "expression": "null->sortedBy(x | x)",
+      "expected": { "type": "Sequence", "value": [] }
+    },
+    {
+      "name": "typed_null_select_invalid",
+      "expression": "let s : Set(Integer) = null in s->select(x | x > 0)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "typed_null_for_all_invalid",
+      "expression": "let s : Set(Integer) = null in s->forAll(x | x > 0)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "typed_null_collect_invalid",
+      "expression": "let s : Set(Integer) = null in s->collect(x | x)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "typed_null_size_invalid",
+      "expression": "let s : Set(Integer) = null in s->size()",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "typed_null_includes_invalid",
+      "expression": "let s : Set(Integer) = null in s->includes(1)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "typed_null_string_size_invalid",
+      "expression": "let s : String = null in s.size()",
+      "expected": { "type": "Invalid" }
+    }
+  ]
+}

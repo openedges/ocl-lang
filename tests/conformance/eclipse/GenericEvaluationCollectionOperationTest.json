@@ -762,6 +762,1798 @@
       }
     },
     {
+      "name": "result::let s1 : Sequence(Integer) = null, s2 : Sequence(Integer) = null in s1 = s2",
+      "expression": "let s1 : Sequence(Integer) = null, s2 : Sequence(Integer) = null in s1 = s2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let b1 : Bag(Integer) = null, b2 : Bag(Integer) = null in b1 = b2",
+      "expression": "let b1 : Bag(Integer) = null, b2 : Bag(Integer) = null in b1 = b2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let s1 : Set(Integer) = null, s2 : Set(Integer) = null in s1 = s2",
+      "expression": "let s1 : Set(Integer) = null, s2 : Set(Integer) = null in s1 = s2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let o1 : OrderedSet(Integer) = null, o2 : OrderedSet(Integer) = null in o1 = o2",
+      "expression": "let o1 : OrderedSet(Integer) = null, o2 : OrderedSet(Integer) = null in o1 = o2",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test'} = Sequence{4, 5, 'test'}",
+      "expression": "Sequence{4, 5, 'test'} = Sequence{4, 5, 'test'}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test', 5} = Sequence{4, 5, 'test', 5}",
+      "expression": "Sequence{4, 5, 'test', 5} = Sequence{4, 5, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 5, 'test', 5} = OrderedSet{4, 5, 'test'}",
+      "expression": "OrderedSet{4, 5, 'test', 5} = OrderedSet{4, 5, 'test'}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{4, 5, 'test', 4} = Bag{4, 'test', 5, 4}",
+      "expression": "Bag{4, 5, 'test', 4} = Bag{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{4, 5, 'test', 4} = Set{4, 'test', 5, 4}",
+      "expression": "Set{4, 5, 'test', 4} = Set{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludes(3.0)",
+      "expression": "Sequence{3, 4.0, 'test'}->excludes(3.0)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludes(4)",
+      "expression": "Sequence{3, 4.0, 'test'}->excludes(4)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludes(3.0)",
+      "expression": "Bag{3, 4.0, 'test'}->excludes(3.0)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludes(4)",
+      "expression": "Bag{3, 4.0, 'test'}->excludes(4)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludes(3.0)",
+      "expression": "Set{3, 4.0, 'test'}->excludes(3.0)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludes(4)",
+      "expression": "Set{3, 4.0, 'test'}->excludes(4)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludes(3.0)",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludes(3.0)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludes(4)",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludes(4)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludesAll(Sequence{3.0, 4, 'TEST'})",
+      "expression": "Sequence{3, 4.0, 'test'}->excludesAll(Sequence{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludesAll(Bag{3.0, 4, 'TEST'})",
+      "expression": "Sequence{3, 4.0, 'test'}->excludesAll(Bag{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludesAll(Set{3.0, 4, 'TEST'})",
+      "expression": "Sequence{3, 4.0, 'test'}->excludesAll(Set{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludesAll(OrderedSet{3.0, 4, 'TEST'})",
+      "expression": "Sequence{3, 4.0, 'test'}->excludesAll(OrderedSet{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludesAll(Sequence{3.0, 4, 'TEST'})",
+      "expression": "Bag{3, 4.0, 'test'}->excludesAll(Sequence{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludesAll(Bag{3.0, 4, 'TEST'})",
+      "expression": "Bag{3, 4.0, 'test'}->excludesAll(Bag{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludesAll(Set{3.0, 4, 'TEST'})",
+      "expression": "Bag{3, 4.0, 'test'}->excludesAll(Set{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludesAll(OrderedSet{3.0, 4, 'TEST'})",
+      "expression": "Bag{3, 4.0, 'test'}->excludesAll(OrderedSet{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludesAll(Sequence{3.0, 4, 'TEST'})",
+      "expression": "Set{3, 4.0, 'test'}->excludesAll(Sequence{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludesAll(Bag{3.0, 4, 'TEST'})",
+      "expression": "Set{3, 4.0, 'test'}->excludesAll(Bag{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludesAll(Set{3.0, 4, 'TEST'})",
+      "expression": "Set{3, 4.0, 'test'}->excludesAll(Set{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludesAll(OrderedSet{3.0, 4, 'TEST'})",
+      "expression": "Set{3, 4.0, 'test'}->excludesAll(OrderedSet{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludesAll(Sequence{3.0, 4, 'TEST'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludesAll(Sequence{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludesAll(Bag{3.0, 4, 'TEST'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludesAll(Bag{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludesAll(Set{3.0, 4, 'TEST'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludesAll(Set{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludesAll(OrderedSet{3.0, 4, 'TEST'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludesAll(OrderedSet{3.0, 4, 'TEST'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4, 'test'}->excludesAll(OrderedSet{'TEST', null})",
+      "expression": "Sequence{3, 4, 'test'}->excludesAll(OrderedSet{'TEST', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4, 'test'}->excludesAll(Set{'TEST', null})",
+      "expression": "Bag{3, 4, 'test'}->excludesAll(Set{'TEST', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4, 'test'}->excludesAll(Bag{'TEST', null})",
+      "expression": "Set{3, 4, 'test'}->excludesAll(Bag{'TEST', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4, 'test'}->excludesAll(Sequence{'TEST', null})",
+      "expression": "OrderedSet{3, 4, 'test'}->excludesAll(Sequence{'TEST', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludes(null)",
+      "expression": "Sequence{3, 4.0, 'test'}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{}->excludes(null)",
+      "expression": "Sequence{}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludes(null)",
+      "expression": "Bag{3, 4.0, 'test'}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{}->excludes(null)",
+      "expression": "Bag{}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludes(null)",
+      "expression": "Set{3, 4.0, 'test'}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{}->excludes(null)",
+      "expression": "Set{}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludes(null)",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->excludes(null)",
+      "expression": "OrderedSet{}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includes(3)",
+      "expression": "Sequence{3, 4.0, 'test'}->includes(3)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includes('test')",
+      "expression": "Sequence{3, 4.0, 'test'}->includes('test')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includes(3)",
+      "expression": "Bag{3, 4.0, 'test'}->includes(3)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includes('test')",
+      "expression": "Bag{3, 4.0, 'test'}->includes('test')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includes(3)",
+      "expression": "Set{3, 4.0, 'test'}->includes(3)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includes('test')",
+      "expression": "Set{3, 4.0, 'test'}->includes('test')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includes(3)",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includes(3)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includes('test')",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includes('test')",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includesAll(Sequence{3, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->includesAll(Sequence{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includesAll(Bag{3, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->includesAll(Bag{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includesAll(Set{3, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->includesAll(Set{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includesAll(OrderedSet{3, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->includesAll(OrderedSet{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includesAll(Sequence{3, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->includesAll(Sequence{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includesAll(Bag{3, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->includesAll(Bag{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includesAll(Set{3, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->includesAll(Set{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includesAll(OrderedSet{3, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->includesAll(OrderedSet{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includesAll(Sequence{3, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->includesAll(Sequence{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includesAll(Bag{3, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->includesAll(Bag{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includesAll(Set{3, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->includesAll(Set{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includesAll(OrderedSet{3, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->includesAll(OrderedSet{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includesAll(Sequence{3, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includesAll(Sequence{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includesAll(Bag{3, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includesAll(Bag{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includesAll(Set{3, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includesAll(Set{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includesAll(OrderedSet{3, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includesAll(OrderedSet{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4, null, 'test'}->includesAll(OrderedSet{'test', null})",
+      "expression": "Sequence{3, 4, null, 'test'}->includesAll(OrderedSet{'test', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4, null, 'test'}->includesAll(Set{'test', null})",
+      "expression": "Bag{3, 4, null, 'test'}->includesAll(Set{'test', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4, null, 'test'}->includesAll(Bag{'test', null})",
+      "expression": "Set{3, 4, null, 'test'}->includesAll(Bag{'test', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4, null, 'test'}->includesAll(Sequence{'test', null})",
+      "expression": "OrderedSet{3, 4, null, 'test'}->includesAll(Sequence{'test', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, null, 'test'}->includes(null)",
+      "expression": "Sequence{3, 4.0, null, 'test'}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{null}->includes(null)",
+      "expression": "Sequence{null}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, null, 'test'}->includes(null)",
+      "expression": "Bag{3, 4.0, null, 'test'}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{null}->includes(null)",
+      "expression": "Bag{null}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, null, 'test'}->includes(null)",
+      "expression": "Set{3, 4.0, null, 'test'}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{null}->includes(null)",
+      "expression": "Set{null}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, null, 'test'}->includes(null)",
+      "expression": "OrderedSet{3, 4.0, null, 'test'}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{null}->includes(null)",
+      "expression": "OrderedSet{null}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{}->isEmpty()",
+      "expression": "Sequence{}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{}->isEmpty()",
+      "expression": "Bag{}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{}->isEmpty()",
+      "expression": "Set{}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->isEmpty()",
+      "expression": "OrderedSet{}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::null->isEmpty()",
+      "expression": "null->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 4, 'test'}->notEmpty()",
+      "expression": "Sequence{4, 4, 'test'}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{4, 4, 'test'}->notEmpty()",
+      "expression": "Bag{4, 4, 'test'}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{4, 4, 'test'}->notEmpty()",
+      "expression": "Set{4, 4, 'test'}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 4, 'test'}->notEmpty()",
+      "expression": "OrderedSet{4, 4, 'test'}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::'test'->notEmpty()",
+      "expression": "'test'->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{null}->notEmpty()",
+      "expression": "Sequence{null}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{null}->notEmpty()",
+      "expression": "Bag{null}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{null}->notEmpty()",
+      "expression": "Set{null}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{null}->notEmpty()",
+      "expression": "OrderedSet{null}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let s : Sequence(Integer) = null in s <> Sequence{5}",
+      "expression": "let s : Sequence(Integer) = null in s <> Sequence{5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let b : Bag(Integer) = null in Bag{5} <> b",
+      "expression": "let b : Bag(Integer) = null in Bag{5} <> b",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let s : Set(Integer) = null in s <> Set{5}",
+      "expression": "let s : Set(Integer) = null in s <> Set{5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let o : OrderedSet(Integer) = null in OrderedSet{5} <> o",
+      "expression": "let o : OrderedSet(Integer) = null in OrderedSet{5} <> o",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test'} <> OrderedSet{4, 5, 'test', 5}",
+      "expression": "Sequence{4, 5, 'test'} <> OrderedSet{4, 5, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 5, 'test', 5} <> Sequence{4, 5, 'test'}",
+      "expression": "OrderedSet{4, 5, 'test', 5} <> Sequence{4, 5, 'test'}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test'} <> Sequence{4, 'test', 5}",
+      "expression": "Sequence{4, 5, 'test'} <> Sequence{4, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test', 5} <> Sequence{5, 4, 'test', 5}",
+      "expression": "Sequence{4, 5, 'test', 5} <> Sequence{5, 4, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test'} <> OrderedSet{5, 4, 'test', 5}",
+      "expression": "Sequence{4, 5, 'test'} <> OrderedSet{5, 4, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 5, 'test', 5} <> Sequence{5, 4, 'test'}",
+      "expression": "OrderedSet{4, 5, 'test', 5} <> Sequence{5, 4, 'test'}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test', 5} <> Sequence{4, 5, 'test'}",
+      "expression": "Sequence{4, 5, 'test', 5} <> Sequence{4, 5, 'test'}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test', 5} <> OrderedSet{4, 5, 'test', 5}",
+      "expression": "Sequence{4, 5, 'test', 5} <> OrderedSet{4, 5, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 5, 'test', 5} <> Sequence{4, 5, 'test', 5}",
+      "expression": "OrderedSet{4, 5, 'test', 5} <> Sequence{4, 5, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test'} <> Set{4, 'test', 5, 4}",
+      "expression": "Sequence{4, 5, 'test'} <> Set{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test', 4} <> Bag{4, 'test', 5, 4}",
+      "expression": "Sequence{4, 5, 'test', 4} <> Bag{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 5, 'test', 4} <> Set{4, 'test', 5, 4}",
+      "expression": "OrderedSet{4, 5, 'test', 4} <> Set{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 5, 'test', 4} <> Bag{4, 'test', 5}",
+      "expression": "OrderedSet{4, 5, 'test', 4} <> Bag{4, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test', 4} <> Set{4, 'test', 5, 4}",
+      "expression": "Sequence{4, 5, 'test', 4} <> Set{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test'} <> Bag{4, 'test', 5, 4}",
+      "expression": "Sequence{4, 5, 'test'} <> Bag{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 5, 'test', 4} <> Bag{4, 'test', 5, 4}",
+      "expression": "OrderedSet{4, 5, 'test', 4} <> Bag{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{4, 5, 'test'} <> Set{4, 'test', 5, 4}",
+      "expression": "Bag{4, 5, 'test'} <> Set{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{4, 5, 'test', 4} <> Bag{4, 'test', 5}",
+      "expression": "Set{4, 5, 'test', 4} <> Bag{4, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{4, 5, 'test', 4} <> Set{4, 'test', 5, 4}",
+      "expression": "Bag{4, 5, 'test', 4} <> Set{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Bag{4, 5, 'test'} <> Bag{4, 'test', 5, 4}",
+      "expression": "Bag{4, 5, 'test'} <> Bag{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::Set{4, 5, 'test', 4} <> Bag{4, 'test', 5, 4}",
+      "expression": "Set{4, 5, 'test', 4} <> Bag{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": true
+      }
+    },
+    {
+      "name": "result::let s : Sequence(Integer) = null in s = Sequence{5}",
+      "expression": "let s : Sequence(Integer) = null in s = Sequence{5}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let b : Bag(Integer) = null in Bag{5} = b",
+      "expression": "let b : Bag(Integer) = null in Bag{5} = b",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let s : Set(Integer) = null in s = Set{5}",
+      "expression": "let s : Set(Integer) = null in s = Set{5}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let o : OrderedSet(Integer) = null in OrderedSet{5} = o",
+      "expression": "let o : OrderedSet(Integer) = null in OrderedSet{5} = o",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 5, 6} = OrderedSet{6, 4, 5}",
+      "expression": "OrderedSet{4, 5, 6} = OrderedSet{6, 4, 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test'} = Sequence{4, 'test', 5}",
+      "expression": "Sequence{4, 5, 'test'} = Sequence{4, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test', 5} = Sequence{5, 4, 'test', 5}",
+      "expression": "Sequence{4, 5, 'test', 5} = Sequence{5, 4, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test', 5} = Sequence{4, 5, 'test'}",
+      "expression": "Sequence{4, 5, 'test', 5} = Sequence{4, 5, 'test'}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{4, 5, 'test'} = Bag{4, 'test', 5, 4}",
+      "expression": "Bag{4, 5, 'test'} = Bag{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludes(3)",
+      "expression": "Sequence{3, 4.0, 'test'}->excludes(3)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludes('test')",
+      "expression": "Sequence{3, 4.0, 'test'}->excludes('test')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludes(3)",
+      "expression": "Bag{3, 4.0, 'test'}->excludes(3)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludes('test')",
+      "expression": "Bag{3, 4.0, 'test'}->excludes('test')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludes(3)",
+      "expression": "Set{3, 4.0, 'test'}->excludes(3)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludes('test')",
+      "expression": "Set{3, 4.0, 'test'}->excludes('test')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludes(3)",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludes(3)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludes('test')",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludes('test')",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludesAll(Sequence{3, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->excludesAll(Sequence{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludesAll(Bag{3, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->excludesAll(Bag{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludesAll(Set{3, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->excludesAll(Set{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->excludesAll(OrderedSet{3, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->excludesAll(OrderedSet{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludesAll(Sequence{3, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->excludesAll(Sequence{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludesAll(Bag{3, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->excludesAll(Bag{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludesAll(Set{3, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->excludesAll(Set{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->excludesAll(OrderedSet{3, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->excludesAll(OrderedSet{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludesAll(Sequence{3, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->excludesAll(Sequence{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludesAll(Bag{3, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->excludesAll(Bag{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludesAll(Set{3, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->excludesAll(Set{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->excludesAll(OrderedSet{3, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->excludesAll(OrderedSet{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludesAll(Sequence{3, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludesAll(Sequence{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludesAll(Bag{3, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludesAll(Bag{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludesAll(Set{3, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludesAll(Set{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->excludesAll(OrderedSet{3, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->excludesAll(OrderedSet{3, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4, null, 'test'}->excludesAll(OrderedSet{'TEST', null})",
+      "expression": "Sequence{3, 4, null, 'test'}->excludesAll(OrderedSet{'TEST', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4, null, 'test'}->excludesAll(Set{'TEST', null})",
+      "expression": "Bag{3, 4, null, 'test'}->excludesAll(Set{'TEST', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4, null, 'test'}->excludesAll(Bag{'TEST', null})",
+      "expression": "Set{3, 4, null, 'test'}->excludesAll(Bag{'TEST', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4, null, 'test'}->excludesAll(Sequence{'TEST', null})",
+      "expression": "OrderedSet{3, 4, null, 'test'}->excludesAll(Sequence{'TEST', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, null, 'test'}->excludes(null)",
+      "expression": "Sequence{3, 4.0, null, 'test'}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{null}->excludes(null)",
+      "expression": "Sequence{null}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, null, 'test'}->excludes(null)",
+      "expression": "Bag{3, 4.0, null, 'test'}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{null}->excludes(null)",
+      "expression": "Bag{null}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, null, 'test'}->excludes(null)",
+      "expression": "Set{3, 4.0, null, 'test'}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{null}->excludes(null)",
+      "expression": "Set{null}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, null, 'test'}->excludes(null)",
+      "expression": "OrderedSet{3, 4.0, null, 'test'}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{null}->excludes(null)",
+      "expression": "OrderedSet{null}->excludes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includes(3.0)",
+      "expression": "Sequence{3, 4.0, 'test'}->includes(3.0)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includes(4)",
+      "expression": "Sequence{3, 4.0, 'test'}->includes(4)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includes(3.0)",
+      "expression": "Bag{3, 4.0, 'test'}->includes(3.0)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includes(4)",
+      "expression": "Bag{3, 4.0, 'test'}->includes(4)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includes(3.0)",
+      "expression": "Set{3, 4.0, 'test'}->includes(3.0)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includes(4)",
+      "expression": "Set{3, 4.0, 'test'}->includes(4)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includes(3.0)",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includes(3.0)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includes(4)",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includes(4)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includesAll(Sequence{3, 4, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->includesAll(Sequence{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includesAll(Bag{3, 4, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->includesAll(Bag{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includesAll(Set{3, 4, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->includesAll(Set{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includesAll(OrderedSet{3, 4, 'test'})",
+      "expression": "Sequence{3, 4.0, 'test'}->includesAll(OrderedSet{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includesAll(Sequence{3, 4, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->includesAll(Sequence{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includesAll(Bag{3, 4, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->includesAll(Bag{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includesAll(Set{3, 4, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->includesAll(Set{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includesAll(OrderedSet{3, 4, 'test'})",
+      "expression": "Bag{3, 4.0, 'test'}->includesAll(OrderedSet{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includesAll(Sequence{3, 4, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->includesAll(Sequence{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includesAll(Bag{3, 4, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->includesAll(Bag{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includesAll(Set{3, 4, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->includesAll(Set{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includesAll(OrderedSet{3, 4, 'test'})",
+      "expression": "Set{3, 4.0, 'test'}->includesAll(OrderedSet{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includesAll(Sequence{3, 4, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includesAll(Sequence{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includesAll(Bag{3, 4, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includesAll(Bag{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includesAll(Set{3, 4, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includesAll(Set{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includesAll(OrderedSet{3, 4, 'test'})",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includesAll(OrderedSet{3, 4, 'test'})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4, 'test'}->includesAll(OrderedSet{'test', null})",
+      "expression": "Sequence{3, 4, 'test'}->includesAll(OrderedSet{'test', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4, 'test'}->includesAll(Set{'test', null})",
+      "expression": "Bag{3, 4, 'test'}->includesAll(Set{'test', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4, 'test'}->includesAll(Bag{'test', null})",
+      "expression": "Set{3, 4, 'test'}->includesAll(Bag{'test', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4, 'test'}->includesAll(Sequence{'test', null})",
+      "expression": "OrderedSet{3, 4, 'test'}->includesAll(Sequence{'test', null})",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{3, 4.0, 'test'}->includes(null)",
+      "expression": "Sequence{3, 4.0, 'test'}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{}->includes(null)",
+      "expression": "Sequence{}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{3, 4.0, 'test'}->includes(null)",
+      "expression": "Bag{3, 4.0, 'test'}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{}->includes(null)",
+      "expression": "Bag{}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{3, 4.0, 'test'}->includes(null)",
+      "expression": "Set{3, 4.0, 'test'}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{}->includes(null)",
+      "expression": "Set{}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{3, 4.0, 'test'}->includes(null)",
+      "expression": "OrderedSet{3, 4.0, 'test'}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->includes(null)",
+      "expression": "OrderedSet{}->includes(null)",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{4, 4, 'test'}->isEmpty()",
+      "expression": "Sequence{4, 4, 'test'}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{4, 4, 'test'}->isEmpty()",
+      "expression": "Bag{4, 4, 'test'}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{4, 4, 'test'}->isEmpty()",
+      "expression": "Set{4, 4, 'test'}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 4, 'test'}->isEmpty()",
+      "expression": "OrderedSet{4, 4, 'test'}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::'test'->isEmpty()",
+      "expression": "'test'->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{null}->isEmpty()",
+      "expression": "Sequence{null}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{null}->isEmpty()",
+      "expression": "Bag{null}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{null}->isEmpty()",
+      "expression": "Set{null}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{null}->isEmpty()",
+      "expression": "OrderedSet{null}->isEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{}->notEmpty()",
+      "expression": "Sequence{}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{}->notEmpty()",
+      "expression": "Bag{}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{}->notEmpty()",
+      "expression": "Set{}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{}->notEmpty()",
+      "expression": "OrderedSet{}->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::null->notEmpty()",
+      "expression": "null->notEmpty()",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let s1 : Sequence(Integer) = null, s2 : Sequence(Integer) = null in s1 <> s2",
+      "expression": "let s1 : Sequence(Integer) = null, s2 : Sequence(Integer) = null in s1 <> s2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let b1 : Bag(Integer) = null, b2 : Bag(Integer) = null in b1 <> b2",
+      "expression": "let b1 : Bag(Integer) = null, b2 : Bag(Integer) = null in b1 <> b2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let s1 : Set(Integer) = null, s2 : Set(Integer) = null in s1 <> s2",
+      "expression": "let s1 : Set(Integer) = null, s2 : Set(Integer) = null in s1 <> s2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::let o1 : OrderedSet(Integer) = null, o2 : OrderedSet(Integer) = null in o1 <> o2",
+      "expression": "let o1 : OrderedSet(Integer) = null, o2 : OrderedSet(Integer) = null in o1 <> o2",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test'} <> Sequence{4, 5, 'test'}",
+      "expression": "Sequence{4, 5, 'test'} <> Sequence{4, 5, 'test'}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Sequence{4, 5, 'test', 5} <> Sequence{4, 5, 'test', 5}",
+      "expression": "Sequence{4, 5, 'test', 5} <> Sequence{4, 5, 'test', 5}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::OrderedSet{4, 5, 'test', 5} <> OrderedSet{4, 5, 'test'}",
+      "expression": "OrderedSet{4, 5, 'test', 5} <> OrderedSet{4, 5, 'test'}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Bag{4, 5, 'test', 4} <> Bag{4, 'test', 5, 4}",
+      "expression": "Bag{4, 5, 'test', 4} <> Bag{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
+      "name": "result::Set{4, 5, 'test', 4} <> Set{4, 'test', 5, 4}",
+      "expression": "Set{4, 5, 'test', 4} <> Set{4, 'test', 5, 4}",
+      "expected": {
+        "type": "Boolean",
+        "value": false
+      }
+    },
+    {
       "name": "invalid::let s : Sequence(String) = invalid in s->append('a')",
       "expression": "let s : Sequence(String) = invalid in s->append('a')",
       "expected": {
@@ -3947,6 +5739,62 @@
       }
     },
     {
+      "name": "result::Sequence{1, 2}->max()",
+      "expression": "Sequence{1, 2}->max()",
+      "expected": {
+        "type": "Integer",
+        "value": 2
+      }
+    },
+    {
+      "name": "result::Set{5, 4.0, 3.0, 2, 1}->max()",
+      "expression": "Set{5, 4.0, 3.0, 2, 1}->max()",
+      "expected": {
+        "type": "Real",
+        "value": 5.0
+      }
+    },
+    {
+      "name": "result::Bag{1}->max()",
+      "expression": "Bag{1}->max()",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::Bag{1}->max()#2",
+      "expression": "Bag{1}->max()",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::Sequence{1, 2}->min()",
+      "expression": "Sequence{1, 2}->min()",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
+      "name": "result::Set{5, 4.0, 3.0, 2, 1}->min()",
+      "expression": "Set{5, 4.0, 3.0, 2, 1}->min()",
+      "expected": {
+        "type": "Real",
+        "value": 1.0
+      }
+    },
+    {
+      "name": "result::Bag{1}->min()",
+      "expression": "Bag{1}->min()",
+      "expected": {
+        "type": "Integer",
+        "value": 1
+      }
+    },
+    {
       "name": "result::Sequence{3, 4}->product(OrderedSet{})",
       "expression": "Sequence{3, 4}->product(OrderedSet{})",
       "expected": {
@@ -4123,11 +5971,35 @@
       }
     },
     {
+      "name": "result::let b : Bag(Real) = Bag{} in b->sum()",
+      "expression": "let b : Bag(Real) = Bag{} in b->sum()",
+      "expected": {
+        "type": "Real",
+        "value": 0.0
+      }
+    },
+    {
+      "name": "result::let s : Set(Real) = Set{} in s->sum()",
+      "expression": "let s : Set(Real) = Set{} in s->sum()",
+      "expected": {
+        "type": "Real",
+        "value": 0.0
+      }
+    },
+    {
       "name": "result::let o : OrderedSet(Integer) = OrderedSet{} in o->sum()",
       "expression": "let o : OrderedSet(Integer) = OrderedSet{} in o->sum()",
       "expected": {
         "type": "Integer",
         "value": 0
+      }
+    },
+    {
+      "name": "result::Sequence{4.0, 4.0, 5.0}->sum()",
+      "expression": "Sequence{4.0, 4.0, 5.0}->sum()",
+      "expected": {
+        "type": "Real",
+        "value": 13.0
       }
     },
     {
@@ -4141,6 +6013,14 @@
     {
       "name": "result::Set{4, 4, 5.0}->sum()",
       "expression": "Set{4, 4, 5.0}->sum()",
+      "expected": {
+        "type": "Real",
+        "value": 9.0
+      }
+    },
+    {
+      "name": "result::OrderedSet{4.0, 4.0, 5.0}->sum()",
+      "expression": "OrderedSet{4.0, 4.0, 5.0}->sum()",
       "expected": {
         "type": "Real",
         "value": 9.0

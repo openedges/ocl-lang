@@ -1,0 +1,50 @@
+{
+  "suite": "TypeSelect",
+  "tests": [
+    {
+      "name": "select_by_kind_integer",
+      "expression": "Sequence{1, 'a', 2}->selectByKind(Integer)",
+      "expected": { "type": "Sequence", "value": [1, 2] }
+    },
+    {
+      "name": "select_by_kind_skips_null",
+      "expression": "Sequence{1, null, 2}->selectByKind(Integer)",
+      "expected": { "type": "Sequence", "value": [1, 2] }
+    },
+    {
+      "name": "select_by_type_integer",
+      "expression": "Sequence{1, 'a', 2}->selectByType(Integer)",
+      "expected": { "type": "Sequence", "value": [1, 2] }
+    },
+    {
+      "name": "select_by_type_skips_null",
+      "expression": "Sequence{1, null, 2}->selectByType(Integer)",
+      "expected": { "type": "Sequence", "value": [1, 2] }
+    },
+    {
+      "name": "select_by_kind_real",
+      "expression": "Sequence{1, 2.0}->selectByKind(Real)",
+      "expected": { "type": "Sequence", "value": [1, 2.0] }
+    },
+    {
+      "name": "select_by_type_real",
+      "expression": "Sequence{1, 2.0}->selectByType(Real)",
+      "expected": { "type": "Sequence", "value": [2.0] }
+    },
+    {
+      "name": "select_by_kind_string",
+      "expression": "Sequence{'a', 1, 'b'}->selectByKind(String)",
+      "expected": { "type": "Sequence", "value": ["a", "b"] }
+    },
+    {
+      "name": "select_by_kind_invalid",
+      "expression": "Sequence{1, invalid}->selectByKind(Integer)",
+      "expected": { "type": "Invalid" }
+    },
+    {
+      "name": "select_by_type_invalid",
+      "expression": "Sequence{1, invalid}->selectByType(Integer)",
+      "expected": { "type": "Invalid" }
+    }
+  ]
+}
