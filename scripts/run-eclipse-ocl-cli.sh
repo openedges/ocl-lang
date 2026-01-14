@@ -9,6 +9,7 @@ JAVA_OPTS="${JAVA_OPTS:-}"
 QUERY=""
 ARGS=()
 CLASSPATH="${ECLIPSE_OCL_CLASSPATH:-}"
+DEFAULT_ECLIPSE_HOME="${ROOT_DIR}/tools/Eclipse.app/Contents/Eclipse"
 
 usage() {
   echo "Usage: $0 [--plugins PATH] [--query EXPR] [--] [standalone args...]" >&2
@@ -45,6 +46,9 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "${PLUGINS_DIR}" ]]; then
+  if [[ -z "${ECLIPSE_HOME:-}" && -d "${DEFAULT_ECLIPSE_HOME}/plugins" ]]; then
+    ECLIPSE_HOME="${DEFAULT_ECLIPSE_HOME}"
+  fi
   if [[ -n "${ECLIPSE_HOME:-}" ]]; then
     PLUGINS_DIR="${ECLIPSE_HOME}/plugins"
   elif [[ -n "${ECLIPSE_OCL_HOME:-}" ]]; then

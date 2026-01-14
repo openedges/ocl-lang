@@ -19,16 +19,16 @@ Format:
 
 ## Eclipse comparison
 
-`./scripts/benchmark-compare.sh` compares Rust vs Eclipse OCL using either the CLI jar
-or an Eclipse `plugins/` directory (standalone application).
+`./scripts/benchmark-compare.sh` compares Rust vs Eclipse OCL using an Eclipse
+`plugins/` directory (standalone application).
+When `tools/Eclipse.app/Contents/Eclipse` exists, the scripts default to it.
 
 Inputs and knobs:
 
-- `ECLIPSE_OCL_JAR`: path to the Eclipse OCL CLI jar.
-- `ECLIPSE_OCL_MODE`: `auto` (default), `jar`, or `plugins`.
 - `ECLIPSE_OCL_PLUGINS`: path to the Eclipse `plugins/` directory (plugin mode).
 - `ECLIPSE_OCL_CLASSPATH`: precomputed classpath for plugin mode (use `./scripts/eclipse-ocl-classpath.sh`).
 - `ECLIPSE_HOME`: Eclipse install root used to derive `ECLIPSE_OCL_PLUGINS`.
+- `ECLIPSE_OCL_HOME`: alternate Eclipse install root for `ECLIPSE_OCL_PLUGINS`.
 - `ECLIPSE_OCL_OUTPUT`: output file for plugin mode (defaults to `target/eclipse-ocl-output.txt`).
 - `OCL_EVAL_BIN`: optional prebuilt `ocl_eval` path (defaults to `target/release/ocl_eval`).
 - `EXPRESSIONS_FILE`: override the expression list (defaults to `benchmarks/expressions.txt`).
@@ -57,8 +57,6 @@ Command-line equivalents:
 - `--perf-tolerance N`
 - `--sleep-between SEC`
 - `--sleep-between-expr SEC`
-- `--eclipse-jar PATH`
-- `--eclipse-mode MODE`
 - `--plugins PATH`
 - `--eclipse-output PATH`
 - `--ocl-eval-bin PATH`

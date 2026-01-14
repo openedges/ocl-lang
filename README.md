@@ -180,14 +180,13 @@ Example sources live under `crates/ocl/examples`.
 - Script reference: `scripts/README.md`.
 - Crate docs: `crates/ocl/README.md` and `crates/tree-sitter-ocl/README.md`.
 - Import Eclipse OCL JSON fixtures with `./scripts/import-eclipse-tests.sh` (requires `python3`, add `--source`/`--output`/`--clean` as needed).
-- Bootstrap Eclipse OCL sources with `./scripts/setup-eclipse-ocl.sh` (use `--import`, `--build`, or `--all`; override repos with `ECLIPSE_OCL_TESTS_REPO`/`ECLIPSE_OCL_CLI_REPO`).
+- Bootstrap Eclipse OCL sources with `./scripts/setup-eclipse-ocl.sh` (use `--import` or `--all`; override repo with `ECLIPSE_OCL_TESTS_REPO`).
 - Install Eclipse OCL plugins into an Eclipse app: `./scripts/install-eclipse-ocl-plugins.sh` (defaults to `tools/Eclipse.app`, override with `ECLIPSE_APP`/`ECLIPSE_HOME`/`ECLIPSE_BIN`).
 - Optional env helper: `source ./scripts/eclipse-ocl-env.sh`.
 - CLI eval helper: `cargo run -p ocl-lang --bin ocl_eval -- "1 + 2"` (or `--file path/to/expr.ocl`).
-- Build Eclipse OCL CLI: `./scripts/build-eclipse-ocl-cli.sh` (requires Maven; outputs `tools/eclipse-ocl-cli/target/eclipse-ocl-cli.jar`, set `MAVEN_OFFLINE=1` to avoid network, `ECLIPSE_OCL_CLI_DIR` to override the checkout, `MVN_FLAGS` for extra flags).
-- Eclipse OCL CLI eval: `java -jar tools/eclipse-ocl-cli/target/eclipse-ocl-cli.jar eval --iterations 5 "1 + 2"`.
-- Standalone CLI via Eclipse plugins: `./scripts/run-eclipse-ocl-cli.sh --plugins /path/to/eclipse/plugins --query "1 + 2"` (optionally set `ECLIPSE_OCL_CLASSPATH` via `./scripts/eclipse-ocl-classpath.sh`).
-- Benchmark comparison script: `./scripts/benchmark-compare.sh` (requires Java; uses the default Eclipse OCL CLI jar above or set `ECLIPSE_OCL_JAR`, or set `ECLIPSE_OCL_MODE=plugins` with `ECLIPSE_OCL_PLUGINS`/`ECLIPSE_HOME`; ensure `tools/eclipse-ocl-cli` is available if building; supports env overrides like `OCL_EVAL_BIN`, `EXPRESSIONS_FILE`, `ITERATIONS`, `WARMUP`, `PERF_TOLERANCE`, `REPEATS`, `SLEEP_BETWEEN`, `SLEEP_BETWEEN_EXPR`, `EXPR_FILTER`, `EXPR_LIMIT`, `TIME_BIN` (auto-detected), `ECLIPSE_OCL_MODE`, `ECLIPSE_OCL_PLUGINS`, `ECLIPSE_OCL_CLASSPATH`, `ECLIPSE_OCL_OUTPUT`, `JAVA_BIN`, `JAVA_OPTS`, and matching CLI flags; use `--list` to print the selected expressions; run with `--help` for the full list).
+- Standalone app via Eclipse plugins: `./scripts/run-eclipse-ocl-cli.sh --plugins /path/to/eclipse/plugins --query "1 + 2"` (optionally set `ECLIPSE_OCL_CLASSPATH` via `./scripts/eclipse-ocl-classpath.sh`).
+- Benchmark comparison script: `./scripts/benchmark-compare.sh` (requires Java and an Eclipse plugins directory; supports env overrides like `OCL_EVAL_BIN`, `EXPRESSIONS_FILE`, `ITERATIONS`, `WARMUP`, `PERF_TOLERANCE`, `REPEATS`, `SLEEP_BETWEEN`, `SLEEP_BETWEEN_EXPR`, `EXPR_FILTER`, `EXPR_LIMIT`, `TIME_BIN` (auto-detected), `ECLIPSE_OCL_PLUGINS`, `ECLIPSE_OCL_CLASSPATH`, `ECLIPSE_OCL_OUTPUT`, `ECLIPSE_HOME`, `ECLIPSE_OCL_HOME`, `JAVA_BIN`, `JAVA_OPTS`, and matching CLI flags; use `--list` to print the selected expressions; run with `--help` for the full list).
+- Both helpers default to `tools/Eclipse.app/Contents/Eclipse` when present, so `ECLIPSE_HOME` is optional.
 
 ## Release
 

@@ -3,9 +3,6 @@ set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 EXPRESSIONS_FILE=${EXPRESSIONS_FILE:-"${ROOT_DIR}/benchmarks/expressions.txt"}
-DEFAULT_ECLIPSE_OCL_JAR="${ROOT_DIR}/tools/eclipse-ocl-cli/target/eclipse-ocl-cli.jar"
-ECLIPSE_OCL_JAR=${ECLIPSE_OCL_JAR:-${DEFAULT_ECLIPSE_OCL_JAR}}
-ECLIPSE_OCL_MODE=${ECLIPSE_OCL_MODE:-auto}
 ECLIPSE_OCL_PLUGINS=${ECLIPSE_OCL_PLUGINS:-}
 ECLIPSE_OCL_CLASSPATH=${ECLIPSE_OCL_CLASSPATH:-}
 ECLIPSE_OCL_OUTPUT=${ECLIPSE_OCL_OUTPUT:-}
@@ -23,16 +20,19 @@ EXPR_LIMIT=${EXPR_LIMIT:-0}
 TIME_BIN=${TIME_BIN:-}
 LIST_ONLY=0
 
+DEFAULT_ECLIPSE_HOME="${ROOT_DIR}/tools/Eclipse.app/Contents/Eclipse"
+if [[ -z "${ECLIPSE_HOME:-}" && -d "${DEFAULT_ECLIPSE_HOME}/plugins" ]]; then
+  ECLIPSE_HOME="${DEFAULT_ECLIPSE_HOME}"
+fi
+
 usage() {
   echo "Usage: $0 [--expressions PATH] [--expr-filter STR] [--expr-limit N] [--list]" >&2
   echo "         [--iterations N] [--warmup N] [--repeats N] [--perf-tolerance N]" >&2
-  echo "         [--sleep-between SEC] [--sleep-between-expr SEC] [--eclipse-jar PATH]" >&2
-  echo "         [--eclipse-mode MODE] [--plugins PATH] [--eclipse-output PATH]" >&2
-  echo "         (MODE: auto|jar|plugins)" >&2
+  echo "         [--sleep-between SEC] [--sleep-between-expr SEC] [--plugins PATH] [--eclipse-output PATH]" >&2
   echo "         [--ocl-eval-bin PATH] [--time-bin PATH] [--java-bin PATH] [--java-opts STR]" >&2
   echo "  --list prints the selected expressions and exits." >&2
-  echo "Environment overrides: EXPRESSIONS_FILE, EXPR_FILTER, EXPR_LIMIT, ECLIPSE_OCL_JAR, ECLIPSE_OCL_MODE," >&2
-  echo "  ECLIPSE_OCL_PLUGINS, ECLIPSE_OCL_CLASSPATH, ECLIPSE_OCL_OUTPUT, ECLIPSE_HOME, ECLIPSE_OCL_HOME, OCL_EVAL_BIN," >&2
+  echo "Environment overrides: EXPRESSIONS_FILE, EXPR_FILTER, EXPR_LIMIT, ECLIPSE_OCL_PLUGINS," >&2
+  echo "  ECLIPSE_OCL_CLASSPATH, ECLIPSE_OCL_OUTPUT, ECLIPSE_HOME, ECLIPSE_OCL_HOME, OCL_EVAL_BIN," >&2
   echo "  ITERATIONS, WARMUP, REPEATS, PERF_TOLERANCE, SLEEP_BETWEEN, SLEEP_BETWEEN_EXPR," >&2
   echo "  TIME_BIN, JAVA_BIN, JAVA_OPTS" >&2
 }
@@ -115,24 +115,6 @@ while [[ $# -gt 0 ]]; do
       SLEEP_BETWEEN_EXPR="${2:-}"
       if [[ -z "${SLEEP_BETWEEN_EXPR}" ]]; then
         echo "missing value for --sleep-between-expr" >&2
-        usage
-        exit 1
-      fi
-      shift 2
-      ;;
-    --eclipse-jar)
-      ECLIPSE_OCL_JAR="${2:-}"
-      if [[ -z "${ECLIPSE_OCL_JAR}" ]]; then
-        echo "missing value for --eclipse-jar" >&2
-        usage
-        exit 1
-      fi
-      shift 2
-      ;;
-    --eclipse-mode)
-      ECLIPSE_OCL_MODE="${2:-}"
-      if [[ -z "${ECLIPSE_OCL_MODE}" ]]; then
-        echo "missing value for --eclipse-mode" >&2
         usage
         exit 1
       fi
@@ -324,49 +306,12 @@ resolve_output_file() {
 ECLIPSE_OCL_PLUGINS_DIR="$(resolve_plugins_dir)"
 ECLIPSE_OCL_OUTPUT_FILE="$(resolve_output_file)"
 
-if [[ "${ECLIPSE_OCL_MODE}" != "auto" && "${ECLIPSE_OCL_MODE}" != "jar" && "${ECLIPSE_OCL_MODE}" != "plugins" ]]; then
-  echo "ECLIPSE_OCL_MODE must be 'auto', 'jar', or 'plugins'." >&2
+if [[ -z "${ECLIPSE_OCL_PLUGINS_DIR}" ]]; then
+  echo "Eclipse plugins directory not set. Use --plugins or ECLIPSE_HOME/ECLIPSE_OCL_HOME." >&2
   exit 1
 fi
-
-ECLIPSE_MODE="${ECLIPSE_OCL_MODE}"
-if [[ "${ECLIPSE_MODE}" == "auto" ]]; then
-  if [[ -f "${ECLIPSE_OCL_JAR}" ]]; then
-    ECLIPSE_MODE="jar"
-  elif [[ -n "${ECLIPSE_OCL_PLUGINS_DIR}" ]]; then
-    ECLIPSE_MODE="plugins"
-  elif [[ "${ECLIPSE_OCL_JAR}" == "${DEFAULT_ECLIPSE_OCL_JAR}" && -d "${ROOT_DIR}/tools/eclipse-ocl-cli" ]]; then
-    echo "Building Eclipse OCL CLI..."
-    "${ROOT_DIR}/scripts/build-eclipse-ocl-cli.sh"
-    if [[ -f "${ECLIPSE_OCL_JAR}" ]]; then
-      ECLIPSE_MODE="jar"
-    fi
-  fi
-fi
-
-if [[ "${ECLIPSE_MODE}" == "jar" ]]; then
-  if [[ ! -f "${ECLIPSE_OCL_JAR}" ]]; then
-    if [[ "${ECLIPSE_OCL_JAR}" == "${DEFAULT_ECLIPSE_OCL_JAR}" && -d "${ROOT_DIR}/tools/eclipse-ocl-cli" ]]; then
-      echo "Building Eclipse OCL CLI..."
-      "${ROOT_DIR}/scripts/build-eclipse-ocl-cli.sh"
-    fi
-  fi
-
-  if [[ ! -f "${ECLIPSE_OCL_JAR}" ]]; then
-    echo "ECLIPSE_OCL_JAR not found: ${ECLIPSE_OCL_JAR}" >&2
-    exit 1
-  fi
-elif [[ "${ECLIPSE_MODE}" == "plugins" ]]; then
-  if [[ -z "${ECLIPSE_OCL_PLUGINS_DIR}" ]]; then
-    echo "Eclipse plugins directory not set. Use --plugins or ECLIPSE_HOME." >&2
-    exit 1
-  fi
-  if [[ -z "${ECLIPSE_OCL_CLASSPATH}" ]]; then
-    ECLIPSE_OCL_CLASSPATH="$("${ROOT_DIR}/scripts/eclipse-ocl-classpath.sh" --plugins "${ECLIPSE_OCL_PLUGINS_DIR}")"
-  fi
-else
-  echo "Unable to resolve Eclipse OCL CLI. Provide --eclipse-jar or --plugins." >&2
-  exit 1
+if [[ -z "${ECLIPSE_OCL_CLASSPATH}" ]]; then
+  ECLIPSE_OCL_CLASSPATH="$("${ROOT_DIR}/scripts/eclipse-ocl-classpath.sh" --plugins "${ECLIPSE_OCL_PLUGINS_DIR}")"
 fi
 
 if [[ -z "${JAVA_BIN}" ]]; then
@@ -420,24 +365,17 @@ build_eclipse_cmd() {
   if [[ -n "${JAVA_OPTS}" ]]; then
     java_cmd+=("${JAVA_OPTS_ARR[@]}")
   fi
-  if [[ "${ECLIPSE_MODE}" == "jar" ]]; then
-    ECLIPSE_CMD=(
-      "${java_cmd[@]}" -jar "${ECLIPSE_OCL_JAR}"
-      eval --iterations "${iterations}" --quiet "${expr}"
-    )
-  else
-    local -a query_args=()
-    local i
-    for ((i = 0; i < iterations; i++)); do
-      query_args+=("-query" "${expr}")
-    done
-    ECLIPSE_CMD=(
-      "${java_cmd[@]}" -classpath "${ECLIPSE_OCL_CLASSPATH}"
-      org.eclipse.ocl.examples.standalone.StandaloneApplication execute
-      -exporter text -output "${ECLIPSE_OCL_OUTPUT_FILE}" -hideQuery
-      "${query_args[@]}"
-    )
-  fi
+  local -a query_args=()
+  local i
+  for ((i = 0; i < iterations; i++)); do
+    query_args+=("-query" "${expr}")
+  done
+  ECLIPSE_CMD=(
+    "${java_cmd[@]}" -classpath "${ECLIPSE_OCL_CLASSPATH}"
+    org.eclipse.ocl.examples.standalone.StandaloneApplication execute
+    -exporter text -output "${ECLIPSE_OCL_OUTPUT_FILE}" -hideQuery
+    "${query_args[@]}"
+  )
 }
 
 measure_cmd() {

@@ -4,12 +4,11 @@ Quick reference for helper scripts in this repository.
 
 ## Setup
 
-- `setup-eclipse-ocl.sh`: clone Eclipse OCL tests + CLI repos into `tools/` and optionally import/build.
-  - Defaults to `https://github.com/eclipse-ocl/org.eclipse.ocl.git` for tests and `https://github.com/eclipse/ocl-cli.git` for CLI.
-  - Override URLs/paths/refs with `ECLIPSE_OCL_TESTS_REPO`, `ECLIPSE_OCL_CLI_REPO`,
-    `ECLIPSE_OCL_TESTS_DIR`, `ECLIPSE_OCL_CLI_DIR`, `ECLIPSE_OCL_TESTS_REF`, `ECLIPSE_OCL_CLI_REF`.
-  - Use `--import`, `--build`, or `--all` to run follow-up steps; add `--clean` to wipe old fixtures.
-- `eclipse-ocl-env.sh`: source to export default `ECLIPSE_OCL_TESTS`, `ECLIPSE_OCL_CLI_DIR`, and `ECLIPSE_OCL_JAR`.
+- `setup-eclipse-ocl.sh`: clone the Eclipse OCL tests repo into `tools/` and optionally import fixtures.
+  - Defaults to `https://github.com/eclipse-ocl/org.eclipse.ocl.git`.
+  - Override URLs/paths/refs with `ECLIPSE_OCL_TESTS_REPO`, `ECLIPSE_OCL_TESTS_DIR`, `ECLIPSE_OCL_TESTS_REF`.
+  - Use `--import` or `--all` to run follow-up steps; add `--clean` to wipe old fixtures.
+- `eclipse-ocl-env.sh`: source to export default `ECLIPSE_OCL_TESTS`, `ECLIPSE_HOME`, `ECLIPSE_OCL_HOME`, and `ECLIPSE_OCL_PLUGINS`.
 - `install-eclipse-ocl-plugins.sh`: install Eclipse OCL plugins into an Eclipse install using p2 director.
   - Defaults to `tools/Eclipse.app` on macOS and installs `org.eclipse.ocl.examples.feature.group`.
   - Override paths with `ECLIPSE_APP`, `ECLIPSE_HOME`, or `ECLIPSE_BIN`.
@@ -19,9 +18,11 @@ Quick reference for helper scripts in this repository.
   - Provide `--plugins /path/to/eclipse/plugins` or set `ECLIPSE_HOME`/`ECLIPSE_OCL_PLUGINS`.
   - Use `--query "2+3"` for a quick check, or pass `execute -query "2+3"` directly.
   - Set `ECLIPSE_OCL_CLASSPATH` to reuse `./scripts/eclipse-ocl-classpath.sh` output.
+  - Defaults to `tools/Eclipse.app/Contents/Eclipse` if present.
 - `eclipse-ocl-classpath.sh`: build a filtered classpath from an Eclipse `plugins/` directory.
   - De-duplicates plugin versions and skips source bundles to avoid signer conflicts.
   - Provide `--plugins /path/to/eclipse/plugins` or set `ECLIPSE_HOME`/`ECLIPSE_OCL_PLUGINS`.
+  - Defaults to `tools/Eclipse.app/Contents/Eclipse` if present.
 
 ## Tree-sitter
 
@@ -46,15 +47,14 @@ Quick reference for helper scripts in this repository.
 ## Benchmarks
 
 - `benchmark-compare.sh`: compare Rust vs Eclipse OCL.
-  - Inputs: `ECLIPSE_OCL_JAR`, `ECLIPSE_OCL_MODE`, `ECLIPSE_OCL_PLUGINS`, `ECLIPSE_HOME`,
-    `ECLIPSE_OCL_CLASSPATH`, `ECLIPSE_OCL_OUTPUT`, `OCL_EVAL_BIN`, `EXPRESSIONS_FILE`,
-    `JAVA_BIN`, `JAVA_OPTS`.
+  - Inputs: `ECLIPSE_OCL_PLUGINS`, `ECLIPSE_HOME`, `ECLIPSE_OCL_HOME`, `ECLIPSE_OCL_CLASSPATH`,
+    `ECLIPSE_OCL_OUTPUT`, `OCL_EVAL_BIN`, `EXPRESSIONS_FILE`, `JAVA_BIN`, `JAVA_OPTS`.
   - Tuning: `ITERATIONS` (default 50), `WARMUP` (default 1), `REPEATS` (default 3),
     `PERF_TOLERANCE` (default 0), `SLEEP_BETWEEN` (default 0), `SLEEP_BETWEEN_EXPR` (default 0),
     `EXPR_FILTER`, `EXPR_LIMIT`, `TIME_BIN` (auto-detects).
   - CLI: `--expressions`, `--expr-filter`, `--expr-limit`, `--list`, `--iterations`, `--warmup`,
-    `--repeats`, `--perf-tolerance`, `--sleep-between`, `--sleep-between-expr`, `--eclipse-jar`,
-    `--eclipse-mode`, `--plugins`, `--eclipse-output`, `--ocl-eval-bin`, `--time-bin`,
+    `--repeats`, `--perf-tolerance`, `--sleep-between`, `--sleep-between-expr`, `--plugins`,
+    `--eclipse-output`, `--ocl-eval-bin`, `--time-bin`,
     `--java-bin`, `--java-opts`.
   - Default plugin output file: `target/eclipse-ocl-output.txt`.
   - Use `--list` to print the selected expressions and exit without running comparisons.
@@ -71,10 +71,6 @@ Quick reference for helper scripts in this repository.
   - Override fixture root with `--dir PATH` or `CONFORMANCE_DIR=/path/to/conformance`.
   - Set `CONFORMANCE_SUITE` to provide the default suite filter when `--suite` is omitted.
   - Pass `--fail-duplicates` or `--no-warn-duplicates` to control validation warnings.
-- `build-eclipse-ocl-cli.sh`: build the Eclipse OCL CLI jar from `tools/eclipse-ocl-cli`.
-  - Use `MAVEN_OFFLINE=1` to build with a local Maven cache.
-  - Override the checkout path with `ECLIPSE_OCL_CLI_DIR=/path/to/eclipse-ocl-cli`.
-  - Pass custom Maven flags with `MVN_FLAGS="..."`.
 
 ## Prerequisites
 
