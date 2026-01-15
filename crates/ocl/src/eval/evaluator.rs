@@ -263,13 +263,15 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
         }
 
         match source_value {
-            OclValue::Object(obj) => obj
-                .get_property(name)
-                .ok_or_else(|| EvalError::InvalidOperation(format!("unknown property: {name}"))),
-            OclValue::Tuple(map) => map
-                .get(name)
-                .cloned()
-                .ok_or_else(|| EvalError::InvalidOperation(format!("unknown tuple field: {name}"))),
+            OclValue::Object(obj) => {
+                // Return Null for missing properties (OCL semantics: undefined)
+                // This allows oclIsUndefined() to work correctly
+                Ok(obj.get_property(name).unwrap_or(OclValue::Null))
+            }
+            OclValue::Tuple(map) => {
+                // Return Null for missing tuple fields
+                Ok(map.get(name).cloned().unwrap_or(OclValue::Null))
+            }
             _ => Err(EvalError::type_mismatch("Object", source_value.type_name())),
         }
     }

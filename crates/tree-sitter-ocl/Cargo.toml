@@ -1,6 +1,6 @@
 [package]
 name = "tree-sitter-ocl"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "EPL-2.0"
 description = "tree-sitter grammar for OCL 2.4"
