@@ -49,7 +49,7 @@ impl OclBindable for EmptyContext {
         None
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "OclVoid"
     }
 }
@@ -72,7 +72,7 @@ fn eval_bench(c: &mut Criterion) {
         group.bench_function(BenchmarkId::new("expr", idx), move |b| {
             b.iter(|| {
                 let _ = query.evaluate(&ctx).unwrap();
-            })
+            });
         });
     }
     group.finish();
@@ -84,8 +84,10 @@ fn load_expressions() -> Vec<String> {
         .ok()
         .map(|value| value.trim().to_string())
         .filter(|value| !value.is_empty())
-        .map(PathBuf::from)
-        .unwrap_or_else(|| manifest_dir.join("../../benchmarks/expressions.txt"));
+        .map_or_else(
+            || manifest_dir.join("../../benchmarks/expressions.txt"),
+            PathBuf::from,
+        );
     let contents = match fs::read_to_string(&expressions_path) {
         Ok(contents) => contents,
         Err(err) => {

@@ -74,6 +74,7 @@ impl<M: Metamodel> Environment<M> {
     }
 
     /// Create a child environment that inherits from this one.
+    #[must_use]
     pub fn child(&self) -> Self {
         Self {
             metamodel: Arc::clone(&self.metamodel),
@@ -90,6 +91,7 @@ impl<M: Metamodel> Environment<M> {
     }
 
     /// Resolve a variable type from this environment or its parents.
+    #[must_use]
     pub fn lookup_variable(&self, name: &str) -> Option<&M::Classifier> {
         if let Some(value) = self.variables.get(name) {
             return Some(value);
@@ -102,13 +104,11 @@ impl<M: Metamodel> Environment<M> {
 
     /// Register an operation definition for evaluation.
     pub fn add_operation(&mut self, op: OperationDef<M>) {
-        self.operations
-            .entry(op.name.clone())
-            .or_default()
-            .push(op);
+        self.operations.entry(op.name.clone()).or_default().push(op);
     }
 
     /// Lookup the first operation definition with the given name.
+    #[must_use]
     pub fn lookup_operation(&self, name: &str) -> Option<&OperationDef<M>> {
         if let Some(values) = self.operations.get(name) {
             if let Some(value) = values.first() {
@@ -130,6 +130,7 @@ impl<M: Metamodel> Environment<M> {
     }
 
     /// Lookup the first attribute definition with the given name.
+    #[must_use]
     pub fn lookup_attribute(&self, name: &str) -> Option<&AttributeDef<M>> {
         if let Some(values) = self.attributes.get(name) {
             if let Some(value) = values.first() {
@@ -142,11 +143,7 @@ impl<M: Metamodel> Environment<M> {
         None
     }
 
-    pub(crate) fn collect_operations<'a>(
-        &'a self,
-        name: &str,
-        out: &mut Vec<&'a OperationDef<M>>,
-    ) {
+    pub(crate) fn collect_operations<'a>(&'a self, name: &str, out: &mut Vec<&'a OperationDef<M>>) {
         if let Some(values) = self.operations.get(name) {
             out.extend(values.iter());
         }
@@ -155,11 +152,7 @@ impl<M: Metamodel> Environment<M> {
         }
     }
 
-    pub(crate) fn collect_attributes<'a>(
-        &'a self,
-        name: &str,
-        out: &mut Vec<&'a AttributeDef<M>>,
-    ) {
+    pub(crate) fn collect_attributes<'a>(&'a self, name: &str, out: &mut Vec<&'a AttributeDef<M>>) {
         if let Some(values) = self.attributes.get(name) {
             out.extend(values.iter());
         }
@@ -169,6 +162,7 @@ impl<M: Metamodel> Environment<M> {
     }
 
     /// Access the underlying metamodel adapter.
+    #[must_use]
     pub fn metamodel(&self) -> &M {
         &self.metamodel
     }
@@ -211,10 +205,8 @@ pub struct AttributeDef<M: Metamodel> {
 impl<M: Metamodel> Clone for DefinitionOwner<M> {
     fn clone(&self) -> Self {
         match self {
-            DefinitionOwner::TypeExpr(expr) => DefinitionOwner::TypeExpr(expr.clone()),
-            DefinitionOwner::Classifier(classifier) => {
-                DefinitionOwner::Classifier(classifier.clone())
-            }
+            Self::TypeExpr(expr) => Self::TypeExpr(expr.clone()),
+            Self::Classifier(classifier) => Self::Classifier(classifier.clone()),
         }
     }
 }
@@ -273,6 +265,7 @@ pub struct EvalContext {
 
 impl EvalContext {
     /// Create an empty evaluation context.
+    #[must_use]
     pub fn new() -> Self {
         Self::default()
     }
@@ -294,7 +287,8 @@ impl EvalContext {
     }
 
     /// Fetch the current `self` value, if any.
-    pub fn get_self(&self) -> Option<&OclValue> {
+    #[must_use]
+    pub const fn get_self(&self) -> Option<&OclValue> {
         self.self_value.as_ref()
     }
 
@@ -315,6 +309,7 @@ impl EvalContext {
     }
 
     /// Fetch a variable binding by name.
+    #[must_use]
     pub fn get(&self, name: &str) -> Option<&OclValue> {
         self.variables.get(name)
     }
@@ -332,6 +327,7 @@ impl EvalContext {
     }
 
     /// Fetch a stored type hint for a variable.
+    #[must_use]
     pub fn get_type(&self, name: &str) -> Option<&OclType> {
         self.variable_types.get(name)
     }

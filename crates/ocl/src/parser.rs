@@ -1,6 +1,10 @@
 use tree_sitter::{Node, Parser as TsParser};
 
-use crate::ast::*;
+use crate::ast::{
+    BinaryOp, CollectionElement, CollectionKind, CollectionOp, IterateAccumulator, IteratorOp,
+    IteratorVar, LetBinding, MessageKind, NavigationKind, OclExpr, OclExprKind, OclLiteral, Span,
+    TuplePart, TypeExpr, TypeOp, UnaryOp,
+};
 use crate::constraint::{
     Constraint, ConstraintContext, ConstraintKind, OperationParam, OperationSignature,
 };
@@ -38,22 +42,21 @@ impl OclParser {
             .ok_or_else(|| ParseError::syntax("unable to parse input", None))?;
         let root = tree.root_node();
         let mut cursor = root.walk();
-        let mut expr_node = None;
 
-        for child in root.named_children(&mut cursor) {
+        let expr_node = if let Some(child) = root.named_children(&mut cursor).next() {
             let kind = child.kind();
             if is_definition_kind(kind) {
                 return Err(ParseError::Unsupported(
                     "context declarations are not supported in expression parsing".to_string(),
                 ));
             }
-            expr_node = Some(child);
-            break;
-        }
-
-        let expr_node = expr_node.ok_or_else(|| {
-            ParseError::syntax("expected expression", Some(span_from_node(root)))
-        })?;
+            child
+        } else {
+            return Err(ParseError::syntax(
+                "expected expression",
+                Some(span_from_node(root)),
+            ));
+        };
 
         parse_expression_node(expr_node, source)
     }
@@ -96,20 +99,12 @@ fn collect_document_with_context(
     definitions: &mut Vec<Definition>,
 ) -> Result<(), ParseError> {
     match node.kind() {
-        "package_declaration" => collect_document_in_package(
-            node,
-            source,
-            package_prefix,
-            constraints,
-            definitions,
-        ),
-        "context_declaration" => collect_document_in_context(
-            node,
-            source,
-            package_prefix,
-            constraints,
-            definitions,
-        ),
+        "package_declaration" => {
+            collect_document_in_package(node, source, package_prefix, constraints, definitions)
+        }
+        "context_declaration" => {
+            collect_document_in_context(node, source, package_prefix, constraints, definitions)
+        }
         _ => {
             let mut cursor = node.walk();
             for child in node.named_children(&mut cursor) {
@@ -135,9 +130,8 @@ fn collect_document_in_package(
     constraints: &mut Vec<Constraint>,
     definitions: &mut Vec<Definition>,
 ) -> Result<(), ParseError> {
-    let path_node = find_child_by_kind(node, "path_name").ok_or_else(|| {
-        ParseError::syntax("missing package name", Some(span_from_node(node)))
-    })?;
+    let path_node = find_child_by_kind(node, "path_name")
+        .ok_or_else(|| ParseError::syntax("missing package name", Some(span_from_node(node))))?;
     let path = parse_path_name(path_node, source)?;
     let prefix = qualify_path(package_prefix, path);
 
@@ -157,9 +151,8 @@ fn collect_document_in_context(
     constraints: &mut Vec<Constraint>,
     definitions: &mut Vec<Definition>,
 ) -> Result<(), ParseError> {
-    let context_node = find_context_type_node(node).ok_or_else(|| {
-        ParseError::syntax("missing context type", Some(span_from_node(node)))
-    })?;
+    let context_node = find_context_type_node(node)
+        .ok_or_else(|| ParseError::syntax("missing context type", Some(span_from_node(node))))?;
     let context = parse_context_type(context_node, source, package_prefix)?;
 
     let mut cursor = node.walk();
@@ -178,12 +171,7 @@ fn collect_document_in_context(
                 ParseError::syntax("missing constraint body", Some(span_from_node(candidate)))
             })?;
             let expr = parse_expression_node(body, source)?;
-            constraints.push(Constraint::with_context(
-                kind,
-                name,
-                context.clone(),
-                expr,
-            ));
+            constraints.push(Constraint::with_context(kind, name, context.clone(), expr));
         } else if candidate.kind() == "definition" {
             let definition = parse_definition(candidate, source, context.clone())?;
             definitions.push(definition);
@@ -221,7 +209,9 @@ fn parse_context_type(
     package_prefix: &[String],
 ) -> Result<ConstraintContext, ParseError> {
     match node.kind() {
-        "classifier_context" | "path_name" => parse_classifier_context(node, source, package_prefix),
+        "classifier_context" | "path_name" => {
+            parse_classifier_context(node, source, package_prefix)
+        }
         "operation_context" => parse_operation_context(node, source, package_prefix),
         "property_context" => parse_property_context(node, source, package_prefix),
         _ => Err(ParseError::Unsupported(format!(
@@ -256,12 +246,14 @@ fn parse_operation_context(
     package_prefix: &[String],
 ) -> Result<ConstraintContext, ParseError> {
     let owner_node = find_child_by_kind(node, "path_name").ok_or_else(|| {
-        ParseError::syntax("missing operation context owner", Some(span_from_node(node)))
+        ParseError::syntax(
+            "missing operation context owner",
+            Some(span_from_node(node)),
+        )
     })?;
-    let signature_node =
-        find_child_by_kind(node, "operation_signature").ok_or_else(|| {
-            ParseError::syntax("missing operation signature", Some(span_from_node(node)))
-        })?;
+    let signature_node = find_child_by_kind(node, "operation_signature").ok_or_else(|| {
+        ParseError::syntax("missing operation signature", Some(span_from_node(node)))
+    })?;
     let owner = TypeExpr::Path(qualify_path(
         package_prefix,
         parse_path_name(owner_node, source)?,
@@ -278,12 +270,10 @@ fn parse_property_context(
     let owner_node = find_child_by_kind(node, "path_name").ok_or_else(|| {
         ParseError::syntax("missing property context owner", Some(span_from_node(node)))
     })?;
-    let name_node = find_child_by_kind(node, "identifier").ok_or_else(|| {
-        ParseError::syntax("missing property name", Some(span_from_node(node)))
-    })?;
-    let type_node = find_child_by_kind(node, "type_expression").ok_or_else(|| {
-        ParseError::syntax("missing property type", Some(span_from_node(node)))
-    })?;
+    let name_node = find_child_by_kind(node, "identifier")
+        .ok_or_else(|| ParseError::syntax("missing property name", Some(span_from_node(node))))?;
+    let type_node = find_child_by_kind(node, "type_expression")
+        .ok_or_else(|| ParseError::syntax("missing property type", Some(span_from_node(node))))?;
 
     let owner = TypeExpr::Path(qualify_path(
         package_prefix,
@@ -335,9 +325,8 @@ fn parse_operation_definition(
     node: Node,
     source: &str,
 ) -> Result<(OperationSignature, OclExpr), ParseError> {
-    let name_node = find_child_by_kind(node, "identifier").ok_or_else(|| {
-        ParseError::syntax("missing operation name", Some(span_from_node(node)))
-    })?;
+    let name_node = find_child_by_kind(node, "identifier")
+        .ok_or_else(|| ParseError::syntax("missing operation name", Some(span_from_node(node))))?;
     let name = node_text(name_node, source)?.to_string();
     let params = find_child_by_kind(node, "parameter_list")
         .map(|params| parse_parameters(params, source))
@@ -356,9 +345,8 @@ fn parse_operation_definition(
             _ => body_node = Some(child),
         }
     }
-    let body_node = body_node.ok_or_else(|| {
-        ParseError::syntax("missing operation body", Some(span_from_node(node)))
-    })?;
+    let body_node = body_node
+        .ok_or_else(|| ParseError::syntax("missing operation body", Some(span_from_node(node))))?;
     let body = parse_expression_node(body_node, source)?;
 
     Ok((
@@ -375,13 +363,11 @@ fn parse_attribute_definition(
     node: Node,
     source: &str,
 ) -> Result<(String, TypeExpr, OclExpr), ParseError> {
-    let name_node = find_child_by_kind(node, "identifier").ok_or_else(|| {
-        ParseError::syntax("missing attribute name", Some(span_from_node(node)))
-    })?;
+    let name_node = find_child_by_kind(node, "identifier")
+        .ok_or_else(|| ParseError::syntax("missing attribute name", Some(span_from_node(node))))?;
     let name = node_text(name_node, source)?.to_string();
-    let type_node = find_child_by_kind(node, "type_expression").ok_or_else(|| {
-        ParseError::syntax("missing attribute type", Some(span_from_node(node)))
-    })?;
+    let type_node = find_child_by_kind(node, "type_expression")
+        .ok_or_else(|| ParseError::syntax("missing attribute type", Some(span_from_node(node))))?;
     let type_expr = parse_type_expr(type_node, source)?;
 
     let mut body_node = None;
@@ -392,18 +378,16 @@ fn parse_attribute_definition(
             _ => body_node = Some(child),
         }
     }
-    let body_node = body_node.ok_or_else(|| {
-        ParseError::syntax("missing attribute body", Some(span_from_node(node)))
-    })?;
+    let body_node = body_node
+        .ok_or_else(|| ParseError::syntax("missing attribute body", Some(span_from_node(node))))?;
     let body = parse_expression_node(body_node, source)?;
 
     Ok((name, type_expr, body))
 }
 
 fn parse_operation_signature(node: Node, source: &str) -> Result<OperationSignature, ParseError> {
-    let name_node = find_child_by_kind(node, "identifier").ok_or_else(|| {
-        ParseError::syntax("missing operation name", Some(span_from_node(node)))
-    })?;
+    let name_node = find_child_by_kind(node, "identifier")
+        .ok_or_else(|| ParseError::syntax("missing operation name", Some(span_from_node(node))))?;
     let name = node_text(name_node, source)?.to_string();
     let params = find_child_by_kind(node, "parameter_list")
         .map(|params| parse_parameters(params, source))
@@ -431,12 +415,10 @@ fn parse_parameters(node: Node, source: &str) -> Result<Vec<OperationParam>, Par
 }
 
 fn parse_parameter(node: Node, source: &str) -> Result<OperationParam, ParseError> {
-    let name_node = find_child_by_kind(node, "identifier").ok_or_else(|| {
-        ParseError::syntax("missing parameter name", Some(span_from_node(node)))
-    })?;
-    let type_node = find_child_by_kind(node, "type_expression").ok_or_else(|| {
-        ParseError::syntax("missing parameter type", Some(span_from_node(node)))
-    })?;
+    let name_node = find_child_by_kind(node, "identifier")
+        .ok_or_else(|| ParseError::syntax("missing parameter name", Some(span_from_node(node))))?;
+    let type_node = find_child_by_kind(node, "type_expression")
+        .ok_or_else(|| ParseError::syntax("missing parameter type", Some(span_from_node(node))))?;
     Ok(OperationParam {
         name: node_text(name_node, source)?.to_string(),
         type_expr: parse_type_expr(type_node, source)?,
@@ -447,7 +429,7 @@ fn parse_constraint_name(node: Node, source: &str) -> Result<Option<String>, Par
     Ok(find_child_by_kind(node, "constraint_name")
         .and_then(|child| find_child_by_kind(child, "identifier"))
         .and_then(|id| node_text(id, source).ok())
-        .map(|s| s.to_string()))
+        .map(std::string::ToString::to_string))
 }
 
 fn constraint_kind(kind: &str) -> Option<ConstraintKind> {
@@ -483,12 +465,7 @@ fn qualify_path(prefix: &[String], mut path: Vec<String>) -> Vec<String> {
     if prefix.is_empty() {
         return path;
     }
-    if path.len() >= prefix.len()
-        && path
-            .iter()
-            .zip(prefix.iter())
-            .all(|(a, b)| a == b)
-    {
+    if path.len() >= prefix.len() && path.iter().zip(prefix.iter()).all(|(a, b)| a == b) {
         return path;
     }
     let mut qualified = prefix.to_vec();
@@ -519,7 +496,7 @@ fn parse_expression_node(node: Node, source: &str) -> Result<OclExpr, ParseError
         }
         "string_literal" => {
             let text = node_text(node, source)?;
-            let value = unescape_string(&text).map_err(|err| {
+            let value = unescape_string(text).map_err(|err| {
                 ParseError::syntax(format!("invalid string literal: {err}"), Some(span))
             })?;
             OclExprKind::Literal(OclLiteral::String(value))
@@ -552,12 +529,8 @@ fn parse_expression_node(node: Node, source: &str) -> Result<OclExpr, ParseError
             let child = first_named_child(node)?;
             return parse_expression_node(child, source);
         }
-        "type_expression_"
-        | "ocl_is_undefined"
-        | "ocl_is_invalid"
-        | "ocl_is_kind_of"
-        | "ocl_is_type_of"
-        | "ocl_as_type" => parse_type_operation(node, source)?,
+        "type_expression_" | "ocl_is_undefined" | "ocl_is_invalid" | "ocl_is_kind_of"
+        | "ocl_is_type_of" | "ocl_as_type" => parse_type_operation(node, source)?,
         _ => {
             return Err(ParseError::Unsupported(format!(
                 "unsupported expression: {}",
@@ -604,20 +577,22 @@ fn parse_collection_kind(node: Node, source: &str) -> Result<CollectionKind, Par
 
 fn parse_collection_element(node: Node, source: &str) -> Result<CollectionElement, ParseError> {
     let mut cursor = node.walk();
-    for child in node.named_children(&mut cursor) {
+    if let Some(child) = node.named_children(&mut cursor).next() {
         if child.kind() == "collection_range" {
-            let start = child
-                .child_by_field_name("start")
-                .ok_or_else(|| ParseError::syntax("missing range start", Some(span_from_node(child))))?;
-            let end = child
-                .child_by_field_name("end")
-                .ok_or_else(|| ParseError::syntax("missing range end", Some(span_from_node(child))))?;
+            let start = child.child_by_field_name("start").ok_or_else(|| {
+                ParseError::syntax("missing range start", Some(span_from_node(child)))
+            })?;
+            let end = child.child_by_field_name("end").ok_or_else(|| {
+                ParseError::syntax("missing range end", Some(span_from_node(child)))
+            })?;
             return Ok(CollectionElement::Range {
                 start: parse_expression_node(start, source)?,
                 end: parse_expression_node(end, source)?,
             });
         }
-        return Ok(CollectionElement::Item(parse_expression_node(child, source)?));
+        return Ok(CollectionElement::Item(parse_expression_node(
+            child, source,
+        )?));
     }
 
     Err(ParseError::syntax(
@@ -635,11 +610,13 @@ fn parse_tuple_literal(node: Node, source: &str) -> Result<OclExprKind, ParseErr
                 let name_node = child
                     .child_by_field_name("identifier")
                     .or_else(|| child.named_child(0))
-                    .ok_or_else(|| ParseError::syntax("missing tuple field name", Some(span_from_node(child))))?;
+                    .ok_or_else(|| {
+                        ParseError::syntax("missing tuple field name", Some(span_from_node(child)))
+                    })?;
                 let name = node_text(name_node, source)?.to_string();
-                let value_node = child
-                    .child_by_field_name("value")
-                    .ok_or_else(|| ParseError::syntax("missing tuple field value", Some(span_from_node(child))))?;
+                let value_node = child.child_by_field_name("value").ok_or_else(|| {
+                    ParseError::syntax("missing tuple field value", Some(span_from_node(child)))
+                })?;
                 let type_expr = find_child_by_kind(child, "type_expression")
                     .map(|ty| parse_type_expr(ty, source))
                     .transpose()?;
@@ -672,9 +649,9 @@ fn parse_enum_literal(node: Node, source: &str) -> Result<OclExprKind, ParseErro
 }
 
 fn parse_property_call(node: Node, source: &str) -> Result<OclExprKind, ParseError> {
-    let source_node = node
-        .child_by_field_name("source")
-        .ok_or_else(|| ParseError::syntax("missing property call source", Some(span_from_node(node))))?;
+    let source_node = node.child_by_field_name("source").ok_or_else(|| {
+        ParseError::syntax("missing property call source", Some(span_from_node(node)))
+    })?;
     let name_node = node
         .child_by_field_name("name")
         .ok_or_else(|| ParseError::syntax("missing property name", Some(span_from_node(node))))?;
@@ -720,9 +697,9 @@ fn parse_message_expression(node: Node, source: &str) -> Result<OclExprKind, Par
     let name_node = node
         .named_child(1)
         .ok_or_else(|| ParseError::syntax("missing message name", Some(span_from_node(node))))?;
-    let args_node = node
-        .named_child(2)
-        .ok_or_else(|| ParseError::syntax("missing message arguments", Some(span_from_node(node))))?;
+    let args_node = node.named_child(2).ok_or_else(|| {
+        ParseError::syntax("missing message arguments", Some(span_from_node(node)))
+    })?;
 
     let mut operator = None;
     let mut cursor = node.walk();
@@ -764,12 +741,12 @@ fn parse_message_expression(node: Node, source: &str) -> Result<OclExprKind, Par
 }
 
 fn parse_collection_operation(node: Node, source: &str) -> Result<OclExprKind, ParseError> {
-    let source_node = node
-        .child_by_field_name("source")
-        .ok_or_else(|| ParseError::syntax("missing collection source", Some(span_from_node(node))))?;
-    let name_node = node
-        .child_by_field_name("name")
-        .ok_or_else(|| ParseError::syntax("missing collection operation", Some(span_from_node(node))))?;
+    let source_node = node.child_by_field_name("source").ok_or_else(|| {
+        ParseError::syntax("missing collection source", Some(span_from_node(node)))
+    })?;
+    let name_node = node.child_by_field_name("name").ok_or_else(|| {
+        ParseError::syntax("missing collection operation", Some(span_from_node(node)))
+    })?;
     let op = parse_collection_op(node_text(name_node, source)?)?;
     let args_node = node
         .child_by_field_name("arguments")
@@ -891,7 +868,9 @@ fn parse_iterate_accumulator(node: Node, source: &str) -> Result<IterateAccumula
     let name_node = node
         .child_by_field_name("name")
         .or_else(|| node.named_child(0))
-        .ok_or_else(|| ParseError::syntax("missing accumulator name", Some(span_from_node(node))))?;
+        .ok_or_else(|| {
+            ParseError::syntax("missing accumulator name", Some(span_from_node(node)))
+        })?;
     let name = node_text(name_node, source)?.to_string();
     let type_expr = find_child_by_kind(node, "type_expression")
         .map(|ty| parse_type_expr(ty, source))
@@ -906,7 +885,9 @@ fn parse_iterate_accumulator(node: Node, source: &str) -> Result<IterateAccumula
                 node.named_child((count - 1) as u32)
             }
         })
-        .ok_or_else(|| ParseError::syntax("missing accumulator init", Some(span_from_node(node))))?;
+        .ok_or_else(|| {
+            ParseError::syntax("missing accumulator init", Some(span_from_node(node)))
+        })?;
     let init = Box::new(parse_expression_node(init_node, source)?);
     Ok(IterateAccumulator {
         name,
@@ -946,9 +927,9 @@ fn extract_iterator_body_text<'a>(
         ));
     }
     let tail = &source[name_end..node_end];
-    let open_rel = tail.find('(').ok_or_else(|| {
-        ParseError::syntax("missing iterator body", Some(span_from_node(node)))
-    })?;
+    let open_rel = tail
+        .find('(')
+        .ok_or_else(|| ParseError::syntax("missing iterator body", Some(span_from_node(node))))?;
     let open_abs = name_end + open_rel;
     let body_start = open_abs + 1;
     if body_start > node_end {
@@ -990,9 +971,8 @@ fn extract_iterator_body_text<'a>(
         }
     }
 
-    let close_abs = close_abs.ok_or_else(|| {
-        ParseError::syntax("missing iterator body", Some(span_from_node(node)))
-    })?;
+    let close_abs = close_abs
+        .ok_or_else(|| ParseError::syntax("missing iterator body", Some(span_from_node(node))))?;
     Ok(&source[body_start..close_abs])
 }
 
@@ -1027,7 +1007,12 @@ fn parse_iterator_variables(node: Node, source: &str) -> Result<Vec<IteratorVar>
             let name_node = child
                 .child_by_field_name("identifier")
                 .or_else(|| child.named_child(0))
-                .ok_or_else(|| ParseError::syntax("missing iterator variable name", Some(span_from_node(child))))?;
+                .ok_or_else(|| {
+                    ParseError::syntax(
+                        "missing iterator variable name",
+                        Some(span_from_node(child)),
+                    )
+                })?;
             let name = node_text(name_node, source)?.to_string();
             let type_expr = find_child_by_kind(child, "type_expression")
                 .map(|ty| parse_type_expr(ty, source))
@@ -1071,9 +1056,8 @@ fn parse_binary_expression(node: Node, source: &str) -> Result<OclExprKind, Pars
     let right_node = right_node.ok_or_else(|| {
         ParseError::syntax("missing binary right operand", Some(span_from_node(node)))
     })?;
-    let op_text = op_text.ok_or_else(|| {
-        ParseError::syntax("missing binary operator", Some(span_from_node(node)))
-    })?;
+    let op_text = op_text
+        .ok_or_else(|| ParseError::syntax("missing binary operator", Some(span_from_node(node))))?;
 
     let op = match op_text.as_str() {
         "implies" => BinaryOp::Implies,
@@ -1119,12 +1103,10 @@ fn parse_unary_expression(node: Node, source: &str) -> Result<OclExprKind, Parse
         }
     }
 
-    let operand = operand.ok_or_else(|| {
-        ParseError::syntax("missing unary operand", Some(span_from_node(node)))
-    })?;
-    let op_text = op_text.ok_or_else(|| {
-        ParseError::syntax("missing unary operator", Some(span_from_node(node)))
-    })?;
+    let operand = operand
+        .ok_or_else(|| ParseError::syntax("missing unary operand", Some(span_from_node(node))))?;
+    let op_text = op_text
+        .ok_or_else(|| ParseError::syntax("missing unary operator", Some(span_from_node(node))))?;
 
     let op = match op_text.as_str() {
         "not" => UnaryOp::Not,
@@ -1168,11 +1150,13 @@ fn parse_let_expression(node: Node, source: &str) -> Result<OclExprKind, ParseEr
             let name_node = child
                 .child_by_field_name("identifier")
                 .or_else(|| child.named_child(0))
-                .ok_or_else(|| ParseError::syntax("missing let name", Some(span_from_node(child))))?;
+                .ok_or_else(|| {
+                    ParseError::syntax("missing let name", Some(span_from_node(child)))
+                })?;
             let name = node_text(name_node, source)?.to_string();
-            let value_node = child
-                .child_by_field_name("value")
-                .ok_or_else(|| ParseError::syntax("missing let value", Some(span_from_node(child))))?;
+            let value_node = child.child_by_field_name("value").ok_or_else(|| {
+                ParseError::syntax("missing let value", Some(span_from_node(child)))
+            })?;
             let type_expr = find_child_by_kind(child, "type_expression")
                 .map(|ty| parse_type_expr(ty, source))
                 .transpose()?;
@@ -1230,9 +1214,9 @@ fn parse_type_operation(node: Node, source: &str) -> Result<OclExprKind, ParseEr
         }
     };
 
-    let source_node = op_node
-        .child_by_field_name("source")
-        .ok_or_else(|| ParseError::syntax("missing type op source", Some(span_from_node(op_node))))?;
+    let source_node = op_node.child_by_field_name("source").ok_or_else(|| {
+        ParseError::syntax("missing type op source", Some(span_from_node(op_node)))
+    })?;
 
     Ok(OclExprKind::TypeOp {
         source: Box::new(parse_expression_node(source_node, source)?),
@@ -1248,7 +1232,9 @@ fn parse_type_expr(node: Node, source: &str) -> Result<TypeExpr, ParseError> {
             let kind_node = node
                 .child_by_field_name("collection_kind")
                 .or_else(|| find_child_by_kind(node, "collection_kind"))
-                .ok_or_else(|| ParseError::syntax("missing collection kind", Some(span_from_node(node))))?;
+                .ok_or_else(|| {
+                    ParseError::syntax("missing collection kind", Some(span_from_node(node)))
+                })?;
             let kind = parse_collection_kind(kind_node, source)?;
             let element = find_child_by_kind(node, "type_expression")
                 .map(|ty| parse_type_expr(ty, source))
@@ -1264,11 +1250,17 @@ fn parse_type_expr(node: Node, source: &str) -> Result<TypeExpr, ParseError> {
                     let name_node = child
                         .child_by_field_name("identifier")
                         .or_else(|| child.named_child(0))
-                        .ok_or_else(|| ParseError::syntax("missing tuple type name", Some(span_from_node(child))))?;
+                        .ok_or_else(|| {
+                            ParseError::syntax(
+                                "missing tuple type name",
+                                Some(span_from_node(child)),
+                            )
+                        })?;
                     let name = node_text(name_node, source)?.to_string();
-                    let type_node = find_child_by_kind(child, "type_expression").ok_or_else(|| {
-                        ParseError::syntax("missing tuple type", Some(span_from_node(child)))
-                    })?;
+                    let type_node =
+                        find_child_by_kind(child, "type_expression").ok_or_else(|| {
+                            ParseError::syntax("missing tuple type", Some(span_from_node(child)))
+                        })?;
                     let type_expr = parse_type_expr(type_node, source)?;
                     parts.push((name, type_expr));
                 }
@@ -1297,25 +1289,21 @@ fn parse_type_expr(node: Node, source: &str) -> Result<TypeExpr, ParseError> {
 }
 
 fn first_named_child(node: Node) -> Result<Node, ParseError> {
-    node.named_child(0).ok_or_else(|| {
-        ParseError::syntax("missing expected child", Some(span_from_node(node)))
-    })
+    node.named_child(0)
+        .ok_or_else(|| ParseError::syntax("missing expected child", Some(span_from_node(node))))
 }
 
 fn find_child_by_kind<'a>(node: Node<'a>, kind: &str) -> Option<Node<'a>> {
     let mut cursor = node.walk();
-    for child in node.named_children(&mut cursor) {
-        if child.kind() == kind {
-            return Some(child);
-        }
-    }
-    None
+    let result = node
+        .named_children(&mut cursor)
+        .find(|child| child.kind() == kind);
+    result
 }
 
 fn node_text<'a>(node: Node, source: &'a str) -> Result<&'a str, ParseError> {
-    node.utf8_text(source.as_bytes()).map_err(|_| {
-        ParseError::syntax("invalid UTF-8 in source", Some(span_from_node(node)))
-    })
+    node.utf8_text(source.as_bytes())
+        .map_err(|_| ParseError::syntax("invalid UTF-8 in source", Some(span_from_node(node))))
 }
 
 fn span_from_node(node: Node) -> Span {

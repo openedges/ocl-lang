@@ -43,7 +43,7 @@ impl OclBindable for EmptyContext {
         None
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "OclVoid"
     }
 }

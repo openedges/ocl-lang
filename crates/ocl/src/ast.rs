@@ -19,7 +19,8 @@ pub struct Span {
 
 impl Span {
     /// Create a span from byte offsets.
-    pub fn new(start: usize, end: usize) -> Self {
+    #[must_use]
+    pub const fn new(start: usize, end: usize) -> Self {
         Self { start, end }
     }
 }
@@ -42,7 +43,8 @@ pub struct OclExpr {
 
 impl OclExpr {
     /// Build an expression node with the provided kind and span.
-    pub fn new(kind: OclExprKind, span: Span) -> Self {
+    #[must_use]
+    pub const fn new(kind: OclExprKind, span: Span) -> Self {
         Self { kind, span }
     }
 }
@@ -100,10 +102,7 @@ pub enum OclExprKind {
         right: Box<OclExpr>,
     },
     /// Unary operator expression.
-    UnaryOp {
-        op: UnaryOp,
-        operand: Box<OclExpr>,
-    },
+    UnaryOp { op: UnaryOp, operand: Box<OclExpr> },
     /// `if` conditional expression.
     IfExpr {
         condition: Box<OclExpr>,
@@ -148,7 +147,7 @@ pub enum OclLiteral {
     Real(f64),
     /// String literal.
     String(String),
-    /// UnlimitedNatural literal (`None` represents `*`).
+    /// `UnlimitedNatural` literal (`None` represents `*`).
     UnlimitedNatural(Option<u64>),
     /// Enum literal (qualified type + literal name).
     EnumLiteral { type_name: String, literal: String },
@@ -248,11 +247,11 @@ pub enum CollectionKind {
 impl fmt::Display for CollectionKind {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let name = match self {
-            CollectionKind::Collection => "Collection",
-            CollectionKind::Set => "Set",
-            CollectionKind::OrderedSet => "OrderedSet",
-            CollectionKind::Bag => "Bag",
-            CollectionKind::Sequence => "Sequence",
+            Self::Collection => "Collection",
+            Self::Set => "Set",
+            Self::OrderedSet => "OrderedSet",
+            Self::Bag => "Bag",
+            Self::Sequence => "Sequence",
         };
         write!(f, "{name}")
     }

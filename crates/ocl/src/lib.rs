@@ -1,4 +1,29 @@
 #![doc = include_str!("../README.md")]
+// OCL requires numeric conversions between i64/u64/f64/usize per language spec
+#![allow(
+    clippy::cast_precision_loss,
+    clippy::cast_possible_truncation,
+    clippy::cast_possible_wrap,
+    clippy::cast_sign_loss
+)]
+// OCL Real equality comparison follows language specification
+#![allow(clippy::float_cmp)]
+// Internal library - error documentation not required
+#![allow(clippy::missing_errors_doc)]
+// Evaluator has complex dispatch logic inherent to language implementation
+#![allow(
+    clippy::cognitive_complexity,
+    clippy::too_many_lines,
+    clippy::similar_names
+)]
+// Match arms kept separate for clarity even when bodies are similar
+#![allow(clippy::match_same_arms)]
+// Option/Result wrapping and method style are API design choices
+#![allow(
+    clippy::unnecessary_wraps,
+    clippy::unused_self,
+    clippy::option_if_let_else
+)]
 
 mod ast;
 mod constraint;
@@ -97,11 +122,13 @@ impl<M: Metamodel> Ocl<M> {
     }
 
     /// Wrap an existing environment as the facade root.
-    pub fn with_environment(env: Environment<M>) -> Self {
+    #[must_use]
+    pub const fn with_environment(env: Environment<M>) -> Self {
         Self { environment: env }
     }
 
     /// Build a context-aware helper for parsing and definitions.
+    #[must_use]
     pub fn create_helper(&self) -> OclHelper<M> {
         OclHelper {
             env: self.environment.child(),
@@ -112,6 +139,7 @@ impl<M: Metamodel> Ocl<M> {
     }
 
     /// Create a reusable query from a parsed expression.
+    #[must_use]
     pub fn create_query(&self, expr: &OclExpr) -> Query<M> {
         Query {
             env: self.environment.clone(),
@@ -127,6 +155,7 @@ impl<M: Metamodel> Ocl<M> {
     }
 
     /// Create a query that uses a custom environment.
+    #[must_use]
     pub fn create_query_with_environment(&self, expr: &OclExpr, env: Environment<M>) -> Query<M> {
         Query {
             env,
@@ -190,7 +219,8 @@ impl<M: Metamodel> Ocl<M> {
     }
 
     /// Access the shared parse-time environment.
-    pub fn environment(&self) -> &Environment<M> {
+    #[must_use]
+    pub const fn environment(&self) -> &Environment<M> {
         &self.environment
     }
 }
@@ -299,12 +329,9 @@ impl<M: Metamodel> OclHelper<M> {
     pub fn create_invariant(&self, expr_str: &str) -> Result<Constraint, ParseError> {
         let expr = self.create_query(expr_str)?;
         Ok(match &self.constraint_context {
-            Some(context) => Constraint::with_context(
-                ConstraintKind::Invariant,
-                None,
-                context.clone(),
-                expr,
-            ),
+            Some(context) => {
+                Constraint::with_context(ConstraintKind::Invariant, None, context.clone(), expr)
+            }
             None => Constraint::new(ConstraintKind::Invariant, None, expr),
         })
     }
@@ -313,12 +340,9 @@ impl<M: Metamodel> OclHelper<M> {
     pub fn create_precondition(&self, expr_str: &str) -> Result<Constraint, ParseError> {
         let expr = self.create_query(expr_str)?;
         Ok(match &self.constraint_context {
-            Some(context) => Constraint::with_context(
-                ConstraintKind::Precondition,
-                None,
-                context.clone(),
-                expr,
-            ),
+            Some(context) => {
+                Constraint::with_context(ConstraintKind::Precondition, None, context.clone(), expr)
+            }
             None => Constraint::new(ConstraintKind::Precondition, None, expr),
         })
     }
@@ -327,12 +351,9 @@ impl<M: Metamodel> OclHelper<M> {
     pub fn create_postcondition(&self, expr_str: &str) -> Result<Constraint, ParseError> {
         let expr = self.create_query(expr_str)?;
         Ok(match &self.constraint_context {
-            Some(context) => Constraint::with_context(
-                ConstraintKind::Postcondition,
-                None,
-                context.clone(),
-                expr,
-            ),
+            Some(context) => {
+                Constraint::with_context(ConstraintKind::Postcondition, None, context.clone(), expr)
+            }
             None => Constraint::new(ConstraintKind::Postcondition, None, expr),
         })
     }
@@ -341,7 +362,9 @@ impl<M: Metamodel> OclHelper<M> {
     pub fn create_body(&self, expr_str: &str) -> Result<Constraint, ParseError> {
         let expr = self.create_query(expr_str)?;
         Ok(match &self.constraint_context {
-            Some(context) => Constraint::with_context(ConstraintKind::Body, None, context.clone(), expr),
+            Some(context) => {
+                Constraint::with_context(ConstraintKind::Body, None, context.clone(), expr)
+            }
             None => Constraint::new(ConstraintKind::Body, None, expr),
         })
     }
@@ -350,7 +373,9 @@ impl<M: Metamodel> OclHelper<M> {
     pub fn create_init(&self, expr_str: &str) -> Result<Constraint, ParseError> {
         let expr = self.create_query(expr_str)?;
         Ok(match &self.constraint_context {
-            Some(context) => Constraint::with_context(ConstraintKind::Init, None, context.clone(), expr),
+            Some(context) => {
+                Constraint::with_context(ConstraintKind::Init, None, context.clone(), expr)
+            }
             None => Constraint::new(ConstraintKind::Init, None, expr),
         })
     }
@@ -383,7 +408,7 @@ impl<M: Metamodel> OclHelper<M> {
     }
 
     /// Access the helper environment.
-    pub fn environment(&self) -> &Environment<M> {
+    pub const fn environment(&self) -> &Environment<M> {
         &self.env
     }
 
@@ -404,12 +429,12 @@ fn parse_operation_signature<M: Metamodel>(
     body: &str,
 ) -> Result<OperationDef<M>, ParseError> {
     let signature = signature.trim();
-    let open_paren = signature.find('(').ok_or_else(|| {
-        ParseError::syntax("missing '(' in operation signature", None)
-    })?;
-    let close_paren = signature.rfind(')').ok_or_else(|| {
-        ParseError::syntax("missing ')' in operation signature", None)
-    })?;
+    let open_paren = signature
+        .find('(')
+        .ok_or_else(|| ParseError::syntax("missing '(' in operation signature", None))?;
+    let close_paren = signature
+        .rfind(')')
+        .ok_or_else(|| ParseError::syntax("missing ')' in operation signature", None))?;
 
     let name = signature[..open_paren].trim();
     if name.is_empty() {
@@ -497,9 +522,8 @@ fn parse_params(params_str: &str) -> Result<Vec<ParamDef>, ParseError> {
 fn parse_type_expr_inline(text: &str) -> TypeExpr {
     let text = text.trim();
     match text {
-        "Boolean" | "Integer" | "Real" | "String" | "UnlimitedNatural" | "OclAny" | "OclVoid" | "OclInvalid" => {
-            TypeExpr::Primitive(text.to_string())
-        }
+        "Boolean" | "Integer" | "Real" | "String" | "UnlimitedNatural" | "OclAny" | "OclVoid"
+        | "OclInvalid" => TypeExpr::Primitive(text.to_string()),
         _ => {
             if let Some(open) = text.find('(') {
                 if text.ends_with(')') {
@@ -524,7 +548,11 @@ fn parse_type_expr_inline(text: &str) -> TypeExpr {
                     };
                 }
             }
-            TypeExpr::Path(text.split("::").map(|s| s.to_string()).collect())
+            TypeExpr::Path(
+                text.split("::")
+                    .map(std::string::ToString::to_string)
+                    .collect(),
+            )
         }
     }
 }
@@ -539,9 +567,7 @@ fn definition_owner_from_context<M: Metamodel>(
         ConstraintContext::Operation { owner, .. } => {
             Some(DefinitionOwner::TypeExpr(owner.clone()))
         }
-        ConstraintContext::Property { owner, .. } => {
-            Some(DefinitionOwner::TypeExpr(owner.clone()))
-        }
+        ConstraintContext::Property { owner, .. } => Some(DefinitionOwner::TypeExpr(owner.clone())),
     }
 }
 

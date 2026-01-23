@@ -43,16 +43,14 @@ impl OclBindable for EmptyContext {
         None
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "OclVoid"
     }
 }
 
 fn main() {
     let ocl = Ocl::new(EmptyMetamodel);
-    let result = ocl
-        .evaluate("1 + 2", &EmptyContext)
-        .expect("eval failed");
+    let result = ocl.evaluate("1 + 2", &EmptyContext).expect("eval failed");
     assert!(matches!(result, OclValue::Integer(3)));
 
     let helper = ocl.create_helper();

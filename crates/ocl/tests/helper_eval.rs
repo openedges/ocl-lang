@@ -49,7 +49,7 @@ impl OclBindable for Person {
         }
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "Person"
     }
 }
@@ -66,7 +66,7 @@ impl OclBindable for Widget {
         None
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "Widget"
     }
 }
@@ -162,11 +162,11 @@ fn applies_document_definitions() {
         return;
     }
 
-    let source = r#"
+    let source = r"
 context Person
 def: bump(x: Integer): Integer = self.age + x
 def: label: String = 'person'
-"#;
+";
 
     let ocl = Ocl::new(EmptyMetamodel);
     let document = ocl.parse_document(source).expect("parse document");
@@ -195,10 +195,10 @@ fn applies_document_definitions_to_ocl_env() {
         return;
     }
 
-    let source = r#"
+    let source = r"
 context Person
 def: label: String = 'person'
-"#;
+";
 
     let mut ocl = Ocl::new(EmptyMetamodel);
     let document = ocl.parse_document(source).expect("parse document");

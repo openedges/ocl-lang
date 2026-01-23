@@ -1,3 +1,14 @@
+#![allow(
+    clippy::cast_precision_loss,
+    clippy::float_cmp,
+    clippy::manual_let_else,
+    clippy::match_same_arms,
+    clippy::similar_names,
+    clippy::option_if_let_else,
+    clippy::too_many_lines,
+    clippy::match_wildcard_for_single_variants,
+    clippy::needless_pass_by_value
+)]
 use std::env;
 use std::fs;
 use std::path::PathBuf;
@@ -50,7 +61,7 @@ impl OclBindable for EmptyContext {
         None
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "OclVoid"
     }
 }
@@ -71,23 +82,47 @@ struct TestCase {
 #[derive(Deserialize)]
 #[serde(tag = "type")]
 enum ExpectedValue {
-    Boolean { value: bool },
-    Integer { value: i64 },
-    Real { value: f64 },
-    String { value: String },
-    UnlimitedNatural { value: Option<u64> },
-    Bag { value: Vec<serde_json::Value> },
-    Set { value: Vec<serde_json::Value> },
-    OrderedSet { value: Vec<serde_json::Value> },
-    Sequence { value: Vec<serde_json::Value> },
-    Tuple { value: std::collections::HashMap<String, serde_json::Value> },
+    Boolean {
+        value: bool,
+    },
+    Integer {
+        value: i64,
+    },
+    Real {
+        value: f64,
+    },
+    String {
+        value: String,
+    },
+    UnlimitedNatural {
+        value: Option<u64>,
+    },
+    Bag {
+        value: Vec<serde_json::Value>,
+    },
+    Set {
+        value: Vec<serde_json::Value>,
+    },
+    OrderedSet {
+        value: Vec<serde_json::Value>,
+    },
+    Sequence {
+        value: Vec<serde_json::Value>,
+    },
+    Tuple {
+        value: std::collections::HashMap<String, serde_json::Value>,
+    },
     EnumLiteral {
         #[serde(alias = "enum")]
         type_name: String,
         literal: String,
     },
-    Expression { expression: String },
-    ContainsAll { expression: String },
+    Expression {
+        expression: String,
+    },
+    ContainsAll {
+        expression: String,
+    },
     Null,
     Invalid,
 }
@@ -100,9 +135,11 @@ fn conformance_suites() {
 
     let root = conformance_root();
     if !root.exists() {
-        if env::var("CONFORMANCE_DIR").is_ok() {
-            panic!("conformance directory not found: {}", root.display());
-        }
+        assert!(
+            env::var("CONFORMANCE_DIR").is_err(),
+            "conformance directory not found: {}",
+            root.display()
+        );
         return;
     }
 
@@ -163,11 +200,7 @@ fn conformance_suites() {
                     assert_value(&label, result, OclValue::Tuple(json_tuple(value)));
                 }
                 ExpectedValue::EnumLiteral { type_name, literal } => {
-                    assert_value(
-                        &label,
-                        result,
-                        OclValue::EnumLiteral { type_name, literal },
-                    );
+                    assert_value(&label, result, OclValue::EnumLiteral { type_name, literal });
                 }
                 ExpectedValue::Expression { expression } => {
                     let expected = ocl.evaluate(&expression, &ctx);
@@ -188,9 +221,10 @@ fn conformance_suites() {
     }
 
     if let Some(filter) = suite_filter {
-        if matched_suites == 0 {
-            panic!("no conformance suites matched filter: {filter}");
-        }
+        assert!(
+            (matched_suites != 0),
+            "no conformance suites matched filter: {filter}"
+        );
     }
 }
 
@@ -302,9 +336,7 @@ fn json_to_value(value: serde_json::Value) -> OclValue {
                         }
                     }
                     "EnumLiteral" => {
-                        let type_name = match map
-                            .remove("type_name")
-                            .or_else(|| map.remove("enum"))
+                        let type_name = match map.remove("type_name").or_else(|| map.remove("enum"))
                         {
                             Some(serde_json::Value::String(value)) => Some(value),
                             _ => None,
@@ -337,11 +369,12 @@ fn json_to_value(value: serde_json::Value) -> OclValue {
 fn assert_value(label: &str, result: Result<OclValue, ocl::OclError>, expected: OclValue) {
     match result {
         Ok(actual) => {
-            if !compare_values(&expected, &actual) {
-                panic!("{label} expected {:?} but got {:?}", expected, actual);
-            }
+            assert!(
+                compare_values(&expected, &actual),
+                "{label} expected {expected:?} but got {actual:?}"
+            );
         }
-        Err(err) => panic!("{label} expected {:?} but got error {:?}", expected, err),
+        Err(err) => panic!("{label} expected {expected:?} but got error {err:?}"),
     }
 }
 
@@ -352,12 +385,13 @@ fn assert_expression_result(
 ) {
     match (result, expected) {
         (Ok(actual), Ok(expected)) => {
-            if !compare_values(&expected, &actual) {
-                panic!("{label} expected {:?} but got {:?}", expected, actual);
-            }
+            assert!(
+                compare_values(&expected, &actual),
+                "{label} expected {expected:?} but got {actual:?}"
+            );
         }
-        (Err(err), _) => panic!("{label} expected expression result but got error {:?}", err),
-        (_, Err(err)) => panic!("{label} failed to evaluate expected expression: {:?}", err),
+        (Err(err), _) => panic!("{label} expected expression result but got error {err:?}"),
+        (_, Err(err)) => panic!("{label} failed to evaluate expected expression: {err:?}"),
     }
 }
 
@@ -368,29 +402,31 @@ fn assert_contains_all(
 ) {
     let expected = match expected {
         Ok(value) => value,
-        Err(err) => panic!("{label} failed to evaluate expected collection: {:?}", err),
+        Err(err) => panic!("{label} failed to evaluate expected collection: {err:?}"),
     };
     let actual = match result {
         Ok(value) => value,
-        Err(err) => panic!("{label} expected collection result but got error {:?}", err),
+        Err(err) => panic!("{label} expected collection result but got error {err:?}"),
     };
     let (expected_kind, expected_values) = match collection_parts(&expected) {
         Some(parts) => parts,
-        None => panic!("{label} expected collection but got {:?}", expected),
+        None => panic!("{label} expected collection but got {expected:?}"),
     };
     let (actual_kind, actual_values) = match collection_parts(&actual) {
         Some(parts) => parts,
-        None => panic!("{label} expected collection but got {:?}", actual),
+        None => panic!("{label} expected collection but got {actual:?}"),
     };
-    if expected_kind != actual_kind {
-        panic!("{label} expected {expected_kind} but got {actual_kind}");
-    }
-    if !compare_multiset(expected_values, actual_values) {
-        panic!("{label} expected {expected_kind} to match elements");
-    }
+    assert!(
+        (expected_kind == actual_kind),
+        "{label} expected {expected_kind} but got {actual_kind}"
+    );
+    assert!(
+        compare_multiset(expected_values, actual_values),
+        "{label} expected {expected_kind} to match elements"
+    );
 }
 
-fn collection_parts(value: &OclValue) -> Option<(&'static str, &[OclValue])> {
+const fn collection_parts(value: &OclValue) -> Option<(&'static str, &[OclValue])> {
     match value {
         OclValue::Set(values) => Some(("Set", values.as_slice())),
         OclValue::OrderedSet(values) => Some(("OrderedSet", values.as_slice())),
@@ -458,7 +494,6 @@ fn compare_tuple(
     expected.iter().all(|(key, expected_value)| {
         actual
             .get(key)
-            .map(|actual_value| compare_values(expected_value, actual_value))
-            .unwrap_or(false)
+            .is_some_and(|actual_value| compare_values(expected_value, actual_value))
     })
 }

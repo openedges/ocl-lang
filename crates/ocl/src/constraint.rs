@@ -127,7 +127,8 @@ pub struct Constraint {
 
 impl Constraint {
     /// Create a constraint without context metadata.
-    pub fn new(kind: ConstraintKind, name: Option<String>, expression: OclExpr) -> Self {
+    #[must_use]
+    pub const fn new(kind: ConstraintKind, name: Option<String>, expression: OclExpr) -> Self {
         Self {
             kind,
             name,
@@ -137,7 +138,8 @@ impl Constraint {
     }
 
     /// Create a constraint with explicit context metadata.
-    pub fn with_context(
+    #[must_use]
+    pub const fn with_context(
         kind: ConstraintKind,
         name: Option<String>,
         context: ConstraintContext,

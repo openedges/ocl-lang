@@ -1,11 +1,13 @@
 [package]
 name = "ocl-lang"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 license = "EPL-2.0"
 description = "Pure Rust implementation of OCL 2.4"
 repository = "https://github.com/user/ocl-lang"
 readme = "README.md"
+keywords = ["ocl", "constraint", "uml", "modeling", "dsl"]
+categories = ["parser-implementations", "development-tools"]
 
 [lib]
 name = "ocl"
@@ -15,7 +17,7 @@ thiserror = "2.0"
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
 tree-sitter = "0.26"
-tree-sitter-ocl = { path = "../tree-sitter-ocl", version = "0.1.1" }
+tree-sitter-ocl = { path = "../tree-sitter-ocl", version = "0.1.2" }
 once_cell = "1.19"
 indexmap = "2.0"
 regex = "1.10"

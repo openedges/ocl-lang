@@ -1,6 +1,5 @@
-use ocl::{
-    ConstraintContext, ConstraintKind, Metamodel, Ocl, OperationSignature, TypeExpr,
-};
+#![allow(clippy::too_many_lines)]
+use ocl::{ConstraintContext, ConstraintKind, Metamodel, Ocl, OperationSignature, TypeExpr};
 
 struct EmptyMetamodel;
 
@@ -40,7 +39,7 @@ fn parse_constraints_with_context() {
         return;
     }
 
-    let source = r#"
+    let source = r"
 package demo
 context Person
 inv positiveAge: self.age > 0
@@ -51,7 +50,7 @@ context Person::name : String
 init: 'x'
 derive: 'y'
 endpackage
-"#;
+";
 
     let ocl = Ocl::new(EmptyMetamodel);
     let constraints = ocl.parse_constraints(source).expect("parse constraints");
@@ -153,10 +152,10 @@ fn parse_operation_context_without_return_type() {
         return;
     }
 
-    let source = r#"
+    let source = r"
 context Person::age(x: Integer)
 pre: true
-"#;
+";
 
     let ocl = Ocl::new(EmptyMetamodel);
     let constraints = ocl.parse_constraints(source).expect("parse constraints");

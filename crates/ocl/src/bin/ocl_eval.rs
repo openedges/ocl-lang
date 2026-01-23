@@ -1,3 +1,4 @@
+#![allow(clippy::option_if_let_else)]
 //! CLI helper for evaluating OCL expressions.
 //!
 //! Provide an expression as arguments, pass `--file` to read from disk, or pipe
@@ -54,7 +55,7 @@ impl OclBindable for EmptyContext {
         None
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "OclVoid"
     }
 }

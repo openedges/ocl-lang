@@ -21,11 +21,11 @@ impl OclValue {
     /// let negated = value.not().unwrap();
     /// assert!(matches!(negated, OclValue::Boolean(false)));
     /// ```
-    pub fn not(&self) -> Result<OclValue, EvalError> {
+    pub fn not(&self) -> Result<Self, EvalError> {
         match self {
-            OclValue::Boolean(value) => Ok(OclValue::Boolean(!value)),
-            OclValue::Invalid => Ok(OclValue::Invalid),
-            OclValue::Null => Ok(OclValue::Null),
+            Self::Boolean(value) => Ok(Self::Boolean(!value)),
+            Self::Invalid => Ok(Self::Invalid),
+            Self::Null => Ok(Self::Null),
             _ => Err(EvalError::type_mismatch("Boolean", self.type_name())),
         }
     }

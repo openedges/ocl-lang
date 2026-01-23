@@ -1,7 +1,7 @@
 use crate::ast::OclExpr;
+use crate::environment::Environment;
 use crate::environment::EvalContext;
 use crate::error::EvalError;
-use crate::environment::Environment;
 use crate::eval::Evaluator;
 use crate::metamodel::Metamodel;
 use crate::metamodel::OclBindable;
@@ -121,7 +121,7 @@ impl<M: Metamodel> Query<M> {
     /// let result = query.evaluate(&EmptyContext).unwrap();
     /// assert!(matches!(result, OclValue::Integer(42)));
     /// ```
-    pub fn evaluation_environment(&mut self) -> &mut EvalContext {
+    pub const fn evaluation_environment(&mut self) -> &mut EvalContext {
         &mut self.eval_env
     }
 
@@ -133,10 +133,7 @@ impl<M: Metamodel> Query<M> {
     }
 
     /// Evaluate the query across multiple context objects.
-    pub fn evaluate_all<T: OclBindable>(
-        &self,
-        objects: &[T],
-    ) -> Result<Vec<OclValue>, EvalError> {
+    pub fn evaluate_all<T: OclBindable>(&self, objects: &[T]) -> Result<Vec<OclValue>, EvalError> {
         let mut results = Vec::with_capacity(objects.len());
         for obj in objects {
             results.push(self.evaluate(obj)?);

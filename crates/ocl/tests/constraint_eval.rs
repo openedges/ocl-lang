@@ -52,7 +52,7 @@ impl OclBindable for Person {
         }
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "Person"
     }
 }

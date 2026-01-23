@@ -49,7 +49,7 @@ impl OclBindable for Person {
         }
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "Person"
     }
 }
@@ -66,7 +66,7 @@ impl OclBindable for Company {
         None
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "Company"
     }
 }
@@ -81,12 +81,12 @@ fn evaluates_definitions_from_document() {
     let mut helper = ocl.create_helper();
     helper
         .parse_document(
-            r#"
+            r"
 context Person
 def: doubleAge(x: Integer): Integer = x + x
 def: ageTwice: Integer = self.age * 2
 def: ping(): Integer = 1
-"#,
+",
         )
         .expect("parse document");
 
@@ -111,14 +111,14 @@ fn resolves_definitions_by_context_owner() {
     let mut helper = ocl.create_helper();
     helper
         .parse_document(
-            r#"
+            r"
 context Person
 def: label: String = 'person'
 def: bump(x: Integer): Integer = x + 1
 context Company
 def: label: String = 'company'
 def: bump(x: Integer): Integer = x + 2
-"#,
+",
         )
         .expect("parse document");
 
@@ -141,10 +141,7 @@ def: bump(x: Integer): Integer = x + 2
         OclValue::String("company".to_string())
     );
     assert_eq!(bump_query.evaluate(&person).unwrap(), OclValue::Integer(2));
-    assert_eq!(
-        bump_query.evaluate(&company).unwrap(),
-        OclValue::Integer(3)
-    );
+    assert_eq!(bump_query.evaluate(&company).unwrap(), OclValue::Integer(3));
 }
 
 #[test]
@@ -157,16 +154,14 @@ fn evaluates_definitions_on_primitive_contexts() {
     let mut helper = ocl.create_helper();
     helper
         .parse_document(
-            r#"
+            r"
 context String
 def: shout(): String = self.concat('!')
-"#,
+",
         )
         .expect("parse document");
 
-    let expr = helper
-        .create_query("'hi'.shout()")
-        .expect("parse query");
+    let expr = helper.create_query("'hi'.shout()").expect("parse query");
     let env = helper.into_environment();
     let query = ocl.create_query_with_environment(&expr, env);
 

@@ -38,7 +38,7 @@ struct Person {
 
 impl OclBindable for Person {
     fn to_ocl_value(&self) -> OclValue {
-        OclValue::Object(std::sync::Arc::new(Person { age: self.age }))
+        OclValue::Object(std::sync::Arc::new(Self { age: self.age }))
     }
 
     fn get_property(&self, name: &str) -> Option<OclValue> {
@@ -48,7 +48,7 @@ impl OclBindable for Person {
         }
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "Person"
     }
 }

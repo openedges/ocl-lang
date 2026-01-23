@@ -9,6 +9,7 @@ extern "C" {
 
 #[cfg(ts_has_parser)]
 /// Return the tree-sitter language for OCL.
+#[must_use]
 pub fn language() -> Language {
     unsafe { tree_sitter_ocl() }
 }
@@ -24,6 +25,7 @@ pub fn language() -> Language {
 }
 
 /// Return true when the generated parser is available.
-pub fn has_parser() -> bool {
+#[must_use]
+pub const fn has_parser() -> bool {
     cfg!(ts_has_parser)
 }

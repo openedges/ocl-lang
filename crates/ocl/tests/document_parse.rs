@@ -1,3 +1,4 @@
+#![allow(clippy::match_wildcard_for_single_variants)]
 use ocl::{
     ConstraintContext, ConstraintKind, DefinitionKind, Metamodel, Ocl, OperationSignature, TypeExpr,
 };
@@ -40,7 +41,7 @@ fn parse_document_collects_constraints_and_definitions() {
         return;
     }
 
-    let source = r#"
+    let source = r"
 package demo
 context Person
 inv ageOk: self.age > 0
@@ -49,7 +50,7 @@ def: bump(x: Integer): Integer = x + 1
 context Company
 inv: 1 = 1
 endpackage
-"#;
+";
 
     let ocl = Ocl::new(EmptyMetamodel);
     let document = ocl.parse_document(source).expect("parse document");
@@ -80,9 +81,7 @@ endpackage
     }
     match &document.definitions[0].kind {
         DefinitionKind::Attribute {
-            name,
-            type_expr,
-            ..
+            name, type_expr, ..
         } => {
             assert_eq!(name, "label");
             assert_eq!(type_expr, &TypeExpr::Primitive("String".to_string()));

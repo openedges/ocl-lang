@@ -43,7 +43,7 @@ impl OclBindable for EmptyContext {
         None
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "OclVoid"
     }
 }
@@ -82,9 +82,7 @@ fn evaluates_let_expression() {
     }
 
     let ocl = Ocl::new(EmptyMetamodel);
-    let value = ocl
-        .evaluate("let x = 1 in x + 1", &EmptyContext)
-        .unwrap();
+    let value = ocl.evaluate("let x = 1 in x + 1", &EmptyContext).unwrap();
     assert!(matches!(value, OclValue::Integer(2)));
 }
 

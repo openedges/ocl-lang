@@ -16,10 +16,7 @@ pub enum ParseError {
     ParserUnavailable(String),
     /// Syntax error with optional span.
     #[error("parse error: {message}")]
-    Syntax {
-        message: String,
-        span: Option<Span>,
-    },
+    Syntax { message: String, span: Option<Span> },
     /// Grammar construct is parsed but not supported.
     #[error("unsupported syntax: {0}")]
     Unsupported(String),

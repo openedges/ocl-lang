@@ -1,3 +1,12 @@
+#![allow(
+    clippy::cast_precision_loss,
+    clippy::option_if_let_else,
+    clippy::manual_let_else,
+    clippy::match_same_arms,
+    clippy::similar_names,
+    clippy::match_wildcard_for_single_variants,
+    clippy::needless_pass_by_value
+)]
 //! CLI tool to report conformance pass rates for JSON fixtures.
 //!
 //! Reads fixtures from `tests/conformance` by default; override with `--dir` or
@@ -57,7 +66,7 @@ impl OclBindable for EmptyContext {
         None
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "OclVoid"
     }
 }
@@ -78,23 +87,47 @@ struct TestCase {
 #[derive(Deserialize)]
 #[serde(tag = "type")]
 enum ExpectedValue {
-    Boolean { value: bool },
-    Integer { value: i64 },
-    Real { value: f64 },
-    String { value: String },
-    UnlimitedNatural { value: Option<u64> },
-    Bag { value: Vec<serde_json::Value> },
-    Set { value: Vec<serde_json::Value> },
-    OrderedSet { value: Vec<serde_json::Value> },
-    Sequence { value: Vec<serde_json::Value> },
-    Tuple { value: HashMap<String, serde_json::Value> },
+    Boolean {
+        value: bool,
+    },
+    Integer {
+        value: i64,
+    },
+    Real {
+        value: f64,
+    },
+    String {
+        value: String,
+    },
+    UnlimitedNatural {
+        value: Option<u64>,
+    },
+    Bag {
+        value: Vec<serde_json::Value>,
+    },
+    Set {
+        value: Vec<serde_json::Value>,
+    },
+    OrderedSet {
+        value: Vec<serde_json::Value>,
+    },
+    Sequence {
+        value: Vec<serde_json::Value>,
+    },
+    Tuple {
+        value: HashMap<String, serde_json::Value>,
+    },
     EnumLiteral {
         #[serde(alias = "enum")]
         type_name: String,
         literal: String,
     },
-    Expression { expression: String },
-    ContainsAll { expression: String },
+    Expression {
+        expression: String,
+    },
+    ContainsAll {
+        expression: String,
+    },
     Null,
     Invalid,
 }
@@ -314,16 +347,10 @@ fn evaluate_test(
     let result = ocl.evaluate(&test.expression, ctx);
     let expected = &test.expected;
     match expected {
-        ExpectedValue::Boolean { value } => {
-            assert_value(result, OclValue::Boolean(*value))
-        }
-        ExpectedValue::Integer { value } => {
-            assert_value(result, OclValue::Integer(*value))
-        }
+        ExpectedValue::Boolean { value } => assert_value(result, OclValue::Boolean(*value)),
+        ExpectedValue::Integer { value } => assert_value(result, OclValue::Integer(*value)),
         ExpectedValue::Real { value } => assert_value(result, OclValue::Real(*value)),
-        ExpectedValue::String { value } => {
-            assert_value(result, OclValue::String(value.clone()))
-        }
+        ExpectedValue::String { value } => assert_value(result, OclValue::String(value.clone())),
         ExpectedValue::UnlimitedNatural { value } => {
             assert_value(result, OclValue::UnlimitedNatural(*value))
         }
@@ -342,15 +369,13 @@ fn evaluate_test(
         ExpectedValue::Tuple { value } => {
             assert_value(result, OclValue::Tuple(json_tuple(value.clone())))
         }
-        ExpectedValue::EnumLiteral { type_name, literal } => {
-            assert_value(
-                result,
-                OclValue::EnumLiteral {
-                    type_name: type_name.clone(),
-                    literal: literal.clone(),
-                },
-            )
-        }
+        ExpectedValue::EnumLiteral { type_name, literal } => assert_value(
+            result,
+            OclValue::EnumLiteral {
+                type_name: type_name.clone(),
+                literal: literal.clone(),
+            },
+        ),
         ExpectedValue::Expression { expression } => {
             let expected = ocl.evaluate(expression, ctx);
             assert_expression_result(result, expected)
@@ -440,9 +465,7 @@ fn json_to_value(value: serde_json::Value) -> OclValue {
                         }
                     }
                     "EnumLiteral" => {
-                        let type_name = match map
-                            .remove("type_name")
-                            .or_else(|| map.remove("enum"))
+                        let type_name = match map.remove("type_name").or_else(|| map.remove("enum"))
                         {
                             Some(serde_json::Value::String(value)) => Some(value),
                             _ => None,
@@ -472,16 +495,13 @@ fn json_to_value(value: serde_json::Value) -> OclValue {
     }
 }
 
-fn assert_value(
-    result: Result<OclValue, ocl::OclError>,
-    expected: OclValue,
-) -> Result<(), String> {
+fn assert_value(result: Result<OclValue, ocl::OclError>, expected: OclValue) -> Result<(), String> {
     match result {
         Ok(actual) => {
-            if !compare_values(&expected, &actual) {
-                Err(format!("expected {expected:?} but got {actual:?}"))
-            } else {
+            if compare_values(&expected, &actual) {
                 Ok(())
+            } else {
+                Err(format!("expected {expected:?} but got {actual:?}"))
             }
         }
         Err(err) => Err(format!("expected {expected:?} but got error {err:?}")),
@@ -494,10 +514,10 @@ fn assert_expression_result(
 ) -> Result<(), String> {
     match (result, expected) {
         (Ok(actual), Ok(expected)) => {
-            if !compare_values(&expected, &actual) {
-                Err(format!("expected {expected:?} but got {actual:?}"))
-            } else {
+            if compare_values(&expected, &actual) {
                 Ok(())
+            } else {
+                Err(format!("expected {expected:?} but got {actual:?}"))
             }
         }
         (Err(err), _) => Err(format!("expected expression result but got error {err:?}")),
@@ -535,7 +555,7 @@ fn assert_contains_all(
     }
 }
 
-fn collection_parts(value: &OclValue) -> Option<(&'static str, &[OclValue])> {
+const fn collection_parts(value: &OclValue) -> Option<(&'static str, &[OclValue])> {
     match value {
         OclValue::Set(values) => Some(("Set", values.as_slice())),
         OclValue::OrderedSet(values) => Some(("OrderedSet", values.as_slice())),
@@ -603,8 +623,7 @@ fn compare_tuple(
     expected.iter().all(|(key, expected_value)| {
         actual
             .get(key)
-            .map(|actual_value| compare_values(expected_value, actual_value))
-            .unwrap_or(false)
+            .is_some_and(|actual_value| compare_values(expected_value, actual_value))
     })
 }
 
@@ -665,8 +684,7 @@ fn print_text_summary(summaries: &[SuiteSummary], failures: &[Failure], limit: u
     };
     println!();
     println!(
-        "Total: {}  Passed: {}  Failed: {}  Rate: {:.1}%",
-        total_tests, total_passed, total_failed, overall_rate
+        "Total: {total_tests}  Passed: {total_passed}  Failed: {total_failed}  Rate: {overall_rate:.1}%"
     );
 
     if total_failed > 0 && limit > 0 {
@@ -726,5 +744,5 @@ fn print_json_summary(summaries: &[SuiteSummary], failures: &[Failure], limit: u
         "failures": failure_values,
     });
 
-    println!("{}", payload);
+    println!("{payload}");
 }

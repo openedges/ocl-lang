@@ -55,20 +55,20 @@ impl OclBindable for Person {
         }
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "Person"
     }
 }
 
 fn main() {
     let mut ocl = Ocl::new(EmptyMetamodel);
-    let source = r#"
+    let source = r"
 package Demo
   context Person
     inv validName: self.name <> null
     def: isAdult(): Boolean = self.age >= 18
 endpackage
-"#;
+";
 
     let document = ocl.parse_document(source).expect("parse failed");
     assert_eq!(document.constraints.len(), 1);

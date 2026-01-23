@@ -49,7 +49,7 @@ impl OclBindable for Person {
         }
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "Person"
     }
 }
@@ -105,11 +105,7 @@ fn selects_and_rejects_objects() {
     let expr = helper.create_query("self.age >= 18").unwrap();
     let query = ocl.create_query(&expr);
 
-    let people = vec![
-        Person { age: 10 },
-        Person { age: 18 },
-        Person { age: 25 },
-    ];
+    let people = vec![Person { age: 10 }, Person { age: 18 }, Person { age: 25 }];
 
     let selected = query.select(&people).unwrap();
     assert_eq!(selected.len(), 2);

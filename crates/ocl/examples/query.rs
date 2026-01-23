@@ -49,7 +49,7 @@ impl OclBindable for Person {
         }
     }
 
-    fn ocl_type_name(&self) -> &str {
+    fn ocl_type_name(&self) -> &'static str {
         "Person"
     }
 }
@@ -69,9 +69,7 @@ fn main() {
     assert!(matches!(results[0], OclValue::Integer(15)));
     assert!(matches!(results[1], OclValue::Integer(25)));
 
-    let check_expr = helper
-        .create_query("self.age >= limit")
-        .expect("parse");
+    let check_expr = helper.create_query("self.age >= limit").expect("parse");
     let mut check_query = ocl.create_query(&check_expr);
     check_query
         .evaluation_environment()
