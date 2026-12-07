@@ -59,7 +59,7 @@ pub use crate::definition::{Definition, DefinitionKind};
 pub use crate::document::ParsedDocument;
 pub use crate::environment::{Environment, EvalContext};
 pub use crate::error::{EvalError, OclError, ParseError};
-pub use crate::eval::Evaluator;
+pub use crate::eval::{EvalLimits, Evaluator};
 pub use crate::metamodel::{Metamodel, OclBindable};
 pub use crate::query::Query;
 pub use crate::types::{OclType, OclValue};

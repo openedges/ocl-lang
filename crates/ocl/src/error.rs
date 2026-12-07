@@ -68,6 +68,9 @@ pub enum EvalError {
     /// Operation is not implemented.
     #[error("unsupported operation: {0}")]
     Unsupported(String),
+    /// Evaluation exceeded a configured runtime safety limit (steps, deadline, collection/string size).
+    #[error("evaluation budget exceeded: {0}")]
+    BudgetExceeded(String),
 }
 
 impl EvalError {
