@@ -140,6 +140,29 @@ impl<M: Metamodel> Query<M> {
         Evaluator::new(&self.env).evaluate(&self.expression, &mut ctx)
     }
 
+    /// Evaluate the query for a single context object with runtime safety limits.
+    pub fn evaluate_with_limits<T: OclBindable>(
+        &self,
+        obj: &T,
+        limits: &crate::eval::EvalLimits,
+    ) -> Result<OclValue, EvalError> {
+        let mut ctx = self.eval_env.clone();
+        ctx.set_self(obj.to_ocl_value());
+        Evaluator::with_limits(&self.env, limits.clone()).evaluate(&self.expression, &mut ctx)
+    }
+
+    /// Evaluate the query with runtime safety limits and expect a boolean result.
+    pub fn check_with_limits<T: OclBindable>(
+        &self,
+        obj: &T,
+        limits: &crate::eval::EvalLimits,
+    ) -> Result<bool, EvalError> {
+        match self.evaluate_with_limits(obj, limits)? {
+            OclValue::Boolean(value) => Ok(value),
+            other => Err(EvalError::type_mismatch("Boolean", other.type_name())),
+        }
+    }
+
     /// Evaluate the query across multiple context objects.
     pub fn evaluate_all<T: OclBindable>(&self, objects: &[T]) -> Result<Vec<OclValue>, EvalError> {
         let mut results = Vec::with_capacity(objects.len());

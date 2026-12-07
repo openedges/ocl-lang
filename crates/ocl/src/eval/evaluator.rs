@@ -6,8 +6,10 @@
 //
 // SPDX-License-Identifier: EPL-2.0
 
+use std::cell::Cell;
 use std::cmp::Ordering;
 use std::collections::HashMap;
+use std::time::{Duration, Instant};
 
 use regex::Regex;
 
@@ -60,20 +62,136 @@ use crate::types::{OclType, OclValue};
 /// let result = evaluator.evaluate(&expr, &mut ctx).unwrap();
 /// assert!(matches!(result, OclValue::Integer(3)));
 /// ```
+/// Runtime resource and safety limits enforced during OCL evaluation.
+///
+/// Use [`EvalLimits::unlimited`] (default for [`Evaluator::new`]) for trusted
+/// expressions, or [`EvalLimits::untrusted_default`] for untrusted user-supplied OCL.
+#[derive(Debug, Clone, Default)]
+pub struct EvalLimits {
+    /// Maximum number of AST evaluation steps permitted per evaluation.
+    pub max_steps: Option<u64>,
+    /// Maximum number of elements permitted in any materialized collection.
+    pub max_collection_size: Option<usize>,
+    /// Maximum byte length permitted for any materialized string.
+    pub max_string_bytes: Option<usize>,
+    /// Optional wall-clock deadline checked cooperatively during evaluation.
+    pub deadline: Option<Instant>,
+}
+
+impl EvalLimits {
+    /// No runtime limits (matches default [`Evaluator::new`] behavior).
+    #[must_use]
+    pub const fn unlimited() -> Self {
+        Self {
+            max_steps: None,
+            max_collection_size: None,
+            max_string_bytes: None,
+            deadline: None,
+        }
+    }
+
+    /// Conservative defaults suitable for untrusted user-supplied OCL expressions.
+    #[must_use]
+    pub fn untrusted_default() -> Self {
+        Self {
+            max_steps: Some(50_000),
+            max_collection_size: Some(4_096),
+            max_string_bytes: Some(65_536),
+            deadline: Instant::now().checked_add(Duration::from_secs(5)),
+        }
+    }
+}
+
 pub struct Evaluator<'a, M: Metamodel> {
     env: &'a Environment<M>,
+    limits: Option<EvalLimits>,
+    steps: Cell<u64>,
 }
 
 impl<'a, M: Metamodel> Evaluator<'a, M> {
-    /// Create a new evaluator for the given environment.
+    /// Create a new evaluator for the given environment with no runtime limits.
     #[must_use]
     pub const fn new(env: &'a Environment<M>) -> Self {
-        Self { env }
+        Self {
+            env,
+            limits: None,
+            steps: Cell::new(0),
+        }
+    }
+
+    /// Create a new evaluator with explicit runtime [`EvalLimits`].
+    #[must_use]
+    pub const fn with_limits(env: &'a Environment<M>, limits: EvalLimits) -> Self {
+        Self {
+            env,
+            limits: Some(limits),
+            steps: Cell::new(0),
+        }
+    }
+
+    fn tick_step(&self) -> Result<(), EvalError> {
+        let Some(limits) = &self.limits else {
+            return Ok(());
+        };
+        let next = self.steps.get().saturating_add(1);
+        self.steps.set(next);
+        if let Some(max_steps) = limits.max_steps {
+            if next > max_steps {
+                return Err(EvalError::BudgetExceeded(format!(
+                    "evaluation step count exceeded maximum {max_steps}"
+                )));
+            }
+        }
+        if let Some(deadline) = limits.deadline {
+            if (next == 1 || (next & 63) == 0) && Instant::now() >= deadline {
+                return Err(EvalError::BudgetExceeded(
+                    "evaluation wall-clock deadline exceeded".to_string(),
+                ));
+            }
+        }
+        Ok(())
+    }
+
+    fn check_collection_size(&self, len: usize) -> Result<(), EvalError> {
+        if let Some(max_len) = self.limits.as_ref().and_then(|l| l.max_collection_size) {
+            if len > max_len {
+                return Err(EvalError::BudgetExceeded(format!(
+                    "collection size {len} exceeds maximum {max_len}"
+                )));
+            }
+        }
+        Ok(())
+    }
+
+    fn check_string_bytes(&self, len: usize) -> Result<(), EvalError> {
+        if let Some(max_bytes) = self.limits.as_ref().and_then(|l| l.max_string_bytes) {
+            if len > max_bytes {
+                return Err(EvalError::BudgetExceeded(format!(
+                    "string length {len} bytes exceeds maximum {max_bytes}"
+                )));
+            }
+        }
+        Ok(())
+    }
+
+    fn check_value_limits(&self, value: &OclValue) -> Result<(), EvalError> {
+        if self.limits.is_none() {
+            return Ok(());
+        }
+        match value {
+            OclValue::String(s) => self.check_string_bytes(s.len()),
+            OclValue::Sequence(items)
+            | OclValue::Set(items)
+            | OclValue::OrderedSet(items)
+            | OclValue::Bag(items) => self.check_collection_size(items.len()),
+            _ => Ok(()),
+        }
     }
 
     /// Evaluate a parsed expression using the provided evaluation context.
     pub fn evaluate(&self, expr: &OclExpr, ctx: &mut EvalContext) -> Result<OclValue, EvalError> {
-        match &expr.kind {
+        self.tick_step()?;
+        let val = match &expr.kind {
             OclExprKind::Literal(lit) => self.eval_literal(lit),
             OclExprKind::SelfRef => self.eval_self(ctx),
             OclExprKind::VariableRef(name) => self.eval_variable(name, ctx),
@@ -121,7 +239,9 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
                 self.eval_collection_literal(kind, elements, ctx)
             }
             OclExprKind::TupleLiteral(parts) => self.eval_tuple_literal(parts, ctx),
-        }
+        }?;
+        self.check_value_limits(&val)?;
+        Ok(val)
     }
 
     fn eval_literal(&self, lit: &OclLiteral) -> Result<OclValue, EvalError> {
@@ -879,7 +999,27 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
             return Ok(OclValue::Invalid);
         };
         if old.is_empty() {
+            let est = value
+                .chars()
+                .count()
+                .saturating_add(1)
+                .saturating_mul(new.len())
+                .saturating_add(value.len());
+            self.check_string_bytes(est)?;
             return Ok(OclValue::String(insert_between(value, &new)));
+        }
+        if self
+            .limits
+            .as_ref()
+            .and_then(|l| l.max_string_bytes)
+            .is_some()
+        {
+            let matches = value.matches(&old).count();
+            let est = value
+                .len()
+                .saturating_sub(matches.saturating_mul(old.len()))
+                .saturating_add(matches.saturating_mul(new.len()));
+            self.check_string_bytes(est)?;
         }
         Ok(OclValue::String(value.replace(&old, &new)))
     }
@@ -1876,6 +2016,12 @@ impl<'a, M: Metamodel> Evaluator<'a, M> {
                     let end = self.evaluate(end, ctx)?;
                     match (start, end) {
                         (OclValue::Integer(a), OclValue::Integer(b)) => {
+                            let span = a.abs_diff(b).saturating_add(1);
+                            let total_after = usize::try_from(span)
+                                .ok()
+                                .and_then(|s| values.len().checked_add(s))
+                                .unwrap_or(usize::MAX);
+                            self.check_collection_size(total_after)?;
                             if a <= b {
                                 for v in a..=b {
                                     values.push(OclValue::Integer(v));

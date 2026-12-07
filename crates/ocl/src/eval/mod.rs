@@ -8,4 +8,4 @@
 
 mod evaluator;
 
-pub use evaluator::Evaluator;
+pub use evaluator::{EvalLimits, Evaluator};
